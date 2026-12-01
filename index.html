@@ -26,6 +26,15 @@
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-touch-callout:none;background:#1b4fc4;touch-action:none;user-select:none;-webkit-user-select:none}
 body{position:fixed;inset:0;font:16px/1.4 Nunito,system-ui,sans-serif;color:#14161a}
 canvas{position:fixed;inset:0;display:block}
+.mid{display:flex;gap:8px;pointer-events:auto}
+.hb{appearance:none;border:0;width:44px;height:44px;border-radius:50%;background:rgba(20,22,27,.82);color:#fff;font:700 18px/1 system-ui,sans-serif;cursor:pointer}
+.hb:hover{background:#2f8ff0}.hb:focus-visible{outline:3px solid #fff}
+.hb[hidden]{display:none}
+.keys{display:none;margin-top:12px;font-size:13px;color:#6b717c}
+.pc .keys{display:block}.pc .tips{display:none}
+kbd{display:inline-block;min-width:24px;padding:2px 7px;border-radius:6px;background:#eef1f5;border:1px solid #cfd5dd;border-bottom-width:3px;font:700 12px system-ui,sans-serif;color:#14161a}
+.pc canvas.playing{cursor:none}
+@media(min-width:900px) and (pointer:fine){.card{width:420px;top:clamp(60px,12vh,160px)}.card h1{font-size:56px}}
 .hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;gap:8px}
 .pill{background:rgba(20,22,27,.82);color:#fff;font-family:"Lilita One",Impact,sans-serif;font-size:22px;padding:6px 16px;border-radius:999px;letter-spacing:.5px}
 .pill small{font-family:Nunito,sans-serif;font-weight:800;font-size:12px;opacity:.7;margin-right:6px}
@@ -47,21 +56,29 @@ canvas{position:fixed;inset:0;display:block}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div class="hud" id="hud" hidden><div class="pill"><small>SCORE</small><b id="sc">0</b></div><div class="pill"><small>BEST</small><b id="bs">0</b></div></div>
+<div class="hud" id="hud" hidden><div class="pill"><small>SCORE</small><b id="sc">0</b></div><div class="mid"><button class="hb" id="pz" aria-label="Pause" title="Pause (P)">❚❚</button><button class="hb" id="fs" aria-label="Fullscreen" title="Fullscreen (F)">⛶</button></div><div class="pill"><small>BEST</small><b id="bs">0</b></div></div>
 
 <div class="card" id="start">
   <h1><span>SLD</span> Jump</h1>
   <p>Tap to jump. Tap again in the air for a double‑jump flip. Dodge the flying TVs and flight cases from the Messe monsters and stomp their heads for +25. Grab the big vapes for +10.</p>
   <button class="btn" id="go">Start</button>
   <div class="tips">Hold your tap for a higher jump</div>
+  <div class="keys"><kbd>Space</kbd> / <kbd>↑</kbd> / click to jump · <kbd>P</kbd> pause · <kbd>F</kbd> fullscreen</div>
 </div>
 
+<div class="card" id="pause" hidden>
+  <h1>Pause</h1>
+  <p>Kurz Kaffee holen?</p>
+  <button class="btn" id="resume">Weiter</button>
+  <div class="keys">or press <kbd>P</kbd> / <kbd>Space</kbd></div>
+</div>
 <div class="card" id="over" hidden>
   <h1 id="word">Scheiße!</h1>
   <p id="quip" class="quip"></p>
   <div class="big" id="final">0</div>
   <p id="bestline">Rekord: 0</p>
   <button class="btn" id="again">Nochmal!</button>
+  <div class="keys">or press <kbd>Enter</kbd></div>
 </div>
 
 <script>
@@ -79,7 +96,7 @@ function makeLayer(minW,maxW,minH,maxH,gap){const a=[];let x=0;while(x<W+400){co
 function resize(){
   const D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
   cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(D,0,0,D,0,0);
-  u=Math.max(.55,Math.min(1.3,Math.min(H/720,W/420)));GY=Math.round(H*.8);
+  u=Math.max(.55,Math.min(1.9,Math.min(H/720,W/420)));GY=Math.round(H*.8);
   far=makeLayer(50,110,140,330,[2,14]);near=makeLayer(60,130,90,220,[10,40]);
   clouds=Array.from({length:6},(_,i)=>({x:R(0,W+300),y:R(.08,.38)*H,s:R(.6,1.2)}));
 }
@@ -88,7 +105,7 @@ addEventListener('resize',resize);resize();
 // ---------- game state ----------
 let playT=0,lvl=0,bannerT=0,bannerTxt='',cloudT=0,cases=[],mons=[],tvs=[],bonus=0,shake=0,state='ready',t=0,off=0,speed,dist,coffee,obs,cups,nextOb,nextCup,flash=0,parts=[];
 const p={y:0,vy:0,jumps:0,spin:0,spinT:0,hold:false,squash:0};
-const PX=()=>Math.max(70*u,W*.2), K=()=>u*.92;
+const PX=()=>Math.max(70*u,Math.min(W*.2,260*u)), K=()=>u*.92;
 function reset(){cloudT=0;cases=[];mons=[];tvs=[];bonus=0;shake=0;speed=340*u;playT=0;lvl=0;bannerT=0;dist=0;coffee=0;obs=[];cups=[];nextOb=W*.9;nextCup=W*1.4;p.y=0;p.vy=0;p.jumps=0;p.spinT=0;parts=[];flash=0}
 reset();
 
@@ -101,7 +118,13 @@ function jump(){
 function release(){p.hold=false;if(p.vy>300*u)p.vy*=.55}
 function dust(n){for(let i=0;i<n;i++)parts.push({x:PX()+R(-14,14)*u,y:GY-2,vx:R(-120,40)*u,vy:R(-90,-20)*u,l:R(.3,.55),m:.55,c:'rgba(255,255,255,'})}
 
-function start(){reset();deadX=0;deadT=0;p.y=0;p.vy=0;state='play';$('start').hidden=true;$('over').hidden=true;$('hud').hidden=false;$('sc').textContent=0}
+let paused=false;
+const PC=matchMedia('(pointer:fine)').matches&&matchMedia('(hover:hover)').matches;
+if(PC){document.documentElement.classList.add('pc');document.querySelector('#start p').textContent='Click or press Space to jump. Jump again in the air for a double-jump flip. Dodge the flying TVs and flight cases from the Messe monsters and stomp their heads for +25. Grab the big vapes for +10.'}
+function setPause(v){if(state!=='play')v=false;paused=v;$('pause').hidden=!v;$('pz').textContent=v?'▶':'❚❚';cv.classList.toggle('playing',state==='play'&&!v);if(!v){last=performance.now();p.hold=false}}
+const fsEl=document.documentElement;if(!(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen))$('fs').hidden=true;
+function toggleFS(){try{if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const r=(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen).call(fsEl);r&&r.catch&&r.catch(()=>{})}}catch(e){}}
+function start(){paused=false;$('pause').hidden=true;cv.classList.add('playing');deadX=0;deadT=0;p.y=0;p.vy=0;state='play';$('start').hidden=true;$('over').hidden=true;$('hud').hidden=false;$('sc').textContent=0}
 const WORDS=['Scheiße!','Meine Fresse!','Mensch!','Kacke!','Verdammte Axt!','Ach du Scheiße!','Heilige Scheiße!','Himmel, Arsch und Zwirn!','Ach du grüne Neune!','Herrgott nochmal!','Scheibenkleister!','Mist, verdammter!','Na toll!','Menno!','Ja leck mich doch!','Etz langt’s!','Bassd scho… NICHT!','Kruzifix!','Donnerwetter!','Oh Mann, oh Mann!','Verflixt und zugenäht!','Du meine Güte!','Läuft bei dir… nicht!','Autsch!','Schöne Scheiße!'];
 const QUIPS={
   tv:['Von einem Fernseher erschlagen. Tod in 4K HDR.','Das war Mini-LED direkt ins Gesicht.','Neuer Fernseher, neues Glück. Nur nicht für dich.','Ab jetzt nur noch Radio.'],
@@ -119,7 +142,7 @@ function die(cause){
   const qs=QUIPS[cause]||QUIPS.box;$('quip').textContent=qs[Math.floor(Math.random()*qs.length)];
   $('word').textContent=word;$('word').classList.remove('pop');void $('word').offsetWidth;$('word').classList.add('pop');
   wahwah();
-  state='over';flash=1;
+  state='over';flash=1;cv.classList.remove('playing');
   const s=score(),isNew=s>best;if(isNew){best=s;try{localStorage.setItem('sldBest',best)}catch(e){}}
   $('bs').textContent=best;$('final').textContent=s;$('bestline').textContent=isNew?'Neuer Rekord! Angeber.':'Rekord: '+best;
   setTimeout(()=>{if(state==='over'){$('over').hidden=false;$('again').focus({preventScroll:true})}},1300);
@@ -129,9 +152,19 @@ const score=()=>Math.floor(dist/(40*u))+coffee*10+bonus;
 $('go').addEventListener('click',e=>{e.stopPropagation();start()});
 $('again').addEventListener('click',e=>{e.stopPropagation();start()});
 for(const b of[$('go'),$('again')])b.addEventListener('pointerdown',e=>e.stopPropagation());
-cv.addEventListener('pointerdown',e=>{e.preventDefault();if(state==='play')jump();else if(state==='ready')start()});
+for(const b of[$('pz'),$('fs'),$('resume')])b.addEventListener('pointerdown',e=>e.stopPropagation());
+$('pz').addEventListener('click',e=>{e.stopPropagation();setPause(!paused);$('pz').blur()});
+$('fs').addEventListener('click',e=>{e.stopPropagation();toggleFS();$('fs').blur()});
+$('resume').addEventListener('click',e=>{e.stopPropagation();setPause(false)});
+addEventListener('blur',()=>{if(state==='play')setPause(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')setPause(true)});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(state==='play'&&paused){setPause(false);return}if(state==='play')jump();else if(state==='ready')start()});
 addEventListener('pointerup',()=>{if(state==='play')release()});
-addEventListener('keydown',e=>{if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(e.repeat)return;if(state==='play')jump();else start()}});
+addEventListener('keydown',e=>{if(e.code==='KeyF'){toggleFS();return}
+  if((e.code==='KeyP'||e.code==='Escape')&&state==='play'){if(e.code==='Escape'&&!paused&&document.fullscreenElement)return;setPause(!paused);return}
+  if(['Space','ArrowUp','KeyW','Enter'].includes(e.code)){e.preventDefault();if(e.repeat)return;
+    if(state==='play'){if(paused)setPause(false);else if(e.code!=='Enter')jump()}
+    else if(state==='ready'||(state==='over'&&deadT>.9))start()}});
 addEventListener('keyup',e=>{if(['Space','ArrowUp','KeyW'].includes(e.code)&&state==='play')release()});
 
 // ---------- drawing helpers ----------
@@ -340,7 +373,7 @@ function scene(){
 let last=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
-  if(state==='play'){
+  if(state==='play'&&!paused){
     playT+=dt;speed=Math.min(1250*u,340*u+7*u*playT+.32*u*playT*playT);{const L=Math.floor(playT/20);if(L>lvl){lvl=L;bannerT=1.8;bannerTxt=['Schneller!','Noch schneller!','Turbo!','Warp-Speed!','Lichtgeschwindigkeit!','Bist du irre?!'][Math.min(L-1,5)];beep(600,.2)}}const dx=speed*dt;off+=dx;dist+=dx;
     const g=p.hold&&p.vy>0?2100*u:3000*u;p.vy-=g*dt;p.y+=p.vy*dt;
     if(p.y<=0){if(p.jumps){dust(5);p.squash=1}p.y=0;p.vy=0;p.jumps=0;p.spinT=0}
@@ -354,10 +387,10 @@ function frame(now){
     for(const c of cases){c.x-=dx+c.vx*dt;if(c.vx>0)c.vx=Math.max(120*u,c.vx-140*u*dt)}
     cases=cases.filter(c=>c.x>-c.w-20);
     for(const m of mons){if(m.push&&!m.dead){const c=m.push;c.x-=70*u*dt;m.x=c.x+c.w+28*u;
-        if(c.x<W*.62&&c.x>PX()){c.vx=330*u;m.push=null;beep(110,.25);shake=.2}continue}
+        if(c.x<Math.min(W*.62,PX()+520*u)&&c.x>PX()){c.vx=330*u;m.push=null;beep(110,.25);shake=.2}continue}
       m.x-=dx;if(m.dead){m.dt+=dt;continue}
       m.throwT-=dt;
-      if(m.throwT<=0&&m.n<2&&m.x<W+10*u&&m.x>PX()+150*u){m.n++;m.throwT=R(.8,1.3);beep(200,.15);
+      if(m.throwT<=0&&m.n<2&&m.x<Math.min(W+10*u,PX()+760*u)&&m.x>PX()+150*u){m.n++;m.throwT=R(.8,1.3);beep(200,.15);
         tvs.push({x:m.x-42*u,y:GY-110*u,vx:-R(40,150)*u,vy:-R(380,560)*u,rot:-.3,vr:R(-5,-2)})}}
     mons=mons.filter(m=>m.x>-120*u&&m.dt<.5);
     for(const v of tvs){v.x+=v.vx*dt-dx;v.vy+=900*u*dt;v.y+=v.vy*dt;v.rot+=v.vr*dt;

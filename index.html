@@ -717,7 +717,7 @@ const ONLINE=!!(SB_URL&&SB_KEY);
 let acct=st.get('acct',null),queue=st.get('queue',[]),authMode='login',flushing=false;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function rpc(fn,args){
-  let r;try{r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify(args)})}catch(e){throw new Error('net')}
+  let r;try{r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({'Content-Type':'application/json',apikey:SB_KEY},SB_KEY.startsWith('eyJ')?{Authorization:'Bearer '+SB_KEY}:{}),body:JSON.stringify(args)})}catch(e){throw new Error('net')}
   const j=await r.json().catch(()=>null);
   if(!r.ok){const m=(j&&(j.message||''))||'';throw new Error(/name_taken|duplicate/.test(m)?'name_taken':/bad_login/.test(m)?'bad_login':/password_short/.test(m)?'password_short':/name_invalid|check/.test(m)?'name_invalid':/bad_session/.test(m)?'bad_session':/too_fast/.test(m)?'too_fast':'net')}
   return j;

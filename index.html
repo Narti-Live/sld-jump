@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -101,47 +101,47 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 <canvas id="c"></canvas>
 
 <div class="hud" id="hud" hidden>
-  <div class="hl"><div class="pill"><small>PUNKTE</small><b id="sc">0</b></div><div class="pill x" id="mx" hidden>x2</div><div class="pill hearts" id="lv"></div><div class="pill" id="tm" hidden>1:00</div></div>
+  <div class="hl"><div class="pill"><small data-k="score">PUNKTE</small><b id="sc">0</b></div><div class="pill x" id="mx" hidden>x2</div><div class="pill hearts" id="lv"></div><div class="pill" id="tm" hidden>1:00</div></div>
   <div class="mid"><button class="hb" id="pz" aria-label="Pause" title="Pause (P)">❚❚</button><button class="hb" id="mu" aria-label="Musik an/aus" title="Musik (M)">♪</button><button class="hb" id="fs" aria-label="Vollbild" title="Vollbild (F)">⛶</button></div>
-  <div class="hr"><div class="pill"><small>REKORD</small><b id="bs">0</b></div></div>
+  <div class="hr"><div class="pill"><small data-k="best">REKORD</small><b id="bs">0</b></div></div>
 </div>
 
 <div class="card menu" id="menu">
   <h1 class="logo"><span>SLD</span> Jump</h1>
-  <p class="sub">Feierabend-Flucht durch Messe und Lager</p>
+  <p class="sub" data-k="sub"></p>
   <div class="cols">
     <div>
-      <div class="lab">WER LÄUFT?</div>
+      <div class="lab" data-k="who"></div>
       <div class="heroes" id="heroes">
-        <button class="opt hero" data-v="A"><img src="faceA.webp" alt=""><span><b>Brille</b><small>Monster: Schnauzer</small></span></button>
-        <button class="opt hero" data-v="B"><img src="faceB.webp" alt=""><span><b>Schnauzer</b><small>Monster: Brille</small></span></button>
+        <button class="opt hero" data-v="A"><img src="faceA.webp" alt=""><span><b>Brille</b><small data-k="monB"></small></span></button>
+        <button class="opt hero" data-v="B"><img src="faceB.webp" alt=""><span><b>Schnauzer</b><small data-k="monA"></small></span></button>
       </div>
-      <div class="lab">ORT</div>
+      <div class="lab" data-k="where"></div>
       <div class="locs" id="locs">
         <button class="opt loc" data-v="messe">Messe Nürnberg</button>
-        <button class="opt loc" data-v="lager">SLD Lager</button>
-        <button class="opt loc" data-v="random">Zufall</button>
+        <button class="opt loc" data-v="lager" data-k="lager"></button>
+        <button class="opt loc" data-v="random" data-k="random"></button>
       </div>
     </div>
     <div>
-      <div class="lab">MODUS</div>
+      <div class="lab" data-k="modeL"></div>
       <div class="modes" id="modes">
-        <button class="opt mode" data-v="classic"><span><b>Endlos</b><small>3 Leben · wird immer schneller</small></span><i id="b_classic"></i></button>
-        <button class="opt mode" data-v="rush"><span><b>Döner-Rush</b><small>60 Sekunden · alles einsammeln</small></span><i id="b_rush"></i></button>
-        <button class="opt mode" data-v="hard"><span><b>Hardcore</b><small>1 Leben · Vollgas · Punkte ×2</small></span><i id="b_hard"></i></button>
+        <button class="opt mode" data-v="classic"><span><b data-k="m_classic"></b><small data-k="d_classic"></small></span><i id="b_classic"></i></button>
+        <button class="opt mode" data-v="rush"><span><b data-k="m_rush"></b><small data-k="d_rush"></small></span><i id="b_rush"></i></button>
+        <button class="opt mode" data-v="hard"><span><b data-k="m_hard"></b><small data-k="d_hard"></small></span><i id="b_hard"></i></button>
       </div>
     </div>
   </div>
-  <button class="btn" id="go">Los geht's!</button>
-  <div class="opts"><button class="tog" id="tmus">Musik: an</button><button class="tog" id="tsfx">Sound: an</button></div>
-  <div class="tips"><span class="tcon">Tippen = springen · in der Luft nochmal = Salto · nach unten wischen = schnell runter</span><span class="pcon"><kbd>Space</kbd> springen · <kbd>↓</kbd> schnell runter · <kbd>P</kbd> Pause · <kbd>M</kbd> Musik · <kbd>F</kbd> Vollbild</span></div>
+  <button class="btn" id="go" data-k="go"></button>
+  <div class="opts"><button class="tog" id="tmus">Musik: an</button><button class="tog" id="tsfx">Sound: an</button><button class="tog" id="tlang"></button></div>
+  <div class="tips"><span class="tcon" data-k="tipT"></span><span class="pcon" data-k="tipP"></span></div>
   <div class="tot" id="tot"></div>
 </div>
 
 <div class="card" id="pause" hidden>
   <h1>Pause</h1>
-  <p>Kurz Kaffee holen?</p>
-  <div class="btns"><button class="btn" id="resume">Weiter</button><button class="btn ghost" id="pmenu">Menü</button></div>
+  <p data-k="coffee"></p>
+  <div class="btns"><button class="btn" id="resume" data-k="resume"></button><button class="btn ghost" id="pmenu" data-k="menu"></button></div>
 </div>
 
 <div class="card" id="over" hidden>
@@ -150,7 +150,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
   <div class="big" id="final">0</div>
   <div class="stats" id="stats"></div>
   <p id="bestline" style="margin-bottom:0"></p>
-  <div class="btns"><button class="btn" id="again">Nochmal!</button><button class="btn ghost" id="omenu">Menü</button></div>
+  <div class="btns"><button class="btn" id="again" data-k="again"></button><button class="btn ghost" id="omenu" data-k="menu"></button></div>
 </div>
 
 <script>
@@ -162,9 +162,26 @@ const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const st={get(k,d){try{const v=localStorage.getItem('sld_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sld_'+k,JSON.stringify(v))}catch(e){}}};
 let oldBest=0;try{oldBest=+localStorage.getItem('sldBest')||0}catch(e){}
-const cfg={hero:st.get('hero','A'),mode:st.get('mode','classic'),loc:st.get('loc','messe'),music:st.get('music',true),sfx:st.get('sfx',true)};
+const cfg={hero:st.get('hero','A'),mode:st.get('mode','classic'),loc:st.get('loc','messe'),music:st.get('music',true),lang:st.get('lang','en'),sfx:st.get('sfx',true)};
 const bests={classic:st.get('best_classic',oldBest),rush:st.get('best_rush',0),hard:st.get('best_hard',0)};
 let totDoner=st.get('totDoner',0);
+const TX={
+ en:{score:'SCORE',best:'BEST',sub:'After-work escape through Messe and warehouse',who:'WHO RUNS?',where:'LOCATION',modeL:'MODE',monA:'Monster: Brille',monB:'Monster: Schnauzer',lager:'SLD Warehouse',random:'Random',
+  m_classic:'Endless',d_classic:'3 lives · keeps getting faster',m_rush:'Döner Rush',d_rush:'60 seconds · grab everything',m_hard:'Hardcore',d_hard:'1 life · full speed · points ×2',go:"Let's go!",
+  tipT:'Tap = jump · tap again in the air = flip · swipe down = drop fast',tipP:'<kbd>Space</kbd> jump · <kbd>↓</kbd> drop · <kbd>P</kbd> pause · <kbd>M</kbd> music · <kbd>F</kbd> fullscreen',
+  coffee:'Coffee break?',resume:'Resume',menu:'Menu',again:'Again!',music:'Music',sound:'Sound',on:'on',off:'off',lang:'Deutsch',
+  bestN:n=>'Best '+n,tot:n=>`${n} döner eaten so far`,newBest:'New record! Show-off.',bestM:(m,n)=>`Best (${m}): ${n}`,
+  st:['Distance','Döner','Vapes','Stomps'],life:'+1 life',dark:'Night falls…',morning:'Guten Morgen!',
+  time:d=>[`Time's up! ${d} döner devoured.`,'The clock was faster than you.']},
+ de:{score:'PUNKTE',best:'REKORD',sub:'Feierabend-Flucht durch Messe und Lager',who:'WER LÄUFT?',where:'ORT',modeL:'MODUS',monA:'Monster: Brille',monB:'Monster: Schnauzer',lager:'SLD Lager',random:'Zufall',
+  m_classic:'Endlos',d_classic:'3 Leben · wird immer schneller',m_rush:'Döner-Rush',d_rush:'60 Sekunden · alles einsammeln',m_hard:'Hardcore',d_hard:'1 Leben · Vollgas · Punkte ×2',go:"Los geht's!",
+  tipT:'Tippen = springen · in der Luft nochmal = Salto · nach unten wischen = schnell runter',tipP:'<kbd>Space</kbd> springen · <kbd>↓</kbd> schnell runter · <kbd>P</kbd> Pause · <kbd>M</kbd> Musik · <kbd>F</kbd> Vollbild',
+  coffee:'Kurz Kaffee holen?',resume:'Weiter',menu:'Menü',again:'Nochmal!',music:'Musik',sound:'Sound',on:'an',off:'aus',lang:'English',
+  bestN:n=>'Rekord '+n,tot:n=>`Insgesamt ${n} Döner gegessen`,newBest:'Neuer Rekord! Angeber.',bestM:(m,n)=>`Rekord (${m}): ${n}`,
+  st:['Strecke','Döner','Vapes','Stomps'],life:'+1 Leben',dark:'Es wird dunkel…',morning:'Guten Morgen!',
+  time:d=>[`Zeit um! ${d} Döner verdrückt.`,'Die Uhr war schneller als du.']}};
+const L_=()=>TX[cfg.lang]||TX.en;
+function applyLang(){document.documentElement.lang=cfg.lang;for(const el of document.querySelectorAll('[data-k]')){const v=L_()[el.dataset.k];if(typeof v==='string')el.innerHTML=v}}
 const PC=matchMedia('(pointer:fine)').matches&&matchMedia('(hover:hover)').matches;
 if(PC)document.documentElement.classList.add('pc');
 
@@ -605,7 +622,7 @@ function collect(e){
 }
 function gotDoner(x,y){
   run.stats.doner++;totDoner++;addPts(50,x,y,'Döner');sfx('doner');burst(x,y,16,['#ffcf33','#e9b467','#4fae3c','#e8402f']);
-  if(run.M.lives>0&&run.lives<run.M.lives){run.lives++;addFloat('+1 Leben',PX(),GY-p.y-240*K(),'#ff8a9a',22)}
+  if(run.M.lives>0&&run.lives<run.M.lives){run.lives++;addFloat(L_().life,PX(),GY-p.y-240*K(),'#ff8a9a',22)}
   if(run.M.timer){run.timeLeft+=3;addFloat('+3 s',PX()+60*u,GY-p.y-200*K(),'#7fd4ff',22)}
   if(run.power<=0){sfx('power');banner('DÖNER-POWER!')}run.power=6;
 }
@@ -637,17 +654,26 @@ const QUIPS={
   chair:['Vom Bürostuhl besiegt. Feierabend!','Der Stuhl hat gewonnen. Setz dich erstmal.','Home-Office wär sicherer gewesen.'],
   pallet:['Über die Palette gestolpert. Gabelstapler-Führerschein weg.','Europalette 1, du 0.','Holz vor der Hütte.'],
   stack:['Gegen den Case-Turm gerannt. Stapeln können sie im Lager.','Die Cases standen da schon seit Montag.','Lager 1, du 0.']};
+const QUIPS_EN={
+  tv:['Flattened by a TV. Death in 4K HDR.','Mini-LED, straight to the face.','Radio only from now on.','Picture lost. Permanently.'],
+  case:['Run over by a flight case. Load-in was yesterday.','The case had right of way.','Neatly loaded. Unfortunately, you.','Rolls well, all well. Except you.'],
+  mon:['Ran straight into the monster’s arms.','Hugging the monster: bad idea.','The monster thanks you for visiting.','Jump on its head, not into its belly!'],
+  cone:['Tripped over a traffic cone. Respect.','A cone. A CONE!','Roadworks 1, you 0.'],
+  box:['Cardboard box 1, you 0.','Defeated by a cardboard box. Embarrassing.','You could have just walked around it.'],
+  chair:['Beaten by an office chair. Feierabend!','The chair won. Have a seat.','Home office would have been safer.'],
+  pallet:['Tripped over a pallet. Forklift licence revoked.','Euro pallet 1, you 0.','Wood you believe it.'],
+  stack:['Ran into the case tower. They do know how to stack at the Lager.','Those cases have been there since Monday.','Warehouse 1, you 0.']};
 let bag=[],lastWord='';
 function pickWord(){if(!bag.length){bag=WORDS.slice().sort(()=>Math.random()-.5);if(bag[0]===lastWord)bag.push(bag.shift())}lastWord=bag.shift();return lastWord}
 function die(cause){
   state='over';run.deadT=0;run.deadX=0;p.vy=950*u;p.ground=false;p.spinT=0;run.word=pickWord();flash=1;shake=.4;
   cv.classList.remove('playing');sfx('wah');
-  const q=cause==='time'?[`Zeit um! ${run.stats.doner} Döner verdrückt.`,'Die Uhr war schneller als du.']:(QUIPS[cause]||QUIPS.box);
+  const QQ=cfg.lang==='de'?QUIPS:QUIPS_EN,q=cause==='time'?L_().time(run.stats.doner):(QQ[cause]||QQ.box);
   $('quip').textContent=pick(q);$('word').textContent=run.word;
   const s=run.score,isNew=s>bests[run.mode];if(isNew){bests[run.mode]=s;st.set('best_'+run.mode,s)}
-  st.set('totDoner',totDoner);
-  $('final').textContent=s;$('bestline').textContent=isNew&&s>0?'Neuer Rekord! Angeber.':`Rekord (${run.M.name}): ${bests[run.mode]}`;
-  const S=run.stats;$('stats').innerHTML=[[Math.floor(run.meters)+' m','Strecke'],[S.doner,'Döner'],[S.vape,'Vapes'],[S.stomp+S.smash,'Stomps']].map(a=>`<div><b>${a[0]}</b><small>${a[1]}</small></div>`).join('');
+  st.set('totDoner',totDoner);$('bs').textContent=bests[run.mode];
+  $('final').textContent=s;$('bestline').textContent=isNew&&s>0?L_().newBest:L_().bestM(L_()['m_'+run.mode],bests[run.mode]);
+  const S=run.stats;$('stats').innerHTML=[[Math.floor(run.meters)+' m',L_().st[0]],[S.doner,L_().st[1]],[S.vape,L_().st[2]],[S.stomp+S.smash,L_().st[3]]].map(a=>`<div><b>${a[0]}</b><small>${a[1]}</small></div>`).join('');
   setTimeout(()=>{if(state==='over'){$('over').hidden=false;$('word').classList.remove('pop');void $('word').offsetWidth;$('word').classList.add('pop');$('again').focus({preventScroll:true})}},1400);
 }
 
@@ -656,8 +682,8 @@ function showMenu(){
   state='menu';paused=false;run=null;ents=[];floats=[];
   env.loc=cfg.loc==='random'?'messe':cfg.loc;
   for(const id of['over','pause','hud'])$(id).hidden=true;$('menu').hidden=false;cv.classList.remove('playing');
-  for(const m of['classic','rush','hard'])$('b_'+m).textContent=bests[m]?'Rekord '+bests[m]:'';
-  $('tot').textContent=totDoner?`Insgesamt ${totDoner} Döner gegessen`:'';
+  for(const m of['classic','rush','hard'])$('b_'+m).textContent=bests[m]?L_().bestN(bests[m]):'';
+  $('tot').textContent=totDoner?L_().tot(totDoner):'';
   syncUI();
 }
 function startRun(){
@@ -671,12 +697,13 @@ function syncUI(){
   for(const b of document.querySelectorAll('#heroes .opt'))b.classList.toggle('on',b.dataset.v===cfg.hero);
   for(const b of document.querySelectorAll('#modes .opt'))b.classList.toggle('on',b.dataset.v===cfg.mode);
   for(const b of document.querySelectorAll('#locs .opt'))b.classList.toggle('on',b.dataset.v===cfg.loc);
-  $('tmus').textContent='Musik: '+(cfg.music?'an':'aus');$('tmus').classList.toggle('off',!cfg.music);
-  $('tsfx').textContent='Sound: '+(cfg.sfx?'an':'aus');$('tsfx').classList.toggle('off',!cfg.sfx);
+  const T=L_();$('tmus').textContent=T.music+': '+(cfg.music?T.on:T.off);$('tmus').classList.toggle('off',!cfg.music);
+  $('tsfx').textContent=T.sound+': '+(cfg.sfx?T.on:T.off);$('tlang').textContent=T.lang;applyLang();$('tsfx').classList.toggle('off',!cfg.sfx);
   $('mu').classList.toggle('off',!cfg.music);
 }
 function choose(group,key){for(const b of document.querySelectorAll(group+' .opt'))b.addEventListener('click',()=>{aInit();cfg[key]=b.dataset.v;st.set(key,cfg[key]);if(key==='loc')env.loc=cfg.loc==='random'?pick(['messe','lager']):cfg.loc;sfx('click');syncUI()})}
 choose('#heroes','hero');choose('#modes','mode');choose('#locs','loc');
+$('tlang').addEventListener('click',()=>{aInit();cfg.lang=cfg.lang==='de'?'en':'de';st.set('lang',cfg.lang);sfx('click');showMenu()});
 $('tmus').addEventListener('click',()=>{aInit();cfg.music=!cfg.music;st.set('music',cfg.music);applyAudio();syncUI()});
 $('tsfx').addEventListener('click',()=>{aInit();cfg.sfx=!cfg.sfx;st.set('sfx',cfg.sfx);applyAudio();sfx('click');syncUI()});
 $('mu').addEventListener('click',e=>{cfg.music=!cfg.music;st.set('music',cfg.music);applyAudio();syncUI();$('mu').blur()});
@@ -718,7 +745,7 @@ function update(dt){
     spd=(M.base+(M.max-M.base)*(1-Math.exp(-run.playT/M.ramp)))*u;if(run.power>0)spd*=1.12;if(run.stun>0)spd*=.55;run.speed=spd;
     const dx=spd*dt;run.dist+=dx;run.meters=run.dist/(40*u);
     const Lv=Math.floor(run.playT/25);if(Lv>run.lvl){run.lvl=Lv;banner(['Schneller!','Noch schneller!','Turbo!','Warp-Speed!','Lichtgeschwindigkeit!','Bist du irre?!'][Math.min(Lv-1,5)]);sfx('level')}
-    const Lt=light(env.tod);if(run.prevL>.5&&Lt<=.5)banner('Es wird dunkel…');if(run.prevL<.5&&Lt>=.5)banner('Guten Morgen!');run.prevL=Lt;
+    const Lt=light(env.tod);if(run.prevL>.5&&Lt<=.5)banner(L_().dark);if(run.prevL<.5&&Lt>=.5)banner(L_().morning);run.prevL=Lt;
     run.inv=Math.max(0,run.inv-dt);run.stun=Math.max(0,run.stun-dt);
     if(run.power>0){run.power-=dt;if(Math.random()<.5)parts.push({x:PX()+R(-20,20)*u,y:GY-p.y-R(20,200)*K(),vx:-R(100,240)*u,vy:R(-40,40)*u,l:.5,m:.5,r:R(2,4)*u,c:'#ffd84a'})}
     if(run.comboT>0){run.comboT-=dt;if(run.comboT<=0){run.combo=0;run.mult=1}}

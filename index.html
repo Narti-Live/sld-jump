@@ -35,7 +35,7 @@ canvas{position:fixed;inset:0;display:block}
 kbd{display:inline-block;min-width:24px;padding:2px 7px;border-radius:6px;background:#eef1f5;border:1px solid #cfd5dd;border-bottom-width:3px;font:700 12px system-ui,sans-serif;color:#14161a}
 .pc canvas.playing{cursor:none}
 @media(min-width:900px) and (pointer:fine){.card{width:420px;top:clamp(60px,12vh,160px)}.card h1{font-size:56px}}
-.hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;gap:8px}
+.hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;justify-content:space-between;pointer-events:none;gap:8px}
 .pill{background:rgba(20,22,27,.82);color:#fff;font-family:"Lilita One",Impact,sans-serif;font-size:22px;padding:6px 16px;border-radius:999px;letter-spacing:.5px}
 .pill small{font-family:Nunito,sans-serif;font-weight:800;font-size:12px;opacity:.7;margin-right:6px}
 .card{position:fixed;left:50%;top:clamp(70px,13vh,140px);transform:translateX(-50%);width:min(88vw,380px);background:#fff;border-radius:22px;padding:22px 22px 20px;text-align:center;box-shadow:0 14px 0 rgba(20,22,27,.18),0 20px 40px rgba(20,40,70,.25)}
@@ -52,6 +52,16 @@ kbd{display:inline-block;min-width:24px;padding:2px 7px;border-radius:6px;backgr
 @media(prefers-reduced-motion:reduce){.card h1.pop{animation:none}}
 .quip{font-style:italic;color:#2f8ff0!important;font-weight:800!important;margin-bottom:6px!important}
 .tips{font-size:13px;color:#6b717c;margin-top:12px}
+@media(orientation:landscape) and (max-height:520px){
+  .hud{top:max(8px,env(safe-area-inset-top))}
+  .pill{font-size:18px;padding:4px 12px}.hb{width:38px;height:38px;font-size:15px}
+  .card{top:56px;width:min(62vw,470px);padding:12px 20px 14px;border-radius:18px}
+  .card h1{font-size:32px;margin-bottom:2px}
+  .card p{font-size:13.5px;line-height:1.35;margin-bottom:10px}
+  .big{font-size:36px;margin:0}
+  .btn{min-height:44px;padding:8px 28px;font-size:20px}
+  .tips,.keys{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -96,7 +106,7 @@ function makeLayer(minW,maxW,minH,maxH,gap){const a=[];let x=0;while(x<W+400){co
 function resize(){
   const D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
   cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(D,0,0,D,0,0);
-  u=Math.max(.55,Math.min(1.9,Math.min(H/720,W/420)));GY=Math.round(H*.8);
+  const LS=W>H&&H<520;u=Math.max(.55,Math.min(1.9,LS?H/560:Math.min(H/720,W/420)));GY=Math.round(H*(LS?.85:.8));
   far=makeLayer(50,110,140,330,[2,14]);near=makeLayer(60,130,90,220,[10,40]);
   clouds=Array.from({length:6},(_,i)=>({x:R(0,W+300),y:R(.08,.38)*H,s:R(.6,1.2)}));
 }

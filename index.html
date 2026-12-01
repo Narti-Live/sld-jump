@@ -114,7 +114,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
       <div class="lab" data-k="who"></div>
       <div class="heroes" id="heroes">
         <button class="opt hero" data-v="A"><img src="faceA.webp" alt=""><span><b>Brille</b><small data-k="monB"></small></span></button>
-        <button class="opt hero" data-v="B"><img src="faceB.webp" alt=""><span><b>Schnauzer</b><small data-k="monA"></small></span></button>
+        <button class="opt hero" data-v="B"><img src="faceB.webp" alt=""><span><b>Berk</b><small data-k="monA"></small></span></button>
       </div>
       <div class="lab" data-k="where"></div>
       <div class="locs" id="locs">
@@ -166,14 +166,14 @@ const cfg={hero:st.get('hero','A'),mode:st.get('mode','classic'),loc:st.get('loc
 const bests={classic:st.get('best_classic',oldBest),rush:st.get('best_rush',0),hard:st.get('best_hard',0)};
 let totDoner=st.get('totDoner',0);
 const TX={
- en:{score:'SCORE',best:'BEST',sub:'After-work escape through Messe and warehouse',who:'WHO RUNS?',where:'LOCATION',modeL:'MODE',monA:'Monster: Brille',monB:'Monster: Schnauzer',lager:'SLD Warehouse',random:'Random',
+ en:{score:'SCORE',best:'BEST',sub:'After-work escape through Messe and warehouse',who:'WHO RUNS?',where:'LOCATION',modeL:'MODE',monA:'Monster: Brille',monB:'Monster: Berk',lager:'SLD Warehouse',random:'Random',
   m_classic:'Endless',d_classic:'3 lives · keeps getting faster',m_rush:'Döner Rush',d_rush:'60 seconds · grab everything',m_hard:'Hardcore',d_hard:'1 life · full speed · points ×2',go:"Let's go!",
   tipT:'Tap = jump · tap again in the air = flip · swipe down = drop fast',tipP:'<kbd>Space</kbd> jump · <kbd>↓</kbd> drop · <kbd>P</kbd> pause · <kbd>M</kbd> music · <kbd>F</kbd> fullscreen',
   coffee:'Coffee break?',resume:'Resume',menu:'Menu',again:'Again!',music:'Music',sound:'Sound',on:'on',off:'off',lang:'Deutsch',
   bestN:n=>'Best '+n,tot:n=>`${n} döner eaten so far`,newBest:'New record! Show-off.',bestM:(m,n)=>`Best (${m}): ${n}`,
   st:['Distance','Döner','Vapes','Stomps'],life:'+1 life',dark:'Night falls…',morning:'Guten Morgen!',
   time:d=>[`Time's up! ${d} döner devoured.`,'The clock was faster than you.']},
- de:{score:'PUNKTE',best:'REKORD',sub:'Feierabend-Flucht durch Messe und Lager',who:'WER LÄUFT?',where:'ORT',modeL:'MODUS',monA:'Monster: Brille',monB:'Monster: Schnauzer',lager:'SLD Lager',random:'Zufall',
+ de:{score:'PUNKTE',best:'REKORD',sub:'Feierabend-Flucht durch Messe und Lager',who:'WER LÄUFT?',where:'ORT',modeL:'MODUS',monA:'Monster: Brille',monB:'Monster: Berk',lager:'SLD Lager',random:'Zufall',
   m_classic:'Endlos',d_classic:'3 Leben · wird immer schneller',m_rush:'Döner-Rush',d_rush:'60 Sekunden · alles einsammeln',m_hard:'Hardcore',d_hard:'1 Leben · Vollgas · Punkte ×2',go:"Los geht's!",
   tipT:'Tippen = springen · in der Luft nochmal = Salto · nach unten wischen = schnell runter',tipP:'<kbd>Space</kbd> springen · <kbd>↓</kbd> schnell runter · <kbd>P</kbd> Pause · <kbd>M</kbd> Musik · <kbd>F</kbd> Vollbild',
   coffee:'Kurz Kaffee holen?',resume:'Weiter',menu:'Menü',again:'Nochmal!',music:'Musik',sound:'Sound',on:'an',off:'aus',lang:'English',

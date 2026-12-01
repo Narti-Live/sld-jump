@@ -10,7 +10,7 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - **Hardcore**: 1 life, full speed from the start, double points.
 
 ## Gameplay
-- Choose who runs: **Brille** or **Schnauzer**. The other one becomes the monster.
+- Choose who runs: **Brille** or **Berk**. The other one becomes the monster.
 - Choose where you run: Messe Nürnberg, SLD Lager, or Zufall (random).
 - Day turns to night while you run, and sometimes it snows.
 - A **döner** gives you **Döner-Power** for 6 seconds. While it's on, you smash through everything, and vapes and döner fly to you.

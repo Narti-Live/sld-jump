@@ -6,7 +6,7 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 
 ## How it works
 - Make an account with just a **name and password** (no email). Your scores are saved online, and the best SLD players appear in the **Top 10**.
-- Choose who runs: **Brille** or **Berk**. The other one becomes the monster.
+- Choose who runs: **Brille**, **Berk** or **Justinas**. The other two become the monsters.
 - Choose where you run: Messe Nürnberg, SLD Lager, or random.
 - You have 3 lives, and it keeps getting faster.
 - Day turns to night while you run, and sometimes it snows.

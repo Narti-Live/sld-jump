@@ -46,12 +46,12 @@ button{font:inherit;color:inherit}
 .logo span{color:var(--blue)}
 .sub{margin:4px 0 6px!important;font-size:14px;color:var(--mut)!important}
 .lab{font:800 12px Nunito,sans-serif;letter-spacing:.03em;color:var(--mut);text-align:left;margin:12px 2px 6px}
-.heroes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.heroes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .opt{appearance:none;border:2px solid var(--line);background:var(--soft);border-radius:16px;cursor:pointer;text-align:left;transition:transform .08s}
 .opt:active{transform:scale(.97)}.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .opt.on{border-color:var(--blue);background:#eaf3ff;box-shadow:0 0 0 3px rgba(47,143,240,.16)}
-.hero{display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:68px}
-.hero img{width:42px;height:56px;object-fit:cover;border-radius:50%;flex:none;background:#dfe5ec}
+.hero{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;min-height:96px;text-align:center}
+.hero img{width:46px;height:60px;object-fit:cover;border-radius:50%;flex:none;background:#dfe5ec}
 .hero b,.mode b{display:block;font:400 19px/1.1 "Lilita One",Impact,sans-serif}
 .hero small,.mode small{display:block;font-size:12px;color:var(--mut);font-weight:700}
 .modes{display:grid;gap:6px}
@@ -80,6 +80,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 @keyframes wob{0%{transform:scale(.2) rotate(-14deg)}60%{transform:scale(1.18) rotate(5deg)}100%{transform:scale(1) rotate(-3deg)}}
 .pc canvas.playing{cursor:none}
 .cols{display:block}
+.note{font-size:12px;font-weight:700;color:var(--mut);margin-top:6px}
 .acct{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px;font-weight:700;font-size:14px;color:#454a54}
 .acct b{color:var(--ink)}
 .tog.pri{background:var(--blue);color:#fff}
@@ -109,7 +110,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
   .btn.ghost{padding:8px 18px;font-size:18px}
   .pill{font-size:17px;padding:6px 11px}.hb{width:36px;height:36px;font-size:14px}
   .tips,.sub,.tot{display:none}
-  .hero{min-height:52px;padding:5px 8px}.hero img{width:34px;height:44px}
+  .hero{min-height:0;padding:4px;flex-direction:row;justify-content:center}.hero img{width:30px;height:40px}.hero b{font-size:16px}
   .mode{min-height:44px;padding:5px 10px}.loc{min-height:40px;padding:6px 4px}
   .opts{margin-top:6px}.tog{min-height:32px;padding:6px 12px}
 }
@@ -132,9 +133,11 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
     <div>
       <div class="lab" data-k="who"></div>
       <div class="heroes" id="heroes">
-        <button class="opt hero" data-v="A"><img src="faceA.webp" alt=""><span><b>Brille</b><small data-k="monB"></small></span></button>
-        <button class="opt hero" data-v="B"><img src="faceB.webp" alt=""><span><b>Berk</b><small data-k="monA"></small></span></button>
+        <button class="opt hero" data-v="A"><img src="faceA.webp" alt=""><b>Brille</b></button>
+        <button class="opt hero" data-v="B"><img src="faceB.webp" alt=""><b>Berk</b></button>
+        <button class="opt hero" data-v="C"><img src="faceC.webp" alt=""><b>Justinas</b></button>
       </div>
+      <div class="note" data-k="monsNote"></div>
     </div>
     <div>
       <div class="lab" data-k="where"></div>
@@ -197,7 +200,7 @@ const cfg={hero:st.get('hero','A'),mode:'classic',loc:st.get('loc','messe'),musi
 const bests={classic:st.get('best_classic',oldBest)};
 let totDoner=st.get('totDoner',0);
 const TX={
- en:{score:'SCORE',best:'BEST',sub:'After-work escape through Messe and warehouse',who:'WHO RUNS?',where:'LOCATION',modeL:'MODE',monA:'Monster: Brille',monB:'Monster: Berk',lager:'SLD Warehouse',random:'Random',
+ en:{score:'SCORE',best:'BEST',sub:'After-work escape through Messe and warehouse',who:'WHO RUNS?',where:'LOCATION',modeL:'MODE',monsNote:'The other two become the monsters.',lager:'SLD Warehouse',random:'Random',
   m_classic:'Endless',d_classic:'3 lives · keeps getting faster',m_rush:'Döner Rush',d_rush:'60 seconds · grab everything',m_hard:'Hardcore',d_hard:'1 life · full speed · points ×2',go:"Let's go!",
   tipT:'Tap = jump · tap again in the air = flip · swipe down = drop fast',tipP:'<kbd>Space</kbd> jump · <kbd>↓</kbd> drop · <kbd>P</kbd> pause · <kbd>M</kbd> music · <kbd>F</kbd> fullscreen',
   coffee:'Coffee break?',resume:'Resume',menu:'Menu',again:'Again!',music:'Music',sound:'Sound',on:'on',off:'off',lang:'Deutsch',nameL:'NAME',passL:'PASSWORD',back:'Back',login:'Log in',register:'Create account',loginT:'Log in',registerT:'Register',
@@ -208,7 +211,7 @@ const TX={
   bestN:n=>'Best '+n,tot:n=>`${n} döner eaten so far`,newBest:'New record! Show-off.',bestM:(m,n)=>`Best (${m}): ${n}`,
   st:['Distance','Döner','Coins','Stomps'],life:'+1 life',dark:'Night falls…',morning:'Guten Morgen!',
   time:d=>[`Time's up! ${d} döner devoured.`,'The clock was faster than you.']},
- de:{score:'PUNKTE',best:'REKORD',sub:'Feierabend-Flucht durch Messe und Lager',who:'WER LÄUFT?',where:'ORT',modeL:'MODUS',monA:'Monster: Brille',monB:'Monster: Berk',lager:'SLD Lager',random:'Zufall',
+ de:{score:'PUNKTE',best:'REKORD',sub:'Feierabend-Flucht durch Messe und Lager',who:'WER LÄUFT?',where:'ORT',modeL:'MODUS',monsNote:'Die anderen zwei werden zu Monstern.',lager:'SLD Lager',random:'Zufall',
   m_classic:'Endlos',d_classic:'3 Leben · wird immer schneller',m_rush:'Döner-Rush',d_rush:'60 Sekunden · alles einsammeln',m_hard:'Hardcore',d_hard:'1 Leben · Vollgas · Punkte ×2',go:"Los geht's!",
   tipT:'Tippen = springen · in der Luft nochmal = Salto · nach unten wischen = schnell runter',tipP:'<kbd>Space</kbd> springen · <kbd>↓</kbd> schnell runter · <kbd>P</kbd> Pause · <kbd>M</kbd> Musik · <kbd>F</kbd> Vollbild',
   coffee:'Kurz Kaffee holen?',resume:'Weiter',menu:'Menü',again:'Nochmal!',music:'Musik',sound:'Sound',on:'an',off:'aus',lang:'English',nameL:'NAME',passL:'PASSWORT',back:'Zurück',login:'Einloggen',register:'Konto erstellen',loginT:'Einloggen',registerT:'Registrieren',
@@ -224,9 +227,9 @@ function applyLang(){document.documentElement.lang=cfg.lang;for(const el of docu
 const PC=matchMedia('(pointer:fine)').matches&&matchMedia('(hover:hover)').matches;
 if(PC)document.documentElement.classList.add('pc');
 
-const FACES={A:new Image(),B:new Image()};FACES.A.src='faceA.webp';FACES.B.src='faceB.webp';
+const FACES={A:new Image(),B:new Image(),C:new Image()};FACES.A.src='faceA.webp';FACES.B.src='faceB.webp';FACES.C.src='faceC.webp';
 const ok=img=>img.complete&&img.naturalWidth>0;
-const other=h=>h==='A'?'B':'A';
+const others=h=>['A','B','C'].filter(x=>x!==h);
 
 const MODES={
   classic:{name:'Endlos',lives:3,base:330,max:1080,ramp:95,wOb:5,wOb2:2,wMon:2.2,wCoin:2.2,wDoner:.8,monFrom:55,friend:.32,mult:1,timer:0,gap:1},
@@ -345,7 +348,7 @@ function drawHero(x,y,k,mode,spin,hid){
   const tt=t,s=Math.sin(tt*15);
   const l1=mode==='run'?Math.max(0,s)*18:mode==='air'?16:0,l2=mode==='run'?Math.max(0,-s)*18:mode==='air'?5:0;
   const bob=mode==='idle'?Math.sin(tt*3)*1.5:mode==='run'?-Math.abs(s)*3:0;
-  const TOP=hid==='A'?'#1c1e23':'#2a2a2f',TOP2=hid==='A'?'#15171b':'#1d1d21',PANTS=hid==='A'?'#2e4a72':'#2b2e36',SKIN='#e0aa86';
+  const TOP={A:'#1c1e23',B:'#2a2a2f',C:'#56593f'}[hid],TOP2={A:'#15171b',B:'#1d1d21',C:'#45482f'}[hid],PANTS={A:'#2e4a72',B:'#2b2e36',C:'#24262c'}[hid],SKIN='#e3b090';
   ctx.save();ctx.translate(x,y);
   if(spin){ctx.translate(0,-95*k);ctx.rotate(spin);ctx.translate(0,95*k)}
   ctx.scale(k,k*(1-p.squash*.12));
@@ -356,10 +359,10 @@ function drawHero(x,y,k,mode,spin,hid){
   ctx.translate(0,bob);
   ctx.fillStyle=TOP;rr(-28,-130,56,76,15);ctx.fill();
   ctx.fillStyle=TOP2;rr(-28,-63,56,9,4);ctx.fill();
-  if(hid==='A'){ctx.fillStyle='#262931';rr(-18,-82,36,18,6);ctx.fill()}
+  if(hid==='A'){ctx.fillStyle='#262931';rr(-18,-82,36,18,6);ctx.fill()}else if(hid==='C'){ctx.strokeStyle='#8c8f7a';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(12,-128);ctx.lineTo(12,-56);ctx.stroke();ctx.fillStyle='#b9bcae';ctx.fillRect(9.5,-124,5,9)}
   else{ctx.strokeStyle='#55575e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(4,-126);ctx.lineTo(4,-56);ctx.stroke();ctx.fillStyle='#3a3a41';ctx.beginPath();ctx.moveTo(-14,-128);ctx.lineTo(0,-108);ctx.lineTo(-6,-128);ctx.fill();ctx.beginPath();ctx.moveTo(18,-128);ctx.lineTo(6,-108);ctx.lineTo(10,-128);ctx.fill()}
   ctx.font='400 21px "Lilita One",Impact,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillStyle='#e8483b';ctx.fillText('SLD',hid==='A'?1.2:-8.8,-94.8);ctx.fillStyle='#4aa8ff';ctx.fillText('SLD',hid==='A'?0:-10,-96);
+  ctx.fillStyle='#e8483b';const sx={A:0,B:-10,C:-8}[hid];ctx.fillText('SLD',sx+1.2,-94.8);ctx.fillStyle='#4aa8ff';ctx.fillText('SLD',sx,-96);
   const air=mode==='air';
   for(const[sx,base]of[[-25,.2],[25,-.2]]){
     ctx.save();ctx.translate(sx,-122);
@@ -367,10 +370,11 @@ function drawHero(x,y,k,mode,spin,hid){
     ctx.fillStyle=TOP;rr(-7,0,14,48,7);ctx.fill();ctx.fillStyle=TOP2;ctx.fillRect(-7,40,14,6);
     ell(0,52,6.5,6.5,SKIN);ctx.restore();
   }
+  if(hid==='C'){ell(0,-130,33,14,TOP2)}
   if(hid==='A'){ell(0,-128,31,12,TOP2);ctx.strokeStyle='#d6d8dc';ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-7,-124);ctx.lineTo(-9,-110);ctx.moveTo(7,-124);ctx.lineTo(9,-110);ctx.stroke()}
   ctx.fillStyle='#c99271';ctx.fillRect(-8,-140,16,14);
   ctx.save();if(state==='over'){ctx.translate(0,-128);ctx.rotate(-.18);ctx.translate(0,128)}
-  face(FACES[hid],0,-125,103);ctx.restore();
+  face(FACES[hid],0,-125,hid==='C'?98:103);ctx.restore();
   ctx.restore();
 }
 
@@ -395,7 +399,7 @@ function drawMon(m){
     ctx.restore()}
   if(wind)drawTV(-58*k,-150*k,-.3);
   ctx.fillStyle='#efe3bf';for(const sd of[-1,1]){ctx.beginPath();ctx.moveTo(sd*16*k,-196*k);ctx.quadraticCurveTo(sd*40*k,-206*k,sd*42*k,-232*k);ctx.quadraticCurveTo(sd*30*k,-212*k,sd*8*k,-206*k);ctx.fill()}
-  face(FACES[other(run?run.hero:cfg.hero)],0,-92*k,118*k);
+  face(FACES[m.f||others(run?run.hero:cfg.hero)[0]],0,-92*k,118*k);
   if(!happy){ctx.fillStyle='#fff';for(const sd of[-1,1]){ctx.beginPath();ctx.moveTo(sd*12*k,-94*k);ctx.lineTo(sd*8*k,-82*k);ctx.lineTo(sd*4*k,-94*k);ctx.fill()}}
   if(happy&&!m.fed)drawDoner(0,-262*k+Math.sin(t*5)*3*k,u*.95,Math.sin(t*3)*.08);
   ctx.restore();
@@ -606,8 +610,8 @@ function director(dx){
     run.next=end-x0+minGap+extra;
   }else if(ch==='mon'){
     const fr=Math.random()<M.friend,push=!fr&&Math.random()<.4;
-    if(push){const c={t:'case',x:x0,w:96*u,h:70*u,vx:0};ents.push(c);const m={t:'mon',v:'push',x:c.x+c.w+26*u,throwT:9,n:2,push:c};ents.push(m);run.lock=m}
-    else{const m={t:'mon',v:fr?'friend':'throw',x:x0+30*u,throwT:R(.3,.7),n:0};ents.push(m);run.lock=m}
+    if(push){const c={t:'case',x:x0,w:96*u,h:70*u,vx:0};ents.push(c);const m={t:'mon',v:'push',x:c.x+c.w+26*u,throwT:9,n:2,push:c,f:pick(others(run.hero))};ents.push(m);run.lock=m}
+    else{const m={t:'mon',v:fr?'friend':'throw',x:x0+30*u,throwT:R(.3,.7),n:0,f:pick(others(run.hero))};ents.push(m);run.lock=m}
     run.next=minGap;
   }else if(ch==='coins'){
     const n=4+Math.floor(Math.random()*3),hi=Math.random()<.5;

@@ -115,7 +115,7 @@ function jump(){
   if(p.y<=0.01&&p.jumps===0){p.vy=980*u;p.jumps=1;p.hold=true;beep(330,.12);dust(6)}
   else if(p.jumps<2){p.vy=880*u;p.jumps=2;p.spinT=.001;p.hold=true;beep(520,.14)}
 }
-function release(){p.hold=false;if(p.vy>300*u)p.vy*=.55}
+function release(){p.hold=false}
 function dust(n){for(let i=0;i<n;i++)parts.push({x:PX()+R(-14,14)*u,y:GY-2,vx:R(-120,40)*u,vy:R(-90,-20)*u,l:R(.3,.55),m:.55,c:'rgba(255,255,255,'})}
 
 let paused=false;

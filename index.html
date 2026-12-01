@@ -712,7 +712,7 @@ function die(cause){
 }
 
 // ======================================================================= online accounts + top 10
-const SB_URL='',SB_KEY='';
+const SB_URL='https://jqlerbkqkuewppzpakjb.supabase.co',SB_KEY='sb_publishable_jrW-vdBapDL8TZPtUzNFPQ_Jw0jIdic';
 const ONLINE=!!(SB_URL&&SB_KEY);
 let acct=st.get('acct',null),queue=st.get('queue',[]),authMode='login',flushing=false;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

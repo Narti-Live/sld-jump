@@ -1,4 +1,4 @@
-# SLD Jump v2.5
+# SLD Jump v2.6
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -9,10 +9,19 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - Choose who runs: **Brille**, **Berk**, **Justinas** or **David**. The others become the monsters.
 - Choose where you run: Messe Nürnberg, SLD Lager, or random.
 - You have 3 lives, and it keeps getting faster.
-- Day turns to night while you run, and sometimes it snows.
+- The sky follows the **real Nürnberg clock and weather**: daylight, sunset and night, plus rain, drizzle, fog, snow and thunderstorms.
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v2.6
+- **Real Nürnberg weather and time:** live data from Open-Meteo (Nürnberg, refreshed every 20 min) and German time, so the sky matches the window: rain, drizzle, fog, snow, thunderstorms, sunrise and sunset. If there's no connection, a different weather picked for each day is used. It is only visual: every player gets the same game.
+- **Easier to see hazards:** everything you need to avoid has a thin dark outline and a ground shadow, and the background has a light haze behind the action.
+- **More depth:** a far-away Nürnberg skyline (Kaiserburg, Lorenzkirche, Sebalduskirche, the TV tower, plus a crane, because there's always a crane), and now and then something passes close to the camera (crowd barriers, bollards, flight cases, cable drums, pigeons that fly off, a rare cat).
+- **Something different every day:** one daily sky guest (hot-air balloon, plane with a banner, drone carrying a moving head, geese, Döner-Express blimp).
+- **Workday moments (German time):** lunch 12:00–12:45 → *MITTAGSPAUSE! Döner-Alarm!* with more döner and friendlier monsters, and a lunch countdown in the menu. Also *SO FRÜH?!* before 8:00, *ÜBERSTUNDEN?!* after 16:15, *MONTAG… KAFFEE!*, *FAST WOCHENENDE!* with confetti on Friday afternoon, and *WOCHENENDE?!*.
+- **Seasons:** Christkindlesmarkt fairy lights all December, Santa hats on the monsters on Nikolaus and Christmas, fireworks on New Year's Eve.
+- **Weather jokes:** a menu line ("🌦️ Nürnberg 3 °C · Drizzle — Nieselregen. Typisch Nürnberg."), weather and lunch quips when you crash, and cold breath when it's freezing.
 
 ## What's new in v2.5
 - **11 hidden tricks** for skilled play, found while playing (Close call, Flip over, Perfect slide, Slide jump, Dive jump, Double stomp, Truck jump, Last-second helmet, All coins, Wrecking ball, Header). Each gives bonus points and keeps your combo alive. The menu shows how many you've found, with a cryptic hint for the rest.

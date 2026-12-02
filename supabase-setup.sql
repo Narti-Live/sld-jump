@@ -104,7 +104,7 @@ grant execute on function public.sld_register(text,text), public.sld_login(text,
 -- Admin helpers (run by hand in the SQL editor, never from the game):
 --   Reset a password:  update players set pass_hash = extensions.crypt('newpass', extensions.gen_salt('bf')) where lower(name) = lower('Berk');
 --   Delete a player:   delete from players where lower(name) = lower('Spammer');
--- SLD Jump update 2: duels, ranks, profiles, news board, backups.
+-- SLD Jump update 2: duels, points + medals, profiles, news board, backups.
 -- SAFE: this only ADDS columns, tables and functions. It never drops or deletes any player or score.
 -- Paste into Supabase → SQL Editor → New query → Run. Running it again is safe.
 
@@ -144,8 +144,8 @@ alter table public.sld_admin enable row level security;
 revoke all on public.matches, public.news, public.sld_admin from anon, authenticated;
 
 create or replace function public.sld_tier(r int) returns text language sql immutable as $$
-  select case when r >= 1500 then 'legend' when r >= 1350 then 'pro' when r >= 1200 then 'master'
-              when r >= 1050 then 'tech' when r >= 900 then 'azubi' else 'intern' end
+  select case when r >= 1500 then 'champion' when r >= 1350 then 'diamond' when r >= 1250 then 'platinum'
+              when r >= 1150 then 'gold' when r >= 1050 then 'silver' else 'bronze' end
 $$;
 
 -- register: now also posts "X joined" to the news board

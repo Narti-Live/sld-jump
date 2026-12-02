@@ -19,10 +19,10 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - You both run **the same course** at the same time. Your rival runs next to you as a see-through ghost with their name above.
 - Every 5 coins (or a monster stomp) charge an **ATTACK**: send your rival a flight case, flying TVs or a monster.
 - Quick taunts: *Haha!*, *GG*, *Döner?!*, *Scheiße!*
-- Whoever still has lives left at the end wins. Winning raises your rating, losing lowers it (Elo, like chess).
-- Ranks: Praktikant → Azubi → Techniker → Bühnenmeister → Messe-Profi → Messe-Legende.
+- Everyone starts with 1000 points. Winning earns points and losing costs points (more for beating a stronger player).
+- Medals by points: Bronze (start) → Silver 1050 → Gold 1150 → Platinum 1250 → Diamond 1350 → Champion 1500.
 - Each player has a **profile** with wins, losses, K/D, win rate, hits, streaks, solo best, head-to-head and recent duels.
-- The **SLD News** board opens with the game and shows recent duels, records, rank-ups, streaks and new players.
+- The **SLD News** board opens with the game and shows recent duels, records, new medals, streaks and new players.
 
 ## Controls
 - **Tap / Space / ↑**: jump. Tap again in the air for a flip (double jump).

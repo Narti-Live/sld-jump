@@ -83,7 +83,8 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 .cols{display:block}
 .duelb{background:#e2552b;box-shadow:0 5px 0 #a8391a;margin-left:6px}
 .duelb:active{box-shadow:0 2px 0 #a8391a}
-.tier{display:inline-block;font:800 11.5px Nunito,sans-serif;color:#fff;background:var(--c);border-radius:999px;padding:2px 8px;white-space:nowrap;vertical-align:middle}
+.tier{display:inline-flex;align-items:center;gap:4px;font:800 11.5px Nunito,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--c);border-radius:999px;padding:1px 8px 1px 3px;white-space:nowrap;vertical-align:middle}
+.med{width:14px;height:14px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85) 0 18%,transparent 40%),var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
 .tabs{display:flex;gap:6px;justify-content:center;margin:0 0 8px}.tab{appearance:none;border:2px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 16px;font:800 13px Nunito,sans-serif;cursor:pointer;min-height:36px}.tab.on{border-color:var(--blue);background:#eaf3ff}
 .lb .n{cursor:pointer}.lb .n:hover{color:var(--blue)}.lb .wl{font-size:12px;color:var(--mut);font-weight:800}
 .lb li.d{grid-template-columns:2em 1fr auto auto}
@@ -110,7 +111,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:#e2552b;width:100%}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:8px 0}
 .vs div{display:flex;flex-direction:column;align-items:center;gap:2px}.vs img{width:52px;height:68px;object-fit:cover;border-radius:50%}
-.vs .tier{color:#fff}
+.vs .tier{color:var(--ink)}
 .vs i{font:400 24px "Lilita One",sans-serif;color:#e2552b;font-style:normal}.vs span{font-size:12px;font-weight:800;color:var(--mut)}
 .dh{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
 .emos{display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap;max-width:60vw}
@@ -302,15 +303,15 @@ const TX={
   err:{name_taken:'That name is already taken.',bad_login:'Wrong name or password.',password_short:'Password needs at least 4 characters.',name_invalid:'Name: 2–20 letters, numbers, space, . _ -',net:'No connection. Try again.',too_fast:'Slow down a little.'},
   saved:b=>`Saved to the SLD Top 10 ✓ Your best: ${b}`,saving:'Saving…',notSaved:'Log in to get on the SLD Top 10.',queued:'No connection. Your score is saved and will be uploaded later.',
   lbEmpty:'No scores yet. Be the first!',duel:'Duel',duelTab:'Duel ranking',play:'Play',onlineNow:'ONLINE NOW',cancel:'Cancel',challenge:'Challenge',accept:'Accept!',decline:'Decline',rematch:'Rematch',
-  how:'Same course, 3 lives each. Every 5 coins charge an <b>ATTACK</b>: send flight cases, flying TVs and monsters to your rival. Jump on monsters to charge faster. Last one running wins and climbs the ranking.',
+  how:'Same course, 3 lives each. Every 5 coins charge an <b>ATTACK</b>: send flight cases, flying TVs and monsters to your rival. Jump on monsters to charge faster. Last one running wins points and earns better medals.',
   duelBtn:n=>`⚔ Duel${n?` · ${n} online`:''}`,needLogin:'Log in to play duels.',nobody:'Nobody else is online right now. Send your colleagues the link!',
   st_menu:'in the menu',st_solo:'running solo',st_duel:'in a duel',waiting:n=>`Waiting for ${n}…`,noAnswer:'No answer. Try again later.',busy:n=>`${n} is busy right now.`,declined:n=>`${n} declined.`,
   challenges:n=>`${n} challenges you!`,connecting:'Connecting…',connFail:'Could not connect to your rival.',oppLeft:n=>`${n} left the duel.`,
   win:'You won!',lose:n=>`${n} beat you.`,winSub:n=>`You beat ${n}.`,forfeit:'Your rival disconnected.',
   ds:['Hits','Hits taken','Distance','Coins'],atkReady:'⚡ Attack ready!',atkSent:'Sent!',hitIt:'Hit!',incoming:(n,k)=>`⚠ ${n}: ${k}`,atkNames:{case:'Flight case!',tv:'TV incoming!',mon:'Monster!'},
   pf:['Wins','Losses','K/D','Win rate','Hits','Best streak','Solo best','Runs','Rank'],h2h:(a,b,n)=>`You vs ${n}: ${a} – ${b}`,since:'Player since',noDuels:'No duels yet.',vs:'vs',
-  nw:{duel:(a,b,n,m)=>`${a} beat ${b} <span class="up">+${n}</span>${m>=3?` · ${m} wins in a row`:''}`,join:a=>`${a} joined SLD Jump. Welcome!`,record:(a,n)=>`${a} set a new solo record: <b>${n}</b>`,rank:(a,t)=>`${a} reached ${t}`,streak:(a,n)=>`${a} is on fire: ${n} wins in a row`},
-  nk:{duel:'DUEL',join:'NEW',record:'RECORD',rank:'RANK UP',streak:'STREAK'},noNews:'Nothing happened yet. Start the first duel!',lbLoad:'Loading…',lbErr:'Could not load the Top 10.',notConn:'Top 10 is not connected yet.',
+  nw:{duel:(a,b,n,m)=>`${a} beat ${b} <span class="up">+${n}</span>${m>=3?` · ${m} wins in a row`:''}`,join:a=>`${a} joined SLD Jump. Welcome!`,record:(a,n)=>`${a} set a new solo record: <b>${n}</b>`,rank:(a,t)=>`${a} won the ${t} medal`,streak:(a,n)=>`${a} is on fire: ${n} wins in a row`},
+  nk:{duel:'DUEL',join:'NEW',record:'RECORD',rank:'MEDAL',streak:'STREAK'},noNews:'Nothing happened yet. Start the first duel!',lbLoad:'Loading…',lbErr:'Could not load the Top 10.',notConn:'Top 10 is not connected yet.',
   bestN:n=>'Best '+n,tot:n=>`${n} döner eaten so far`,newBest:'New record! Show-off.',bestM:(m,n)=>`Best (${m}): ${n}`,
   st:['Distance','Döner','Coins','Stomps'],life:'+1 life',dark:'Night falls…',morning:'Guten Morgen!',
   time:d=>[`Time's up! ${d} döner devoured.`,'The clock was faster than you.']},
@@ -322,15 +323,15 @@ const TX={
   err:{name_taken:'Der Name ist schon vergeben.',bad_login:'Name oder Passwort falsch.',password_short:'Passwort braucht mindestens 4 Zeichen.',name_invalid:'Name: 2–20 Buchstaben, Zahlen, Leerzeichen, . _ -',net:'Keine Verbindung. Nochmal versuchen.',too_fast:'Nicht so schnell.'},
   saved:b=>`In der SLD Top 10 gespeichert ✓ Dein Rekord: ${b}`,saving:'Speichere…',notSaved:'Einloggen, um in die SLD Top 10 zu kommen.',queued:'Keine Verbindung. Dein Ergebnis ist gesichert und wird später hochgeladen.',
   lbEmpty:'Noch keine Punkte. Sei der Erste!',duel:'Duell',duelTab:'Duell-Ranking',play:'Spielen',onlineNow:'JETZT ONLINE',cancel:'Abbrechen',challenge:'Herausfordern',accept:'Annehmen!',decline:'Ablehnen',rematch:'Revanche',
-  how:'Gleiche Strecke, je 3 Leben. Alle 5 Münzen laden einen <b>ANGRIFF</b>: schick Flightcases, fliegende Fernseher und Monster zu deinem Gegner. Monster plätten lädt schneller. Wer zuletzt noch läuft, gewinnt und steigt im Ranking.',
+  how:'Gleiche Strecke, je 3 Leben. Alle 5 Münzen laden einen <b>ANGRIFF</b>: schick Flightcases, fliegende Fernseher und Monster zu deinem Gegner. Monster plätten lädt schneller. Wer zuletzt noch läuft, gewinnt Punkte und bessere Medaillen.',
   duelBtn:n=>`⚔ Duell${n?` · ${n} online`:''}`,needLogin:'Einloggen, um Duelle zu spielen.',nobody:'Gerade ist sonst niemand online. Schick deinen Kollegen den Link!',
   st_menu:'im Menü',st_solo:'läuft solo',st_duel:'im Duell',waiting:n=>`Warte auf ${n}…`,noAnswer:'Keine Antwort. Später nochmal versuchen.',busy:n=>`${n} ist gerade beschäftigt.`,declined:n=>`${n} hat abgelehnt.`,
   challenges:n=>`${n} fordert dich heraus!`,connecting:'Verbinde…',connFail:'Verbindung zum Gegner fehlgeschlagen.',oppLeft:n=>`${n} hat das Duell verlassen.`,
   win:'Du hast gewonnen!',lose:n=>`${n} hat dich besiegt.`,winSub:n=>`Du hast ${n} besiegt.`,forfeit:'Dein Gegner ist weg.',
   ds:['Treffer','Abbekommen','Strecke','Münzen'],atkReady:'⚡ Angriff bereit!',atkSent:'Geschickt!',hitIt:'Treffer!',incoming:(n,k)=>`⚠ ${n}: ${k}`,atkNames:{case:'Flightcase!',tv:'Fernseher!',mon:'Monster!'},
   pf:['Siege','Niederlagen','K/D','Siegquote','Treffer','Beste Serie','Solo-Rekord','Läufe','Platz'],h2h:(a,b,n)=>`Du gegen ${n}: ${a} – ${b}`,since:'Dabei seit',noDuels:'Noch keine Duelle.',vs:'gegen',
-  nw:{duel:(a,b,n,m)=>`${a} hat ${b} besiegt <span class="up">+${n}</span>${m>=3?` · ${m} Siege in Folge`:''}`,join:a=>`${a} spielt jetzt mit. Willkommen!`,record:(a,n)=>`${a} hat einen neuen Solo-Rekord: <b>${n}</b>`,rank:(a,t)=>`${a} ist jetzt ${t}`,streak:(a,n)=>`${a} ist nicht zu stoppen: ${n} Siege in Folge`},
-  nk:{duel:'DUELL',join:'NEU',record:'REKORD',rank:'AUFSTIEG',streak:'SERIE'},noNews:'Noch nichts passiert. Starte das erste Duell!',lbLoad:'Lade…',lbErr:'Top 10 konnte nicht geladen werden.',notConn:'Top 10 ist noch nicht verbunden.',
+  nw:{duel:(a,b,n,m)=>`${a} hat ${b} besiegt <span class="up">+${n}</span>${m>=3?` · ${m} Siege in Folge`:''}`,join:a=>`${a} spielt jetzt mit. Willkommen!`,record:(a,n)=>`${a} hat einen neuen Solo-Rekord: <b>${n}</b>`,rank:(a,t)=>`${a} hat die ${t}-Medaille geholt`,streak:(a,n)=>`${a} ist nicht zu stoppen: ${n} Siege in Folge`},
+  nk:{duel:'DUELL',join:'NEU',record:'REKORD',rank:'MEDAILLE',streak:'SERIE'},noNews:'Noch nichts passiert. Starte das erste Duell!',lbLoad:'Lade…',lbErr:'Top 10 konnte nicht geladen werden.',notConn:'Top 10 ist noch nicht verbunden.',
   bestN:n=>'Rekord '+n,tot:n=>`Insgesamt ${n} Döner gegessen`,newBest:'Neuer Rekord! Angeber.',bestM:(m,n)=>`Rekord (${m}): ${n}`,
   st:['Strecke','Döner','Münzen','Stomps'],life:'+1 Leben',dark:'Es wird dunkel…',morning:'Guten Morgen!',
   time:d=>[`Zeit um! ${d} Döner verdrückt.`,'Die Uhr war schneller als du.']}};
@@ -917,9 +918,11 @@ addEventListener('online',()=>flush());
 
 
 // ======================================================================= social: lobby, duels, profiles, news
-const TIERS={intern:['Praktikant','#8a95a3'],azubi:['Azubi','#3d8fe0'],tech:['Techniker','#22a06b'],master:['Bühnenmeister','#d39b00'],pro:['Messe-Profi','#e2552b'],legend:['Messe-Legende','#8b45f0']};
-const tierOf=r=>r>=1500?'legend':r>=1350?'pro':r>=1200?'master':r>=1050?'tech':r>=900?'azubi':'intern';
-const badge=r=>{const k=tierOf(+r||0);return `<span class="tier" style="--c:${TIERS[k][1]}">${TIERS[k][0]} · ${+r||0}</span>`};
+const MEDALS={bronze:['#c27a3a','Bronze','Bronze'],silver:['#9aa6b2','Silver','Silber'],gold:['#e0b100','Gold','Gold'],platinum:['#5fb3c9','Platinum','Platin'],diamond:['#6c7cff','Diamond','Diamant'],champion:['#e2552b','Champion','Champion']};
+const tierOf=r=>r>=1500?'champion':r>=1350?'diamond':r>=1250?'platinum':r>=1150?'gold':r>=1050?'silver':'bronze';
+const medalName=k=>{const m=MEDALS[k]||MEDALS.bronze;return cfg.lang==='de'?m[2]:m[1]};
+const badge=r=>{const k=tierOf(+r||0);return `<span class="tier" style="--c:${MEDALS[k][0]}"><i class="med"></i>${medalName(k)} · ${+r||0} ${cfg.lang==='de'?'Pkt':'pts'}</span>`};
+const medalBadge=k=>`<span class="tier" style="--c:${(MEDALS[k]||MEDALS.bronze)[0]}"><i class="med"></i>${medalName(k)}</span>`;
 const EMO=['Haha!','GG','Döner?!','Scheiße!'];
 const faceSrc=h=>'face'+(['A','B','C','D'].includes(h)?h:'A')+'.webp';
 let sbc=null,lobby=null,online={},myStatus='menu',duel=null,pendingInv=null,incoming=null,invTimer=null,toastT=null;
@@ -1112,7 +1115,7 @@ async function showNews(){
   renderNewsOnline();if(!ONLINE){$('feed').innerHTML=`<li class="empty">${esc(T.notConn)}</li>`;return}
   $('feed').innerHTML=`<li class="empty">${esc(T.lbLoad)}</li>`;
   try{const rows=await rpc('sld_news',{p_limit:20});const rf=new Intl.RelativeTimeFormat(cfg.lang,{numeric:'auto'}),B=n=>`<b data-p="${esc(n)}">${esc(n)}</b>`;
-    $('feed').innerHTML=rows.length?rows.map(r=>{const f=T.nw[r.kind];if(!f)return'';const tx=r.kind==='duel'?f(B(r.a),B(r.b),r.n,r.m):r.kind==='rank'?f(B(r.a),badge(r.b==='legend'?1500:r.b==='pro'?1350:r.b==='master'?1200:r.b==='tech'?1050:900).replace(/ · \d+/,'')):r.kind==='record'||r.kind==='streak'?f(B(r.a),esc(r.n)):f(B(r.a));
+    $('feed').innerHTML=rows.length?rows.map(r=>{const f=T.nw[r.kind];if(!f)return'';const tx=r.kind==='duel'?f(B(r.a),B(r.b),r.n,r.m):r.kind==='rank'?f(B(r.a),medalBadge(r.b)):r.kind==='record'||r.kind==='streak'?f(B(r.a),esc(r.n)):f(B(r.a));
       return `<li><span class="k" style="background:${NKC[r.kind]||'#6b717c'}">${esc(T.nk[r.kind]||r.kind)}</span><span>${tx}</span><time>${ago(r.at,rf)}</time></li>`}).join(''):`<li class="empty">${esc(T.noNews)}</li>`;
   }catch(e){$('feed').innerHTML=`<li class="empty">${esc(T.lbErr)}</li>`}
 }

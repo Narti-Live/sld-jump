@@ -1,4 +1,4 @@
-# SLD Jump v2.1
+# SLD Jump v2.2
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,14 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v2.2
+- **Slide:** hold ⬇ (or ↓ / swipe down) to slide under trusses, line arrays and hanging banners.
+- **Helmet:** hold ⛑ (or H) when something falls (moving heads, stage lights, speakers, cases, the monsters' TVs). The yellow ring shows how much helmet time is left; it refills when you let go.
+- **Genie lift:** a technician rides up on a Genie lift with a truss. Double-jump over it, or stomp him (+40).
+- **SLD truck:** jump onto the white SLD truck and run across the roof (+25 "Truck surfer"), with coins on top.
+- **More event tech:** cable ramps, fog machines (fog!), rolling cable drums, pallet trucks, and combinations that mix them.
+- **Anti-cheat:** every run is registered on the server when it starts, and the score is checked against the real playing time. One score per run. The old way of sending scores is switched off. Duel wins by "disconnect" only count if the rival really went offline. Sign-ups are rate-limited.
 
 ## What's new in v2.0
 - **Top 10 for every map:** All maps, Messe and Lager tabs, plus the Duel ranking.
@@ -47,7 +55,7 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 ## Admin: accounts, Top 10 and backups
 - All players, scores and duels live in a free Supabase database, **separate from this website**. Updating the game never touches it.
 - Database updates are only ever **additive** (new columns/tables/functions). They never delete players or scores and are safe to run again.
-- Full setup: [`supabase-setup.sql`](supabase-setup.sql). Update for duels: [`supabase-update-2.sql`](supabase-update-2.sql).
+- Full setup: [`supabase-setup.sql`](supabase-setup.sql). Updates: [`supabase-update-2.sql`](supabase-update-2.sql) (duels), [`supabase-update-3.sql`](supabase-update-3.sql) (anti-cheat).
 - **Keep-alive + backup:** the workflow in `.github/workflows/keepalive-backup.yml` runs every day. It wakes the database so Supabase never pauses it. If the `BACKUP_PASSWORD` secret is set, it also saves an encrypted copy of everything to the `backups` branch and keeps the last 90 days.
 - **Reading a backup:** `openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in sld-backup-DATE.json.enc -out backup.json`, using your backup password.
 - **Resetting a password:** `update players set pass_hash = extensions.crypt('newpass', extensions.gen_salt('bf')) where lower(name) = lower('Berk');`

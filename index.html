@@ -46,7 +46,8 @@ button{font:inherit;color:inherit}
 .logo span{color:var(--blue)}
 .sub{margin:4px 0 6px!important;font-size:14px;color:var(--mut)!important}
 .lab{font:800 12px Nunito,sans-serif;letter-spacing:.03em;color:var(--mut);text-align:left;margin:12px 2px 6px}
-.heroes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.heroes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hero b{font-size:16px!important}
 .opt{appearance:none;border:2px solid var(--line);background:var(--soft);border-radius:16px;cursor:pointer;text-align:left;transition:transform .08s}
 .opt:active{transform:scale(.97)}.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .opt.on{border-color:var(--blue);background:#eaf3ff;box-shadow:0 0 0 3px rgba(47,143,240,.16)}
@@ -110,7 +111,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
   .btn.ghost{padding:8px 18px;font-size:18px}
   .pill{font-size:17px;padding:6px 11px}.hb{width:36px;height:36px;font-size:14px}
   .tips,.sub,.tot{display:none}
-  .hero{min-height:0;padding:4px;flex-direction:row;justify-content:center}.hero img{width:30px;height:40px}.hero b{font-size:16px}
+  .hero{min-height:0;padding:4px 2px;gap:2px}.hero img{width:26px;height:34px}.hero b{font-size:13.5px!important}
   .mode{min-height:44px;padding:5px 10px}.loc{min-height:40px;padding:6px 4px}
   .opts{margin-top:6px}.tog{min-height:32px;padding:6px 12px}
 }
@@ -136,6 +137,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
         <button class="opt hero" data-v="A"><img src="faceA.webp" alt=""><b>Brille</b></button>
         <button class="opt hero" data-v="B"><img src="faceB.webp" alt=""><b>Berk</b></button>
         <button class="opt hero" data-v="C"><img src="faceC.webp" alt=""><b>Justinas</b></button>
+        <button class="opt hero" data-v="D"><img src="faceD.webp" alt=""><b>David</b></button>
       </div>
       <div class="note" data-k="monsNote"></div>
     </div>
@@ -200,7 +202,7 @@ const cfg={hero:st.get('hero','A'),mode:'classic',loc:st.get('loc','messe'),musi
 const bests={classic:st.get('best_classic',oldBest)};
 let totDoner=st.get('totDoner',0);
 const TX={
- en:{score:'SCORE',best:'BEST',sub:'After-work escape through Messe and warehouse',who:'WHO RUNS?',where:'LOCATION',modeL:'MODE',monsNote:'The other two become the monsters.',lager:'SLD Warehouse',random:'Random',
+ en:{score:'SCORE',best:'BEST',sub:'After-work escape through Messe and warehouse',who:'WHO RUNS?',where:'LOCATION',modeL:'MODE',monsNote:'The others become the monsters.',lager:'SLD Warehouse',random:'Random',
   m_classic:'Endless',d_classic:'3 lives · keeps getting faster',m_rush:'Döner Rush',d_rush:'60 seconds · grab everything',m_hard:'Hardcore',d_hard:'1 life · full speed · points ×2',go:"Let's go!",
   tipT:'Tap = jump · tap again in the air = flip · swipe down = drop fast',tipP:'<kbd>Space</kbd> jump · <kbd>↓</kbd> drop · <kbd>P</kbd> pause · <kbd>M</kbd> music · <kbd>F</kbd> fullscreen',
   coffee:'Coffee break?',resume:'Resume',menu:'Menu',again:'Again!',music:'Music',sound:'Sound',on:'on',off:'off',lang:'Deutsch',nameL:'NAME',passL:'PASSWORD',back:'Back',login:'Log in',register:'Create account',loginT:'Log in',registerT:'Register',
@@ -211,7 +213,7 @@ const TX={
   bestN:n=>'Best '+n,tot:n=>`${n} döner eaten so far`,newBest:'New record! Show-off.',bestM:(m,n)=>`Best (${m}): ${n}`,
   st:['Distance','Döner','Coins','Stomps'],life:'+1 life',dark:'Night falls…',morning:'Guten Morgen!',
   time:d=>[`Time's up! ${d} döner devoured.`,'The clock was faster than you.']},
- de:{score:'PUNKTE',best:'REKORD',sub:'Feierabend-Flucht durch Messe und Lager',who:'WER LÄUFT?',where:'ORT',modeL:'MODUS',monsNote:'Die anderen zwei werden zu Monstern.',lager:'SLD Lager',random:'Zufall',
+ de:{score:'PUNKTE',best:'REKORD',sub:'Feierabend-Flucht durch Messe und Lager',who:'WER LÄUFT?',where:'ORT',modeL:'MODUS',monsNote:'Die anderen werden zu Monstern.',lager:'SLD Lager',random:'Zufall',
   m_classic:'Endlos',d_classic:'3 Leben · wird immer schneller',m_rush:'Döner-Rush',d_rush:'60 Sekunden · alles einsammeln',m_hard:'Hardcore',d_hard:'1 Leben · Vollgas · Punkte ×2',go:"Los geht's!",
   tipT:'Tippen = springen · in der Luft nochmal = Salto · nach unten wischen = schnell runter',tipP:'<kbd>Space</kbd> springen · <kbd>↓</kbd> schnell runter · <kbd>P</kbd> Pause · <kbd>M</kbd> Musik · <kbd>F</kbd> Vollbild',
   coffee:'Kurz Kaffee holen?',resume:'Weiter',menu:'Menü',again:'Nochmal!',music:'Musik',sound:'Sound',on:'an',off:'aus',lang:'English',nameL:'NAME',passL:'PASSWORT',back:'Zurück',login:'Einloggen',register:'Konto erstellen',loginT:'Einloggen',registerT:'Registrieren',
@@ -227,9 +229,9 @@ function applyLang(){document.documentElement.lang=cfg.lang;for(const el of docu
 const PC=matchMedia('(pointer:fine)').matches&&matchMedia('(hover:hover)').matches;
 if(PC)document.documentElement.classList.add('pc');
 
-const FACES={A:new Image(),B:new Image(),C:new Image()};FACES.A.src='faceA.webp';FACES.B.src='faceB.webp';FACES.C.src='faceC.webp';
+const FACES={A:new Image(),B:new Image(),C:new Image(),D:new Image()};FACES.A.src='faceA.webp';FACES.B.src='faceB.webp';FACES.C.src='faceC.webp';FACES.D.src='faceD.webp';
 const ok=img=>img.complete&&img.naturalWidth>0;
-const others=h=>['A','B','C'].filter(x=>x!==h);
+const others=h=>['A','B','C','D'].filter(x=>x!==h);
 
 const MODES={
   classic:{name:'Endlos',lives:3,base:330,max:1080,ramp:95,wOb:5,wOb2:2,wMon:2.2,wCoin:2.2,wDoner:.8,monFrom:55,friend:.32,mult:1,timer:0,gap:1},
@@ -348,7 +350,7 @@ function drawHero(x,y,k,mode,spin,hid){
   const tt=t,s=Math.sin(tt*15);
   const l1=mode==='run'?Math.max(0,s)*18:mode==='air'?16:0,l2=mode==='run'?Math.max(0,-s)*18:mode==='air'?5:0;
   const bob=mode==='idle'?Math.sin(tt*3)*1.5:mode==='run'?-Math.abs(s)*3:0;
-  const TOP={A:'#1c1e23',B:'#2a2a2f',C:'#56593f'}[hid],TOP2={A:'#15171b',B:'#1d1d21',C:'#45482f'}[hid],PANTS={A:'#2e4a72',B:'#2b2e36',C:'#24262c'}[hid],SKIN='#e3b090';
+  const TOP={A:'#1c1e23',B:'#2a2a2f',C:'#56593f',D:'#151619'}[hid],TOP2={A:'#15171b',B:'#1d1d21',C:'#45482f',D:'#0c0d0f'}[hid],PANTS={A:'#2e4a72',B:'#2b2e36',C:'#24262c',D:'#3a3d45'}[hid],SKIN='#e3b090';
   ctx.save();ctx.translate(x,y);
   if(spin){ctx.translate(0,-95*k);ctx.rotate(spin);ctx.translate(0,95*k)}
   ctx.scale(k,k*(1-p.squash*.12));
@@ -359,10 +361,10 @@ function drawHero(x,y,k,mode,spin,hid){
   ctx.translate(0,bob);
   ctx.fillStyle=TOP;rr(-28,-130,56,76,15);ctx.fill();
   ctx.fillStyle=TOP2;rr(-28,-63,56,9,4);ctx.fill();
-  if(hid==='A'){ctx.fillStyle='#262931';rr(-18,-82,36,18,6);ctx.fill()}else if(hid==='C'){ctx.strokeStyle='#8c8f7a';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(12,-128);ctx.lineTo(12,-56);ctx.stroke();ctx.fillStyle='#b9bcae';ctx.fillRect(9.5,-124,5,9)}
+  if(hid==='A'){ctx.fillStyle='#262931';rr(-18,-82,36,18,6);ctx.fill()}else if(hid==='D'){ctx.strokeStyle='#55585f';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-24,-112);ctx.quadraticCurveTo(0,-104,24,-112);ctx.stroke();ctx.strokeStyle='#2c2e33';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(12,-128);ctx.lineTo(12,-56);ctx.stroke();ctx.fillStyle='#3a3c42';for(const by of[-120,-100,-80])ell(12,by,2.2,2.2,'#3a3c42')}else if(hid==='C'){ctx.strokeStyle='#8c8f7a';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(12,-128);ctx.lineTo(12,-56);ctx.stroke();ctx.fillStyle='#b9bcae';ctx.fillRect(9.5,-124,5,9)}
   else{ctx.strokeStyle='#55575e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(4,-126);ctx.lineTo(4,-56);ctx.stroke();ctx.fillStyle='#3a3a41';ctx.beginPath();ctx.moveTo(-14,-128);ctx.lineTo(0,-108);ctx.lineTo(-6,-128);ctx.fill();ctx.beginPath();ctx.moveTo(18,-128);ctx.lineTo(6,-108);ctx.lineTo(10,-128);ctx.fill()}
   ctx.font='400 21px "Lilita One",Impact,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillStyle='#e8483b';const sx={A:0,B:-10,C:-8}[hid];ctx.fillText('SLD',sx+1.2,-94.8);ctx.fillStyle='#4aa8ff';ctx.fillText('SLD',sx,-96);
+  ctx.fillStyle='#e8483b';const sx={A:0,B:-10,C:-8,D:-8}[hid];ctx.fillText('SLD',sx+1.2,-94.8);ctx.fillStyle='#4aa8ff';ctx.fillText('SLD',sx,-96);
   const air=mode==='air';
   for(const[sx,base]of[[-25,.2],[25,-.2]]){
     ctx.save();ctx.translate(sx,-122);
@@ -370,11 +372,11 @@ function drawHero(x,y,k,mode,spin,hid){
     ctx.fillStyle=TOP;rr(-7,0,14,48,7);ctx.fill();ctx.fillStyle=TOP2;ctx.fillRect(-7,40,14,6);
     ell(0,52,6.5,6.5,SKIN);ctx.restore();
   }
-  if(hid==='C'){ell(0,-130,33,14,TOP2)}
+  if(hid==='C'||hid==='D'){ell(0,-130,33,14,TOP2)}
   if(hid==='A'){ell(0,-128,31,12,TOP2);ctx.strokeStyle='#d6d8dc';ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-7,-124);ctx.lineTo(-9,-110);ctx.moveTo(7,-124);ctx.lineTo(9,-110);ctx.stroke()}
   ctx.fillStyle='#c99271';ctx.fillRect(-8,-140,16,14);
   ctx.save();if(state==='over'){ctx.translate(0,-128);ctx.rotate(-.18);ctx.translate(0,128)}
-  face(FACES[hid],0,-125,hid==='C'?84:103);ctx.restore();
+  face(FACES[hid],0,-125,hid==='C'?84:hid==='D'?100:103);ctx.restore();
   ctx.restore();
 }
 

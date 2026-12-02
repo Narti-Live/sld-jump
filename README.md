@@ -1,4 +1,4 @@
-# SLD Jump
+# SLD Jump v2.0
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,14 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v2.0
+- **Top 10 for every map:** All maps, Messe and Lager tabs, plus the Duel ranking.
+- **Profiles show the duel record against every player** (e.g. Berk 4 – 1), plus *Nemesis* (who beats you most) and *Favourite opponent*, and personal bests per map.
+- **Daily missions:** 3 new ones each day (the same for everyone), with a day streak 🔥.
+- **Record chase:** while running, the next player above you on the Top 10 is shown, with "Overtook X!" when you pass them, "NEUER REKORD!" when you beat your best, and "X points to beat Y" after each run.
+- **Animations:** cards pop in, lists slide in, the score bounces, medals shine, numbers count up, and missions end in confetti.
+- **Fixes:** the phone HUD no longer gets squeezed, profiles show the right face, the floating points no longer cover your face, and an old database is handled gracefully.
 
 ## Duels (online 1-vs-1)
 - Tap **⚔ Duel** to see which colleagues are online right now, and challenge one.

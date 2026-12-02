@@ -337,3 +337,55 @@ grant execute on function public.sld_tier(int), public.sld_register(text,text), 
   public.sld_match_accept(uuid,uuid), public.sld_match_result(uuid,uuid,boolean,int,int,int,int),
   public.sld_match_get(uuid), public.sld_rank_top(int), public.sld_profile(text,uuid), public.sld_news(int),
   public.sld_backup(text) to anon, authenticated;
+
+
+-- ---------------------------------------------------------------- v2.0: Top 10 per map + head-to-head records
+alter table public.scores add column if not exists loc text;
+create index if not exists scores_loc on public.scores (loc, score desc);
+
+create or replace function public.sld_submit2(p_token uuid, p_score int, p_meters int, p_doner int, p_stomps int, p_loc text)
+returns json language plpgsql security definer set search_path = public as $$
+declare pid bigint; pname text; last_at timestamptz; b int; rec int; sc int := greatest(0, least(coalesce(p_score,0), 1000000));
+        lc text := case when p_loc in ('messe','lager') then p_loc end;
+begin
+  select s.player_id, p.name into pid, pname from sessions s join players p on p.id = s.player_id where s.token = p_token;
+  if pid is null then raise exception 'bad_session'; end if;
+  select max(created_at) into last_at from scores where player_id = pid;
+  if last_at is not null and last_at > now() - interval '3 seconds' then raise exception 'too_fast'; end if;
+  select coalesce(max(score), 0) into rec from scores;
+  insert into scores (player_id, score, meters, doner, stomps, loc) values (pid, sc, p_meters, p_doner, p_stomps, lc);
+  if sc > rec and sc >= 100 then insert into news (kind, a, n) values ('record', pname, sc); end if;
+  select max(score) into b from scores where player_id = pid;
+  return json_build_object('best', b);
+end $$;
+
+create or replace function public.sld_top_loc(p_loc text, p_limit int default 10)
+returns table (name text, best int, games bigint)
+language sql security definer set search_path = public as $$
+  select p.name, max(s.score)::int as best, count(*) as games
+  from scores s join players p on p.id = s.player_id
+  where s.loc = p_loc
+  group by p.id, p.name
+  order by best desc, min(s.created_at) asc
+  limit least(greatest(coalesce(p_limit,10),1), 50);
+$$;
+
+create or replace function public.sld_profile2(p_name text, p_token uuid default null)
+returns json language plpgsql security definer set search_path = public as $$
+declare base json; r players; rivals json; bm int; bl int;
+begin
+  base := sld_profile(p_name, p_token);
+  select * into r from players where lower(name) = lower(btrim(p_name));
+  select coalesce(json_agg(x order by x.total desc, x.w desc), '[]'::json) into rivals from (
+    select o.name as opp, count(*) filter (where q.winner = r.id) as w, count(*) filter (where q.winner <> r.id) as l, count(*) as total
+    from (select m.winner, case when m.p1 = r.id then m.p2 else m.p1 end as oid
+          from matches m where m.finished_at is not null and (m.p1 = r.id or m.p2 = r.id)) q
+    join players o on o.id = q.oid group by o.name) x;
+  select coalesce(max(score),0) into bm from scores where player_id = r.id and loc = 'messe';
+  select coalesce(max(score),0) into bl from scores where player_id = r.id and loc = 'lager';
+  return (base::jsonb || jsonb_build_object('rivals', rivals, 'best_messe', bm, 'best_lager', bl,
+    'online_at', r.last_seen))::json;
+end $$;
+
+grant execute on function public.sld_submit2(uuid,int,int,int,int,text), public.sld_top_loc(text,int),
+  public.sld_profile2(text,uuid) to anon, authenticated;

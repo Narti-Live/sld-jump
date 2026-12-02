@@ -83,6 +83,11 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 @keyframes wob{0%{transform:scale(.2) rotate(-14deg)}60%{transform:scale(1.18) rotate(5deg)}100%{transform:scale(1) rotate(-3deg)}}
 .pc canvas.playing{cursor:none}
 .cols{display:block}
+.fl{width:12px;height:16px;vertical-align:-2px;flex:none}
+.sline{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:2px}
+.sline b{color:#c2410c;font-weight:800}
+.feed li.unseen{background:linear-gradient(90deg,#fff6e0,transparent 70%)}
+.feed li.unseen .k{box-shadow:0 0 0 2px #fff,0 0 0 4px #ffcf33}
 .rb{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:10px;z-index:3}
 .rb button{appearance:none;border:0;touch-action:none;user-select:none;-webkit-user-select:none;width:68px;height:68px;border-radius:50%;background:rgba(20,22,27,.6);color:#fff;font:400 28px system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3)}
 .rb button small{display:none;font:800 10px Nunito,sans-serif;opacity:.8}.pc .rb button small{display:block}.pc .rb button{width:56px;height:56px;font-size:22px}
@@ -268,7 +273,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
   <div class="tips"><span class="tcon" data-k="tipT"></span><span class="pcon" data-k="tipP"></span></div>
   <div class="mis" id="mis"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v2.2</div>
+  <div class="ver">SLD Jump v2.3</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -392,9 +397,9 @@ const TX={
   swapReg:'No account yet? Register',swapLog:'Already registered? Log in',loggedAs:n=>`Playing as <b>${n}</b>`,logout:'Log out',acctBtn:'Log in / Register',
   err:{name_taken:'That name is already taken.',bad_login:'Wrong name or password.',password_short:'Password needs at least 4 characters.',name_invalid:'Name: 2–20 letters, numbers, space, . _ -',net:'No connection. Try again.',too_fast:'Slow down a little.'},
   saved:b=>`Saved to the SLD Top 10 ✓ Your best: ${b}`,saving:'Saving…',notSaved:'Log in to get on the SLD Top 10.',queued:'No connection. Your score is saved and will be uploaded later.',
-  lbEmpty:'No scores yet. Be the first!',allMaps:'All maps',rejected:'This score was not accepted by the server.',noRun:'Not saved: the run started without a connection.',hSlide:'DUCKEN!',hHelm:'HELM AUF!',hGenie:'DOPPELSPRUNG!',tGenie:'Genie lift going up: jump twice to get over it, or stomp the technician',hTruck:'AUF DEN TRUCK!',tTruck:'Jump onto the SLD truck and run across the roof',tSlide:'Duck under it: hold ⬇ (or swipe down / ↓)',tHelm:'Something is falling: hold ⛑ (or H) to wear your helmet',lagerShort:'Lager',rivalsL:'DUEL RECORD AGAINST EVERYONE',recentL:'RECENT DUELS',noRivals:'No duels yet.',
+  lbEmpty:'No scores yet. Be the first!',allMaps:'All maps',unlock:(n,r)=>`${n} workdays in a row: ${r} unlocked!`,dayN:n=>`Day ${n} in a row. See you tomorrow!`,nextRw:(d,r)=>`${r} in ${d} more day${d===1?'':'s'} · weekends don’t count`,allRw:'All rewards unlocked. Legend.',playToday:n=>`One round today makes it ${n+1}`,rw:{gold:'Gold SLD letters',helmet:'Golden helmet',shoes:'Gold sneakers',trail:'Spark trail'},rejected:'This score was not accepted by the server.',noRun:'Not saved: the run started without a connection.',hSlide:'DUCKEN!',hHelm:'HELM AUF!',hGenie:'DOPPELSPRUNG!',tGenie:'Genie lift going up: jump twice to get over it, or stomp the technician',hTruck:'AUF DEN TRUCK!',tTruck:'Jump onto the SLD truck and run across the roof',tSlide:'Duck under it: hold ⬇ (or swipe down / ↓)',tHelm:'Something is falling: hold ⛑ (or H) to wear your helmet',lagerShort:'Lager',rivalsL:'DUEL RECORD AGAINST EVERYONE',recentL:'RECENT DUELS',noRivals:'No duels yet.',
   nemesis:n=>`Nemesis: ${n}`,favVictim:n=>`Favourite opponent: ${n}`,needUpdate:'The database needs the v2.0 update.',
-  misT:'TODAY’S MISSIONS',streakD:n=>`${n}-day streak`,misDone:'Mission done:',misAll:'All missions done! New ones tomorrow.',
+  misT:'TODAY’S MISSIONS',streakD:n=>`${n} day${n===1?'':'s'} in a row`,misDone:'Mission done:',misAll:'All missions done! New ones tomorrow.',
   chase:(k,n,d)=>`You're #${k} · ${d} point${d===1?'':'s'} to beat ${n}`,chaseTop:'You are #1. Everyone is chasing you.',overtook:n=>`Overtook ${n}!`,next:(n,s)=>`▶ ${n} ${s}`,newPB:'NEUER REKORD!',duel:'Duel',duelTab:'Duel ranking',play:'Play',onlineNow:'ONLINE NOW',cancel:'Cancel',challenge:'Challenge',accept:'Accept!',decline:'Decline',rematch:'Rematch',
   how:'Live 1-vs-1 fight, best of 3 rounds. Move, jump, <b>punch</b>, <b>kick</b> and <b>block</b>. Your power bar fills as you fight: throw a <b>TV</b> or send a rolling <b>flight case</b>. Grab the döner for health. Every fighter is equally strong. Winners earn points.',
   fsx:['Hits','Hits taken','Blocked','Rounds'],rotate:'Tip: turn your phone sideways for the best fight.',giveUp:'Tap ✕ again to give up.',you:'you',roundFor:n=>`Runde: ${n}`,draw:'Unentschieden!',noMeter:'Not enough power',
@@ -403,9 +408,9 @@ const TX={
   challenges:n=>`${n} challenges you!`,connecting:'Connecting…',connFail:'Could not connect to your rival.',oppLeft:n=>`${n} left the duel.`,
   win:'You won!',lose:n=>`${n} beat you.`,winSub:n=>`You beat ${n}.`,forfeit:'Your rival disconnected.',
   ds:['Hits','Hits taken','Distance','Coins'],atkReady:'⚡ Attack ready!',atkSent:'Sent!',hitIt:'Hit!',incoming:(n,k)=>`⚠ ${n}: ${k}`,atkNames:{case:'Flight case!',tv:'TV incoming!',mon:'Monster!'},
-  pf:['Wins','Losses','K/D','Win rate','Hits','Best streak','Points','Duel rank','Runs','Best (all)','Best Messe','Best Lager'],h2h:(a,b,n)=>`You vs ${n}: ${a} – ${b}`,since:'Player since',noDuels:'No duels yet.',vs:'vs',
-  nw:{duel:(a,b,n,m)=>`${a} beat ${b} <span class="up">+${n}</span>${m>=3?` · ${m} wins in a row`:''}`,join:a=>`${a} joined SLD Jump. Welcome!`,record:(a,n)=>`${a} set a new solo record: <b>${n}</b>`,rank:(a,t)=>`${a} won the ${t} medal`,streak:(a,n)=>`${a} is on fire: ${n} wins in a row`},
-  nk:{duel:'DUEL',join:'NEW',record:'RECORD',rank:'MEDAL',streak:'STREAK'},noNews:'Nothing happened yet. Start the first duel!',lbLoad:'Loading…',lbErr:'Could not load the Top 10.',notConn:'Top 10 is not connected yet.',
+  pf:['Wins','Losses','K/D','Win rate','Hits','Best win streak','Points','Duel rank','Runs','Best (all)','Best Messe','Best Lager','Days in a row','Most days in a row',d=>`Played · ${d} day${d===1?'':'s'}`],h2h:(a,b,n)=>`You vs ${n}: ${a} – ${b}`,since:'Player since',noDuels:'No duels yet.',vs:'vs',
+  nw:{duel:(a,b,n,m)=>`${a} beat ${b} <span class="up">+${n}</span>${m>=3?` · ${m} wins in a row`:''}`,join:a=>`${a} joined SLD Jump. Welcome!`,record:(a,n)=>`${a} set a new solo record: <b>${n}</b>`,rank:(a,t)=>`${a} won the ${t} medal`,streak:(a,n)=>`${a} is on fire: ${n} wins in a row`,daystreak:(a,n)=>`${a} has played ${n} workdays in a row`},
+  nk:{duel:'DUEL',join:'NEW',record:'RECORD',rank:'MEDAL',daystreak:'STREAK',streak:'STREAK'},noNews:'Nothing happened yet. Start the first duel!',lbLoad:'Loading…',lbErr:'Could not load the Top 10.',notConn:'Top 10 is not connected yet.',
   bestN:n=>'Best '+n,tot:n=>`${n} döner eaten so far`,newBest:'New record! Show-off.',bestM:(m,n)=>`Best (${m}): ${n}`,
   st:['Distance','Döner','Coins','Stomps'],life:'+1 life',dark:'Night falls…',morning:'Guten Morgen!',
   time:d=>[`Time's up! ${d} döner devoured.`,'The clock was faster than you.']},
@@ -416,9 +421,9 @@ const TX={
   swapReg:'Noch kein Konto? Registrieren',swapLog:'Schon registriert? Einloggen',loggedAs:n=>`Du spielst als <b>${n}</b>`,logout:'Ausloggen',acctBtn:'Einloggen / Registrieren',
   err:{name_taken:'Der Name ist schon vergeben.',bad_login:'Name oder Passwort falsch.',password_short:'Passwort braucht mindestens 4 Zeichen.',name_invalid:'Name: 2–20 Buchstaben, Zahlen, Leerzeichen, . _ -',net:'Keine Verbindung. Nochmal versuchen.',too_fast:'Nicht so schnell.'},
   saved:b=>`In der SLD Top 10 gespeichert ✓ Dein Rekord: ${b}`,saving:'Speichere…',notSaved:'Einloggen, um in die SLD Top 10 zu kommen.',queued:'Keine Verbindung. Dein Ergebnis ist gesichert und wird später hochgeladen.',
-  lbEmpty:'Noch keine Punkte. Sei der Erste!',allMaps:'Alle Orte',rejected:'Dieses Ergebnis wurde vom Server nicht akzeptiert.',noRun:'Nicht gespeichert: die Runde startete ohne Verbindung.',hSlide:'DUCKEN!',hHelm:'HELM AUF!',hGenie:'DOPPELSPRUNG!',tGenie:'Genie-Lift fährt hoch: zweimal springen oder den Techniker plätten',hTruck:'AUF DEN TRUCK!',tTruck:'Spring auf den SLD-Truck und lauf übers Dach',tSlide:'Drunter durch: ⬇ halten (oder nach unten wischen / ↓)',tHelm:'Von oben kommt was: ⛑ halten (oder H) für den Helm',lagerShort:'Lager',rivalsL:'DUELL-BILANZ GEGEN ALLE',recentL:'LETZTE DUELLE',noRivals:'Noch keine Duelle.',
+  lbEmpty:'Noch keine Punkte. Sei der Erste!',allMaps:'Alle Orte',unlock:(n,r)=>`${n} Arbeitstage in Folge: ${r} freigeschaltet!`,dayN:n=>`Tag ${n} in Folge. Bis morgen!`,nextRw:(d,r)=>`${r} in ${d} Tag${d===1?'':'en'} · Wochenenden zählen nicht`,allRw:'Alle Belohnungen freigeschaltet. Legende.',playToday:n=>`Eine Runde heute macht ${n+1} daraus`,rw:{gold:'Goldene SLD-Buchstaben',helmet:'Goldener Helm',shoes:'Goldene Sneaker',trail:'Funkenspur'},rejected:'Dieses Ergebnis wurde vom Server nicht akzeptiert.',noRun:'Nicht gespeichert: die Runde startete ohne Verbindung.',hSlide:'DUCKEN!',hHelm:'HELM AUF!',hGenie:'DOPPELSPRUNG!',tGenie:'Genie-Lift fährt hoch: zweimal springen oder den Techniker plätten',hTruck:'AUF DEN TRUCK!',tTruck:'Spring auf den SLD-Truck und lauf übers Dach',tSlide:'Drunter durch: ⬇ halten (oder nach unten wischen / ↓)',tHelm:'Von oben kommt was: ⛑ halten (oder H) für den Helm',lagerShort:'Lager',rivalsL:'DUELL-BILANZ GEGEN ALLE',recentL:'LETZTE DUELLE',noRivals:'Noch keine Duelle.',
   nemesis:n=>`Angstgegner: ${n}`,favVictim:n=>`Lieblingsgegner: ${n}`,needUpdate:'Die Datenbank braucht das v2.0-Update.',
-  misT:'HEUTIGE MISSIONEN',streakD:n=>`${n} Tage in Folge`,misDone:'Mission geschafft:',misAll:'Alle Missionen geschafft! Morgen gibt’s neue.',
+  misT:'HEUTIGE MISSIONEN',streakD:n=>`${n} Tag${n===1?'':'e'} in Folge`,misDone:'Mission geschafft:',misAll:'Alle Missionen geschafft! Morgen gibt’s neue.',
   chase:(k,n,d)=>`Du bist #${k} · noch ${d} Punkt${d===1?'':'e'} bis ${n}`,chaseTop:'Du bist #1. Alle jagen dich.',overtook:n=>`${n} überholt!`,next:(n,s)=>`▶ ${n} ${s}`,newPB:'NEUER REKORD!',duel:'Duell',duelTab:'Duell-Ranking',play:'Spielen',onlineNow:'JETZT ONLINE',cancel:'Abbrechen',challenge:'Herausfordern',accept:'Annehmen!',decline:'Ablehnen',rematch:'Revanche',
   how:'Live 1-gegen-1-Kampf, 2 Gewinnrunden. Laufen, springen, <b>schlagen</b>, <b>treten</b> und <b>blocken</b>. Deine Power-Leiste füllt sich im Kampf: wirf einen <b>Fernseher</b> oder schick ein rollendes <b>Flightcase</b>. Der Döner gibt Leben. Alle Kämpfer sind gleich stark. Sieger bekommen Punkte.',
   fsx:['Treffer','Abbekommen','Geblockt','Runden'],rotate:'Tipp: Handy quer halten für den besten Kampf.',giveUp:'Nochmal ✕ tippen zum Aufgeben.',you:'du',roundFor:n=>`Runde: ${n}`,draw:'Unentschieden!',noMeter:'Zu wenig Power',
@@ -427,9 +432,9 @@ const TX={
   challenges:n=>`${n} fordert dich heraus!`,connecting:'Verbinde…',connFail:'Verbindung zum Gegner fehlgeschlagen.',oppLeft:n=>`${n} hat das Duell verlassen.`,
   win:'Du hast gewonnen!',lose:n=>`${n} hat dich besiegt.`,winSub:n=>`Du hast ${n} besiegt.`,forfeit:'Dein Gegner ist weg.',
   ds:['Treffer','Abbekommen','Strecke','Münzen'],atkReady:'⚡ Angriff bereit!',atkSent:'Geschickt!',hitIt:'Treffer!',incoming:(n,k)=>`⚠ ${n}: ${k}`,atkNames:{case:'Flightcase!',tv:'Fernseher!',mon:'Monster!'},
-  pf:['Siege','Niederlagen','K/D','Siegquote','Treffer','Beste Serie','Punkte','Duell-Platz','Läufe','Rekord (alle)','Rekord Messe','Rekord Lager'],h2h:(a,b,n)=>`Du gegen ${n}: ${a} – ${b}`,since:'Dabei seit',noDuels:'Noch keine Duelle.',vs:'gegen',
-  nw:{duel:(a,b,n,m)=>`${a} hat ${b} besiegt <span class="up">+${n}</span>${m>=3?` · ${m} Siege in Folge`:''}`,join:a=>`${a} spielt jetzt mit. Willkommen!`,record:(a,n)=>`${a} hat einen neuen Solo-Rekord: <b>${n}</b>`,rank:(a,t)=>`${a} hat die ${t}-Medaille geholt`,streak:(a,n)=>`${a} ist nicht zu stoppen: ${n} Siege in Folge`},
-  nk:{duel:'DUELL',join:'NEU',record:'REKORD',rank:'MEDAILLE',streak:'SERIE'},noNews:'Noch nichts passiert. Starte das erste Duell!',lbLoad:'Lade…',lbErr:'Top 10 konnte nicht geladen werden.',notConn:'Top 10 ist noch nicht verbunden.',
+  pf:['Siege','Niederlagen','K/D','Siegquote','Treffer','Beste Siegserie','Punkte','Duell-Platz','Läufe','Rekord (alle)','Rekord Messe','Rekord Lager','Tage in Folge','Meiste Tage in Folge',d=>`Gespielt · ${d} Tag${d===1?'':'e'}`],h2h:(a,b,n)=>`Du gegen ${n}: ${a} – ${b}`,since:'Dabei seit',noDuels:'Noch keine Duelle.',vs:'gegen',
+  nw:{duel:(a,b,n,m)=>`${a} hat ${b} besiegt <span class="up">+${n}</span>${m>=3?` · ${m} Siege in Folge`:''}`,join:a=>`${a} spielt jetzt mit. Willkommen!`,record:(a,n)=>`${a} hat einen neuen Solo-Rekord: <b>${n}</b>`,rank:(a,t)=>`${a} hat die ${t}-Medaille geholt`,streak:(a,n)=>`${a} ist nicht zu stoppen: ${n} Siege in Folge`,daystreak:(a,n)=>`${a} hat ${n} Arbeitstage in Folge gespielt`},
+  nk:{duel:'DUELL',join:'NEU',record:'REKORD',rank:'MEDAILLE',daystreak:'SERIE',streak:'SERIE'},noNews:'Noch nichts passiert. Starte das erste Duell!',lbLoad:'Lade…',lbErr:'Top 10 konnte nicht geladen werden.',notConn:'Top 10 ist noch nicht verbunden.',
   bestN:n=>'Rekord '+n,tot:n=>`Insgesamt ${n} Döner gegessen`,newBest:'Neuer Rekord! Angeber.',bestM:(m,n)=>`Rekord (${m}): ${n}`,
   st:['Strecke','Döner','Münzen','Stomps'],life:'+1 Leben',dark:'Es wird dunkel…',morning:'Guten Morgen!',
   time:d=>[`Zeit um! ${d} Döner verdrückt.`,'Die Uhr war schneller als du.']}};
@@ -569,7 +574,7 @@ function txt(s,x,y,size,fill,stroke,rot=0){ctx.save();ctx.translate(x,y);ctx.rot
   if(stroke){ctx.lineWidth=size*.18;ctx.lineJoin='round';ctx.strokeStyle=stroke;ctx.strokeText(s,0,0)}ctx.fillStyle=fill;ctx.fillText(s,0,0);ctx.restore()}
 
 // ---------------------------------------------------------------- hero
-function drawHero(x,y,k,mode,spin,hid,helm){
+function drawHero(x,y,k,mode,spin,hid,helm,cos){cos=cos||0;
   const tt=t,s=Math.sin(tt*15);const sl=mode==='slide';if(sl)mode='air';
   const l1=mode==='run'?Math.max(0,s)*18:mode==='air'?16:0,l2=mode==='run'?Math.max(0,-s)*18:mode==='air'?5:0;
   const bob=mode==='idle'?Math.sin(tt*3)*1.5:mode==='run'?-Math.abs(s)*3:0;
@@ -580,7 +585,7 @@ function drawHero(x,y,k,mode,spin,hid,helm){
   ctx.scale(k,k*(1-p.squash*.12));
   for(const[lx,lf]of[[-11,l1],[11,l2]]){
     ctx.fillStyle=PANTS;rr(lx-8,-60,16,52-lf,5);ctx.fill();ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(lx-8,-60,4,50-lf);
-    ctx.fillStyle='#f4f4f4';rr(lx-11,-12-lf,23,11,5);ctx.fill();ctx.fillStyle='#8d939c';ctx.fillRect(lx-11,-4-lf,23,3);
+    ctx.fillStyle=cos>=3?'#f2c230':'#f4f4f4';rr(lx-11,-12-lf,23,11,5);ctx.fill();ctx.fillStyle=cos>=3?'#b8860b':'#8d939c';ctx.fillRect(lx-11,-4-lf,23,3);
   }
   ctx.translate(0,bob);
   ctx.fillStyle=TOP;rr(-28,-130,56,76,15);ctx.fill();
@@ -588,7 +593,7 @@ function drawHero(x,y,k,mode,spin,hid,helm){
   if(hid==='A'){ctx.fillStyle='#262931';rr(-18,-82,36,18,6);ctx.fill()}else if(hid==='D'){ctx.strokeStyle='#55585f';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-24,-112);ctx.quadraticCurveTo(0,-104,24,-112);ctx.stroke();ctx.strokeStyle='#2c2e33';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(12,-128);ctx.lineTo(12,-56);ctx.stroke();ctx.fillStyle='#3a3c42';for(const by of[-120,-100,-80])ell(12,by,2.2,2.2,'#3a3c42')}else if(hid==='C'){ctx.strokeStyle='#8c8f7a';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(12,-128);ctx.lineTo(12,-56);ctx.stroke();ctx.fillStyle='#b9bcae';ctx.fillRect(9.5,-124,5,9)}
   else{ctx.strokeStyle='#55575e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(4,-126);ctx.lineTo(4,-56);ctx.stroke();ctx.fillStyle='#3a3a41';ctx.beginPath();ctx.moveTo(-14,-128);ctx.lineTo(0,-108);ctx.lineTo(-6,-128);ctx.fill();ctx.beginPath();ctx.moveTo(18,-128);ctx.lineTo(6,-108);ctx.lineTo(10,-128);ctx.fill()}
   ctx.font='400 21px "Lilita One",Impact,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillStyle='#e8483b';const sx={A:0,B:-10,C:-8,D:-8}[hid];ctx.fillText('SLD',sx+1.2,-94.8);ctx.fillStyle='#4aa8ff';ctx.fillText('SLD',sx,-96);
+  ctx.fillStyle=cos>=1?'#8a5a00':'#e8483b';const sx={A:0,B:-10,C:-8,D:-8}[hid];ctx.fillText('SLD',sx+1.2,-94.8);ctx.fillStyle=cos>=1?'#ffd23a':'#4aa8ff';ctx.fillText('SLD',sx,-96);
   const air=mode==='air';
   for(const[sx,base]of[[-25,.2],[25,-.2]]){
     ctx.save();ctx.translate(sx,-122);
@@ -601,7 +606,7 @@ function drawHero(x,y,k,mode,spin,hid,helm){
   ctx.fillStyle='#c99271';ctx.fillRect(-8,-140,16,14);
   ctx.save();if(state==='over'){ctx.translate(0,-128);ctx.rotate(-.18);ctx.translate(0,128)}
   face(FACES[hid],0,-125,hid==='C'?84:hid==='D'?100:103);
-  if(helm){const top=hid==='C'?-209:-228;ctx.fillStyle='#ffc21a';ctx.beginPath();ctx.ellipse(0,top+20,40,30,0,Math.PI,Math.PI*2);ctx.fill();
+  if(helm){const top=hid==='C'?-209:-228;ctx.fillStyle=cos>=2?'#f5d76e':'#ffc21a';ctx.beginPath();ctx.ellipse(0,top+20,40,30,0,Math.PI,Math.PI*2);ctx.fill();
     ctx.fillStyle='#f0a800';ctx.fillRect(-5,top-9,10,29);ctx.fillStyle='#ffcf3d';ctx.beginPath();ctx.ellipse(0,top+20,52,8,0,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.ellipse(-16,top+4,9,5,-.5,0,7);ctx.fill();
     ctx.font='400 11px "Lilita One",Impact,sans-serif';ctx.textAlign='center';ctx.fillStyle='#1f5fbf';ctx.fillText('SLD',18,top+12)}
@@ -1124,6 +1129,7 @@ function renderAcct(){
   if(!ONLINE){el.innerHTML=`<button class="tog" id="ttop">Top 10</button>`}
   else if(acct){el.innerHTML=`<span>${T.loggedAs(esc(acct.name))} ${acct.rating?badge(acct.rating):''}</span><button class="tog" id="tnews">News</button><button class="tog" id="ttop">Top 10</button><button class="tog" id="aout">${esc(T.logout)}</button>`}
   else{el.innerHTML=`<button class="tog pri" id="alog">${esc(T.acctBtn)}</button><button class="tog" id="ttop">Top 10</button>`}
+  if(acct)el.insertAdjacentHTML('beforeend',streakLine());
   const b=(id,f)=>{const x=$(id);if(x)x.onclick=f};
   b('ttop',()=>{sfx('click');showTop('menu')});b('tnews',()=>{sfx('click');showNews()});b('alog',()=>{sfx('click');showAuth('login')});
   b('aout',()=>{sfx('click');const tk=acct&&acct.token;leaveLobby();acct=null;st.set('acct',null);if(tk)rpc('sld_logout',{p_token:tk}).catch(()=>{});renderAcct();renderDuelBtn()});
@@ -1144,7 +1150,7 @@ $('authF').addEventListener('submit',async e=>{
   try{const r=await rpc(authMode==='login'?'sld_login':'sld_register',{p_name:name,p_pass:pass});
     acct={token:r.token,name:r.name,best:r.best||0};st.set('acct',acct);
     if(acct.best>bests.classic){bests.classic=acct.best;st.set('best_classic',acct.best)}
-    $('apass').value='';$('auth').hidden=true;sfx('level');showMenu();flush();joinLobby();
+    $('apass').value='';$('auth').hidden=true;sfx('level');showMenu();flush();joinLobby();refreshMe(false);
   }catch(err){$('aerr').textContent=T.err[err.message]||T.err.net}
   finally{$('asub').disabled=false}
 });
@@ -1188,9 +1194,9 @@ async function submitRun(s){
   queue.push({p_token:acct.token,p_run:run.rid,p_score:s,p_meters:Math.floor(run.meters),p_doner:run.stats.doner,p_stomps:run.stats.stomp+run.stats.smash});st.set('queue',queue);
   el.textContent=T.saving;lastReject=null;
   const best=await flush();
-  if(lastReject){el.textContent=lastReject==='rejected'?T.rejected:T.needUpdate;el.classList.add('warn')}else if(queue.length){el.textContent=T.queued;el.classList.add('warn')}else{el.textContent=T.saved(best!=null?best:s);await loadTop();showChase(best!=null?best:s)}
+  if(lastReject){el.textContent=lastReject==='rejected'?T.rejected:T.needUpdate;el.classList.add('warn')}else if(queue.length){el.textContent=T.queued;el.classList.add('warn')}else{el.textContent=T.saved(best!=null?best:s);await loadTop();showChase(best!=null?best:s);refreshMe(true)}
 }
-if(ONLINE&&acct)rpc('sld_me',{p_token:acct.token}).then(r=>{acct.best=r.best;acct.name=r.name;if(r.rating!=null)acct.rating=r.rating;track();st.set('acct',acct);if(r.best>bests.classic){bests.classic=r.best;st.set('best_classic',r.best)}renderAcct();flush()}).catch(e=>{if(e.message==='bad_session'){acct=null;st.set('acct',null);renderAcct()}});
+if(ONLINE&&acct)refreshMe(false).then(()=>{track();flush()});
 addEventListener('online',()=>flush());
 
 
@@ -1387,10 +1393,10 @@ async function showProfile(name,from){
   const o=online[name.toLowerCase()];$('pfImg').src=avatarFor(name,o);$('pfName').textContent=name;$('pfImg').style.boxShadow=o?'0 0 0 3px #2fb36a':'none';$('pfTier').innerHTML='';$('pfStats').innerHTML=`<div style="grid-column:1/-1"><small>${esc(T.lbLoad)}</small></div>`;$('pfH2h').textContent='';$('pfRecent').innerHTML='';
   $('pfDuel').hidden=!acct||me(name)||!o||o.st!=='menu';
   $('pfRiv').innerHTML='';$('pfTags').innerHTML='';
-  try{const args={p_name:name,p_token:acct?acct.token:null};let r;try{r=await rpc('sld_profile2',args)}catch(e){if(e.message!=='nofn')throw e;r=await rpc('sld_profile',args)}if(pfName!==name)return;
-    $('pfName').textContent=r.name;$('pfTier').innerHTML=badge(r.rating)+(r.streak>=3?` <span class="tier" style="--c:#e2552b">🔥 ${r.streak}</span>`:'');
+  try{const args={p_name:name,p_token:acct?acct.token:null};let r;try{r=await rpc('sld_profile3',args)}catch(e){if(e.message!=='nofn')throw e;try{r=await rpc('sld_profile2',args)}catch(e2){if(e2.message!=='nofn')throw e2;r=await rpc('sld_profile',args)}}if(pfName!==name)return;
+    $('pfName').textContent=r.name;$('pfTier').innerHTML=badge(r.rating)+(r.day_streak>=2?` <span class="tier" style="--c:#ff7a1a">${FLAME} ${r.day_streak}</span>`:'');
     const kd=r.losses?(r.wins/r.losses).toFixed(2):r.wins?r.wins.toFixed(2):'0.00',wr=r.wins+r.losses?Math.round(100*r.wins/(r.wins+r.losses))+'%':'–';
-    $('pfStats').innerHTML=[[r.wins,T.pf[0]],[r.losses,T.pf[1]],[kd,T.pf[2]],[wr,T.pf[3]],[r.hits_dealt,T.pf[4]],[r.best_streak,T.pf[5]],[r.rating,T.pf[6]],[r.pos?'#'+r.pos:'–',T.pf[7]],[r.games,T.pf[8]],[r.best,T.pf[9]],[r.best_messe??'–',T.pf[10]],[r.best_lager??'–',T.pf[11]]].map(a=>`<div><b>${esc(a[0])}</b><small>${esc(a[1])}</small></div>`).join('');
+    $('pfStats').innerHTML=[[r.wins,T.pf[0]],[r.losses,T.pf[1]],[kd,T.pf[2]],[wr,T.pf[3]],[r.hits_dealt,T.pf[4]],[r.best_streak,T.pf[5]],[r.rating,T.pf[6]],[r.pos?'#'+r.pos:'–',T.pf[7]],[r.games,T.pf[8]],[r.best,T.pf[9]],[r.best_messe??'–',T.pf[10]],[r.best_lager??'–',T.pf[11]]].concat(r.day_streak!=null?[[r.day_streak,T.pf[12]],[r.best_day_streak,T.pf[13]],[fmtTime(r.play_seconds),T.pf[14](r.days_played)]]:[]).map(a=>`<div><b>${esc(a[0])}</b><small>${esc(a[1])}</small></div>`).join('');
     $('pfH2h').textContent=r.h2h?T.h2h(r.h2h.mine,r.h2h.theirs,r.name):'';
     const rv=r.rivals||[];
     $('pfRiv').innerHTML=rv.length?rv.map(x=>`<li><span><b data-p="${esc(x.opp)}">${esc(x.opp)}</b></span><span class="sc"><span class="w">${x.w}</span> – <span class="l">${x.l}</span></span><span class="bar2"><i style="width:${Math.round(100*x.w/Math.max(1,x.total))}%"></i></span></li>`).join(''):`<li class="empty">${esc(T.noRivals)}</li>`;
@@ -1407,14 +1413,15 @@ $('pfRecent').addEventListener('click',e=>{const n=e.target.closest('[data-p]');
 function ago(at,rf){const s=(new Date(at)-Date.now())/1000,a=Math.abs(s);return a<60?rf.format(Math.round(s),'second'):a<3600?rf.format(Math.round(s/60),'minute'):a<86400?rf.format(Math.round(s/3600),'hour'):rf.format(Math.round(s/86400),'day')}
 
 // ----------------------------------------------------------------- news board
-const NKC={duel:'#e2552b',join:'#3d8fe0',record:'#d39b00',rank:'#8b45f0',streak:'#e2552b'};
+const NKC={duel:'#e2552b',join:'#3d8fe0',record:'#d39b00',rank:'#8b45f0',streak:'#e2552b',daystreak:'#ff7a1a'};
 async function showNews(){
   const T=L_();for(const id of['menu','over','top','lobby','profile','duelres','auth'])$(id).hidden=true;$('news').hidden=false;
   renderNewsOnline();if(!ONLINE){$('feed').innerHTML=`<li class="empty">${esc(T.notConn)}</li>`;return}
   $('feed').innerHTML=`<li class="empty">${esc(T.lbLoad)}</li>`;
-  try{const rows=await rpc('sld_news',{p_limit:20});const rf=new Intl.RelativeTimeFormat(cfg.lang,{numeric:'auto'}),B=n=>`<b data-p="${esc(n)}">${esc(n)}</b>`;
-    $('feed').innerHTML=rows.length?rows.map(r=>{const f=T.nw[r.kind];if(!f)return'';const tx=r.kind==='duel'?f(B(r.a),B(r.b),r.n,r.m):r.kind==='rank'?f(B(r.a),medalBadge(r.b)):r.kind==='record'||r.kind==='streak'?f(B(r.a),esc(r.n)):f(B(r.a));
-      return `<li><span class="k" style="background:${NKC[r.kind]||'#6b717c'}">${esc(T.nk[r.kind]||r.kind)}</span><span>${tx}</span><time>${ago(r.at,rf)}</time></li>`}).join(''):`<li class="empty">${esc(T.noNews)}</li>`;
+  const seenAt=st.get('newsSeen',0);
+  try{const rows=await rpc('sld_news',{p_limit:20});if(rows.length)st.set('newsSeen',Math.max(seenAt,...rows.map(r=>+new Date(r.at))));const rf=new Intl.RelativeTimeFormat(cfg.lang,{numeric:'auto'}),B=n=>`<b data-p="${esc(n)}">${esc(n)}</b>`;
+    $('feed').innerHTML=rows.length?rows.map(r=>{const f=T.nw[r.kind];if(!f)return'';const tx=r.kind==='duel'?f(B(r.a),B(r.b),r.n,r.m):r.kind==='rank'?f(B(r.a),medalBadge(r.b)):r.kind==='record'||r.kind==='streak'||r.kind==='daystreak'?f(B(r.a),esc(r.n)):f(B(r.a));
+      return `<li class="${seenAt&&+new Date(r.at)>seenAt?'unseen':''}"><span class="k" style="background:${NKC[r.kind]||'#6b717c'}">${esc(T.nk[r.kind]||r.kind)}</span><span>${tx}</span><time>${ago(r.at,rf)}</time></li>`}).join(''):`<li class="empty">${esc(T.noNews)}</li>`;
   }catch(e){$('feed').innerHTML=`<li class="empty">${esc(T.lbErr)}</li>`}
 }
 function renderNewsOnline(){const T=L_(),l=Object.values(online);$('nOnline').innerHTML=l.length?`<span>${esc(T.onlineNow)}</span>`+l.map(o=>`<button class="chip" data-p="${esc(o.name)}">${esc(o.name)}</button>`).join(''):''}
@@ -1423,6 +1430,28 @@ $('nOnline').addEventListener('click',e=>{const n=e.target.closest('[data-p]');i
 $('nPlay').addEventListener('click',()=>{aInit();sfx('click');showMenu()});
 addEventListener('load',()=>{joinLobby();renderDuelBtn()});
 
+
+// ======================================================================= play streak (workdays) + cosmetic rewards
+const FLAME='<svg class="fl" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C7 4 11 5.5 11 10a5 5 0 0 1-10 0c0-2.4 1.4-3.6 2.4-4.6C3.6 7 4.3 8 5.2 8 5.2 5 4.4 2.6 6 0z" fill="#ff7a1a"/><path d="M6 8c.6 1.8 2.6 2.4 2.6 4.4A2.6 2.6 0 0 1 3.4 12.4C3.4 11 4.6 10.6 6 8z" fill="#ffd84a"/></svg>';
+const REWARDS=[[3,'gold'],[5,'helmet'],[10,'shoes'],[20,'trail']];
+const cosLevel=n=>REWARDS.filter(r=>(n||0)>=r[0]).length;
+const myCos=()=>acct&&acct.dayStreak?cosLevel(acct.dayStreak):0;
+function refreshMe(after){
+  if(!ONLINE||!acct)return Promise.resolve();const before=acct.dayStreak||0;
+  return rpc('sld_me',{p_token:acct.token}).then(r=>{
+    acct.best=r.best;acct.name=r.name;if(r.rating!=null)acct.rating=r.rating;
+    if(r.day_streak!=null){acct.dayStreak=r.day_streak;acct.bestDay=r.best_day_streak;acct.today=r.played_today}
+    st.set('acct',acct);if(r.best>bests.classic){bests.classic=r.best;st.set('best_classic',r.best)}
+    if(after&&acct.dayStreak>before){const T=L_(),rw=REWARDS.find(x=>x[0]===acct.dayStreak);toast(rw?T.unlock(acct.dayStreak,T.rw[rw[1]]):T.dayN(acct.dayStreak),4200);if(rw)sfx('power')}
+    renderAcct();if(!$('menu').hidden)renderMissions()}).catch(e=>{if(e.message==='bad_session'){acct=null;st.set('acct',null);renderAcct()}});
+}
+function streakLine(){
+  const T=L_(),n=acct&&acct.dayStreak||0,nx=REWARDS.find(r=>r[0]>n);
+  if(!acct||acct.dayStreak==null)return '';
+  const tail=nx?T.nextRw(nx[0]-n,T.rw[nx[1]]):T.allRw;
+  return `<div class="sline">${FLAME}<b>${esc(T.streakD(n))}</b><span>${acct.today||!n?esc(tail):esc(T.playToday(n))}</span></div>`;
+}
+function fmtTime(sec){sec=+sec||0;const h=Math.floor(sec/3600),m=Math.round((sec%3600)/60);return h?`${h} h ${m} min`:`${m} min`}
 
 // ======================================================================= v2.0: missions, streak, record chase, little animations
 const MIS=[
@@ -1435,7 +1464,7 @@ const MIS=[
   {id:'score',sum:0,g:[300,600,1000],en:n=>`Score ${n} points in one run`,de:n=>`Hol ${n} Punkte in einer Runde`,v:r=>r.duel?0:r.score},
   {id:'lager',sum:0,g:[300,600,900],en:n=>`Score ${n} at the SLD Lager`,de:n=>`Hol ${n} Punkte im SLD Lager`,v:r=>!r.duel&&env.loc==='lager'?r.score:0},
   {id:'messe',sum:0,g:[300,600,900],en:n=>`Score ${n} at Messe Nürnberg`,de:n=>`Hol ${n} Punkte auf der Messe`,v:r=>!r.duel&&env.loc==='messe'?r.score:0},
-  {id:'duelw',sum:1,g:[1,2,3],en:n=>`Win ${n} duel${n>1?'s':''}`,de:n=>`Gewinn ${n} Duell${n>1?'e':''}`,v:(r,won)=>won?1:0,online:1}];
+  {id:'duelw',sum:1,g:[1,1,1],en:n=>`Win ${n} duel${n>1?'s':''}`,de:n=>`Gewinn ${n} Duell${n>1?'e':''}`,v:(r,won)=>won?1:0,online:1}];
 const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function daily(){
   const k=dayKey();let D=st.get('daily',null);
@@ -1468,7 +1497,7 @@ const allMissionsDone=()=>{const D=daily();return D.ids.every(x=>D.done[x.id])};
 function renderMissions(){
   const D=daily(),T=L_(),S=st.get('streak',{last:'',n:0}),y=new Date();y.setDate(y.getDate()-1);
   const n=S.last===dayKey()||S.last===dayKey(y)?S.n:0;
-  $('mis').innerHTML=`<div class="mh"><span>${esc(T.misT)}</span>${n>=1?`<span class="fire">🔥 ${esc(T.streakD(n))}</span>`:''}</div><ul>`+D.ids.map(x=>{const m=misDef(x.id),v=Math.min(x.goal,D.prog[x.id]||0),ok=!!D.done[x.id];
+  $('mis').innerHTML=`<div class="mh"><span>${esc(T.misT)}</span>${!acct&&n>=1?`<span class="fire">${FLAME} ${esc(T.streakD(n))}</span>`:''}</div><ul>`+D.ids.map(x=>{const m=misDef(x.id),v=Math.min(x.goal,D.prog[x.id]||0),ok=!!D.done[x.id];
     return `<li class="${ok?'ok':''}"><span>${ok?'✓ ':''}${esc(misText(m,x.goal))}</span><span>${ok?'':v+'/'+x.goal}</span><i><b style="width:${Math.round(100*v/x.goal)}%"></b></i></li>`}).join('')+'</ul>';
 }
 let topCache=[];
@@ -1638,6 +1667,7 @@ async function fightFinish(won){
     let res=null;for(let i=0;i<4&&!res;i++){try{res=await rpc('sld_match_result',{p_token:acct.token,p_match:D.mid,p_lost:true,p_my_hits:F.stats.hits,p_opp_hits:F.stats.taken})}catch(e){await new Promise(r=>setTimeout(r,1200))}}
     if(res){D.res=res;bsend(D.ch,'res',res);acct.rating=res.l_rating;st.set('acct',acct);track()}
   }
+  setTimeout(()=>{refreshMe(true)},4000);
   setTimeout(()=>{if(duel===D&&fight===F)showDuelResult()},2300);
 }
 function fightUpdate(dt){
@@ -1746,7 +1776,7 @@ function drawFighter(fi,isMe){
   limb(-6,-120,armB,44,14,TOP2,'fist',GLOVE,true);
   // torso
   ctx.fillStyle=TOP;rr(-27,-132,54,80,15);ctx.fill();ctx.fillStyle=TOP2;rr(-27,-60,54,9,4);ctx.fill();
-  ctx.save();ctx.scale(fi.f,1);ctx.font='400 20px "Lilita One",Impact,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#e8483b';ctx.fillText('SLD',1,-93);ctx.fillStyle='#4aa8ff';ctx.fillText('SLD',0,-94);ctx.restore();
+  ctx.save();ctx.scale(fi.f,1);ctx.font='400 20px "Lilita One",Impact,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const gl=isMe&&myCos()>=1;ctx.fillStyle=gl?'#8a5a00':'#e8483b';ctx.fillText('SLD',1,-93);ctx.fillStyle=gl?'#ffd23a':'#4aa8ff';ctx.fillText('SLD',0,-94);ctx.restore();
   ctx.fillStyle='#c99271';ctx.fillRect(-8,-142,16,14);
   ctx.save();ctx.scale(fi.f,1);if(po.p==='hit')ctx.rotate(.12*fi.f);face(FACES[hid],0,-126,hid==='C'?84:hid==='D'?100:103);ctx.restore();
   limb(6,-120,armF,armFL,15,TOP,'fist',GLOVE,false);
@@ -1965,7 +1995,8 @@ function render(){
   if(run&&run.duel&&duel)drawGhost();
   const blink=run&&run.inv>0&&state==='play'&&Math.floor(t*14)%2===0;
   if(!blink){const mode=state==='menu'?'run':state==='count'?'idle':state==='over'?'air':p.slide?'slide':p.ground?'run':'air';
-    drawHero(px+(state==='over'?run.deadX:0),GY-p.y+(state==='won'?-Math.abs(Math.sin(t*6))*30*u:0),k,state==='won'?'air':mode,state==='over'?-run.deadT*11:p.spinT?p.spinT/.42*Math.PI*2:0,run?run.hero:cfg.hero,p.helm&&state==='play')}
+    drawHero(px+(state==='over'?run.deadX:0),GY-p.y+(state==='won'?-Math.abs(Math.sin(t*6))*30*u:0),k,state==='won'?'air':mode,state==='over'?-run.deadT*11:p.spinT?p.spinT/.42*Math.PI*2:0,run?run.hero:cfg.hero,p.helm&&state==='play',myCos())}
+  if(myCos()>=4&&state==='play'&&Math.random()<.6)parts.push({x:px-R(10,24)*u,y:GY-p.y-R(10,120)*K(),vx:-R(80,200)*u,vy:R(-40,40)*u,l:.45,m:.45,r:R(1.5,3.5)*u,c:Math.random()<.5?'#ffd84a':'#fff3b0'});
   for(const q of parts){ctx.globalAlpha=clamp(q.l/q.m,0,1)*(q.smoke?.8:1);ctx.fillStyle=q.c;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,7);ctx.fill()}ctx.globalAlpha=1;
   if(nt>0){ctx.fillStyle=`rgba(20,30,80,${nt*.14})`;ctx.fillRect(-20,-20,W+40,H+40)}
   if(snow.length){ctx.fillStyle='rgba(255,255,255,.85)';for(const s of snow){ctx.beginPath();ctx.arc(s.x,s.y,s.r*u,0,7);ctx.fill()}}

@@ -1,4 +1,4 @@
-# SLD Jump v2.2
+# SLD Jump v2.3
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,12 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v2.3
+- **Play streak:** counts workdays in a row. **Weekends never break it.** It's shown in the menu and on every profile.
+- **Streak rewards (looks only, no advantage):** 3 days gold SLD letters · 5 days golden helmet · 10 days gold sneakers · 20 days spark trail.
+- **Profiles (visible to everyone):** days in a row, most days in a row, total time played and number of days played.
+- **News board:** entries since your last visit are highlighted, and 5/10/20… day streaks get announced.
 
 ## What's new in v2.2
 - **Slide:** hold ⬇ (or ↓ / swipe down) to slide under trusses, line arrays and hanging banners.

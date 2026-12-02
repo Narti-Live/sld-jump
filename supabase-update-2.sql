@@ -1,0 +1,233 @@
+-- SLD Jump update 2: duels, ranks, profiles, news board, backups.
+-- SAFE: this only ADDS columns, tables and functions. It never drops or deletes any player or score.
+-- Paste into Supabase → SQL Editor → New query → Run. Running it again is safe.
+
+alter table public.players add column if not exists rating      int not null default 1000;
+alter table public.players add column if not exists wins        int not null default 0;
+alter table public.players add column if not exists losses      int not null default 0;
+alter table public.players add column if not exists hits_dealt  int not null default 0;
+alter table public.players add column if not exists hits_taken  int not null default 0;
+alter table public.players add column if not exists streak      int not null default 0;
+alter table public.players add column if not exists best_streak int not null default 0;
+alter table public.players add column if not exists last_seen   timestamptz;
+
+create table if not exists public.matches (
+  id uuid primary key default gen_random_uuid(),
+  p1 bigint not null references public.players(id) on delete cascade,
+  p2 bigint not null references public.players(id) on delete cascade,
+  created_at  timestamptz not null default now(),
+  accepted_at timestamptz,
+  finished_at timestamptz,
+  winner bigint references public.players(id) on delete cascade,
+  reason text, delta int, w_hits int, l_hits int, w_meters int, l_meters int
+);
+create index if not exists matches_finished on public.matches (finished_at desc);
+
+create table if not exists public.news (
+  id bigint generated always as identity primary key,
+  kind text not null, a text, b text, n int, m int,
+  at timestamptz not null default now()
+);
+create index if not exists news_at on public.news (at desc);
+
+create table if not exists public.sld_admin (k text primary key, v text not null);
+
+alter table public.matches   enable row level security;
+alter table public.news      enable row level security;
+alter table public.sld_admin enable row level security;
+revoke all on public.matches, public.news, public.sld_admin from anon, authenticated;
+
+create or replace function public.sld_tier(r int) returns text language sql immutable as $$
+  select case when r >= 1500 then 'legend' when r >= 1350 then 'pro' when r >= 1200 then 'master'
+              when r >= 1050 then 'tech' when r >= 900 then 'azubi' else 'intern' end
+$$;
+
+-- register: now also posts "X joined" to the news board
+create or replace function public.sld_register(p_name text, p_pass text)
+returns json language plpgsql security definer set search_path = public, extensions as $$
+declare n text := btrim(p_name); pid bigint; tok uuid;
+begin
+  if n !~ '^[A-Za-z0-9ÄÖÜäöüß _.-]{2,20}$' then raise exception 'name_invalid'; end if;
+  if char_length(coalesce(p_pass,'')) < 4 then raise exception 'password_short'; end if;
+  if exists (select 1 from players where lower(name) = lower(n)) then raise exception 'name_taken'; end if;
+  insert into players (name, pass_hash, last_seen) values (n, crypt(p_pass, gen_salt('bf')), now()) returning id into pid;
+  insert into sessions (player_id) values (pid) returning token into tok;
+  insert into news (kind, a) values ('join', n);
+  return json_build_object('token', tok, 'name', n, 'best', 0, 'rating', 1000);
+end $$;
+
+create or replace function public.sld_login(p_name text, p_pass text)
+returns json language plpgsql security definer set search_path = public, extensions as $$
+declare r players; tok uuid; b int;
+begin
+  select * into r from players where lower(name) = lower(btrim(p_name));
+  if r.id is null or r.pass_hash <> crypt(coalesce(p_pass,''), r.pass_hash) then
+    perform pg_sleep(0.4); raise exception 'bad_login';
+  end if;
+  insert into sessions (player_id) values (r.id) returning token into tok;
+  update players set last_seen = now() where id = r.id;
+  select coalesce(max(score), 0) into b from scores where player_id = r.id;
+  return json_build_object('token', tok, 'name', r.name, 'best', b, 'rating', r.rating);
+end $$;
+
+create or replace function public.sld_me(p_token uuid)
+returns json language plpgsql security definer set search_path = public as $$
+declare r players; b int;
+begin
+  select p.* into r from sessions s join players p on p.id = s.player_id where s.token = p_token;
+  if r.id is null then raise exception 'bad_session'; end if;
+  update players set last_seen = now() where id = r.id;
+  select coalesce(max(score), 0) into b from scores where player_id = r.id;
+  return json_build_object('name', r.name, 'best', b, 'rating', r.rating, 'wins', r.wins, 'losses', r.losses);
+end $$;
+
+-- submit: now also posts a news item when someone beats the all-time solo record
+create or replace function public.sld_submit(p_token uuid, p_score int, p_meters int, p_doner int, p_stomps int)
+returns json language plpgsql security definer set search_path = public as $$
+declare pid bigint; pname text; last_at timestamptz; b int; rec int; sc int := greatest(0, least(coalesce(p_score,0), 1000000));
+begin
+  select s.player_id, p.name into pid, pname from sessions s join players p on p.id = s.player_id where s.token = p_token;
+  if pid is null then raise exception 'bad_session'; end if;
+  select max(created_at) into last_at from scores where player_id = pid;
+  if last_at is not null and last_at > now() - interval '3 seconds' then raise exception 'too_fast'; end if;
+  select coalesce(max(score), 0) into rec from scores;
+  insert into scores (player_id, score, meters, doner, stomps) values (pid, sc, p_meters, p_doner, p_stomps);
+  if sc > rec and sc >= 100 then insert into news (kind, a, n) values ('record', pname, sc); end if;
+  select max(score) into b from scores where player_id = pid;
+  return json_build_object('best', b);
+end $$;
+
+create or replace function public.sld_match_create(p_token uuid, p_opp text)
+returns uuid language plpgsql security definer set search_path = public as $$
+declare me bigint; op bigint; mid uuid;
+begin
+  select player_id into me from sessions where token = p_token;
+  if me is null then raise exception 'bad_session'; end if;
+  select id into op from players where lower(name) = lower(btrim(p_opp));
+  if op is null or op = me then raise exception 'bad_opponent'; end if;
+  insert into matches (p1, p2) values (me, op) returning id into mid;
+  return mid;
+end $$;
+
+create or replace function public.sld_match_accept(p_token uuid, p_match uuid)
+returns json language plpgsql security definer set search_path = public as $$
+declare me bigint;
+begin
+  select player_id into me from sessions where token = p_token;
+  if me is null then raise exception 'bad_session'; end if;
+  update matches set accepted_at = coalesce(accepted_at, now()) where id = p_match and p2 = me and finished_at is null;
+  if not found then raise exception 'bad_match'; end if;
+  return json_build_object('ok', true);
+end $$;
+
+-- result: the LOSER reports a loss (nobody fakes their own defeat).
+-- If the loser disconnects, the winner may claim a forfeit 15 s after the duel started.
+create or replace function public.sld_match_result(p_token uuid, p_match uuid, p_lost boolean,
+  p_my_hits int default 0, p_opp_hits int default 0, p_my_m int default 0, p_opp_m int default 0)
+returns json language plpgsql security definer set search_path = public as $$
+declare me bigint; mt matches; w bigint; l bigint; rw int; rl int; d int; wn text; ln text; ws int;
+        wh int; lh int; wm int; lm int; ex float;
+begin
+  select player_id into me from sessions where token = p_token;
+  if me is null then raise exception 'bad_session'; end if;
+  select * into mt from matches where id = p_match for update;
+  if mt.id is null or me not in (mt.p1, mt.p2) then raise exception 'bad_match'; end if;
+  if mt.finished_at is not null then
+    select name into wn from players where id = mt.winner;
+    select name into ln from players where id = case when mt.winner = mt.p1 then mt.p2 else mt.p1 end;
+    return json_build_object('winner', wn, 'loser', ln, 'delta', mt.delta,
+      'w_rating', (select rating from players where id = mt.winner),
+      'l_rating', (select rating from players where id = case when mt.winner = mt.p1 then mt.p2 else mt.p1 end));
+  end if;
+  if mt.accepted_at is null then raise exception 'bad_match'; end if;
+  if p_lost then
+    l := me; w := case when mt.p1 = me then mt.p2 else mt.p1 end;
+    lh := p_my_hits; wh := p_opp_hits; lm := p_my_m; wm := p_opp_m;
+  else
+    if mt.accepted_at > now() - interval '15 seconds' then raise exception 'too_early'; end if;
+    w := me; l := case when mt.p1 = me then mt.p2 else mt.p1 end;
+    wh := p_my_hits; lh := p_opp_hits; wm := p_my_m; lm := p_opp_m;
+  end if;
+  wh := greatest(0, least(coalesce(wh,0), 99)); lh := greatest(0, least(coalesce(lh,0), 99));
+  select rating into rw from players where id = w;
+  select rating into rl from players where id = l;
+  ex := 1.0 / (1 + power(10, (rl - rw) / 400.0));
+  d := greatest(1, round(32 * (1 - ex))::int);
+  update players set rating = rating + d, wins = wins + 1, streak = streak + 1,
+    best_streak = greatest(best_streak, streak + 1), hits_dealt = hits_dealt + wh, hits_taken = hits_taken + lh
+    where id = w returning name, streak into wn, ws;
+  update players set rating = greatest(0, rating - d), losses = losses + 1, streak = 0,
+    hits_dealt = hits_dealt + lh, hits_taken = hits_taken + wh
+    where id = l returning name into ln;
+  update matches set finished_at = now(), winner = w, reason = case when p_lost then 'ko' else 'forfeit' end,
+    delta = d, w_hits = wh, l_hits = lh, w_meters = wm, l_meters = lm where id = p_match;
+  insert into news (kind, a, b, n, m) values ('duel', wn, ln, d, ws);
+  if sld_tier(rw + d) <> sld_tier(rw) then insert into news (kind, a, b) values ('rank', wn, sld_tier(rw + d)); end if;
+  if ws in (3, 5, 10, 20) then insert into news (kind, a, n) values ('streak', wn, ws); end if;
+  return json_build_object('winner', wn, 'loser', ln, 'delta', d, 'w_rating', rw + d, 'l_rating', greatest(0, rl - d));
+end $$;
+
+create or replace function public.sld_match_get(p_match uuid)
+returns json language sql security definer set search_path = public as $$
+  select case when m.finished_at is null then json_build_object('done', false)
+    else json_build_object('done', true, 'winner', w.name, 'delta', m.delta, 'w_rating', w.rating,
+      'l_rating', (select rating from players where id = case when m.winner = m.p1 then m.p2 else m.p1 end)) end
+  from matches m left join players w on w.id = m.winner where m.id = p_match;
+$$;
+
+create or replace function public.sld_rank_top(p_limit int default 10)
+returns table (name text, rating int, wins int, losses int)
+language sql security definer set search_path = public as $$
+  select name, rating, wins, losses from players where wins + losses > 0
+  order by rating desc, wins desc limit least(greatest(coalesce(p_limit,10),1), 50);
+$$;
+
+create or replace function public.sld_profile(p_name text, p_token uuid default null)
+returns json language plpgsql security definer set search_path = public as $$
+declare r players; me bigint; b int; g int; pos int; h2h json; recent json;
+begin
+  select * into r from players where lower(name) = lower(btrim(p_name));
+  if r.id is null then raise exception 'not_found'; end if;
+  if p_token is not null then select player_id into me from sessions where token = p_token; end if;
+  select coalesce(max(score),0), count(*) into b, g from scores where player_id = r.id;
+  select count(*) + 1 into pos from players where wins + losses > 0 and rating > r.rating;
+  if me is not null and me <> r.id then
+    select json_build_object('mine', count(*) filter (where winner = me), 'theirs', count(*) filter (where winner = r.id)) into h2h
+    from matches where finished_at is not null and ((p1 = me and p2 = r.id) or (p1 = r.id and p2 = me));
+  end if;
+  select coalesce(json_agg(x order by x.at desc), '[]'::json) into recent from (
+    select m.finished_at as at, (m.winner = r.id) as won, m.delta,
+           (select name from players where id = case when m.p1 = r.id then m.p2 else m.p1 end) as opp
+    from matches m where m.finished_at is not null and (m.p1 = r.id or m.p2 = r.id)
+    order by m.finished_at desc limit 5) x;
+  return json_build_object('name', r.name, 'rating', r.rating, 'tier', sld_tier(r.rating), 'wins', r.wins, 'losses', r.losses,
+    'hits_dealt', r.hits_dealt, 'hits_taken', r.hits_taken, 'streak', r.streak, 'best_streak', r.best_streak,
+    'best', b, 'games', g, 'since', r.created_at, 'pos', case when r.wins + r.losses > 0 then pos end,
+    'h2h', h2h, 'recent', recent);
+end $$;
+
+create or replace function public.sld_news(p_limit int default 20)
+returns table (kind text, a text, b text, n int, m int, at timestamptz)
+language sql security definer set search_path = public as $$
+  select kind, a, b, n, m, at from news order by at desc limit least(greatest(coalesce(p_limit,20),1), 50);
+$$;
+
+-- Backup: returns everything, but only with the backup password you store in sld_admin (see README).
+create or replace function public.sld_backup(p_key text)
+returns json language plpgsql security definer set search_path = public, extensions as $$
+declare h text;
+begin
+  select v into h from sld_admin where k = 'backup';
+  if h is null or h <> crypt(coalesce(p_key,''), h) then perform pg_sleep(0.5); raise exception 'bad_key'; end if;
+  return json_build_object('at', now(),
+    'players', (select coalesce(json_agg(p), '[]') from players p),
+    'scores',  (select coalesce(json_agg(s), '[]') from scores s),
+    'matches', (select coalesce(json_agg(m), '[]') from matches m),
+    'news',    (select coalesce(json_agg(n), '[]') from news n));
+end $$;
+
+grant execute on function public.sld_tier(int), public.sld_register(text,text), public.sld_login(text,text),
+  public.sld_me(uuid), public.sld_submit(uuid,int,int,int,int), public.sld_match_create(uuid,text),
+  public.sld_match_accept(uuid,uuid), public.sld_match_result(uuid,uuid,boolean,int,int,int,int),
+  public.sld_match_get(uuid), public.sld_rank_top(int), public.sld_profile(text,uuid), public.sld_news(int),
+  public.sld_backup(text) to anon, authenticated;

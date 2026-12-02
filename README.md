@@ -14,14 +14,30 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## Duels (online 1-vs-1)
+- Tap **⚔ Duel** to see which colleagues are online right now, and challenge one.
+- You both run **the same course** at the same time. Your rival runs next to you as a see-through ghost with their name above.
+- Every 5 coins (or a monster stomp) charge an **ATTACK**: send your rival a flight case, flying TVs or a monster.
+- Quick taunts: *Haha!*, *GG*, *Döner?!*, *Scheiße!*
+- Whoever still has lives left at the end wins. Winning raises your rating, losing lowers it (Elo, like chess).
+- Ranks: Praktikant → Azubi → Techniker → Bühnenmeister → Messe-Profi → Messe-Legende.
+- Each player has a **profile** with wins, losses, K/D, win rate, hits, streaks, solo best, head-to-head and recent duels.
+- The **SLD News** board opens with the game and shows recent duels, records, rank-ups, streaks and new players.
+
 ## Controls
 - **Tap / Space / ↑**: jump. Tap again in the air for a flip (double jump).
 - **Swipe down / ↓**: drop quickly.
 - **P**: pause · **M**: music · **F**: fullscreen.
+- In a duel: **A** = attack, **1–4** = taunts.
 
 ## Install it like an app
 - **iPhone:** Safari → Share → **Add to Home Screen**.
 - **Android:** Chrome → ⋮ → **Add to Home screen**, or install [`SLD-Jump.apk`](SLD-Jump.apk).
 
-## Admin: accounts and Top 10
-Accounts and scores live in a free Supabase database. To set it up, run [`supabase-setup.sql`](supabase-setup.sql) once in the Supabase SQL editor. The file also shows how to reset a password or delete a player.
+## Admin: accounts, Top 10 and backups
+- All players, scores and duels live in a free Supabase database, **separate from this website**. Updating the game never touches it.
+- Database updates are only ever **additive** (new columns/tables/functions). They never delete players or scores and are safe to run again.
+- Full setup: [`supabase-setup.sql`](supabase-setup.sql). Update for duels: [`supabase-update-2.sql`](supabase-update-2.sql).
+- **Keep-alive + backup:** the workflow in `.github/workflows/keepalive-backup.yml` runs every day. It wakes the database so Supabase never pauses it. If the `BACKUP_PASSWORD` secret is set, it also saves an encrypted copy of everything to the `backups` branch and keeps the last 90 days.
+- **Reading a backup:** `openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in sld-backup-DATE.json.enc -out backup.json`, using your backup password.
+- **Resetting a password:** `update players set pass_hash = extensions.crypt('newpass', extensions.gen_salt('bf')) where lower(name) = lower('Berk');`

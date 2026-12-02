@@ -1,0 +1,49 @@
+name: Keep database awake + daily backup
+
+on:
+  schedule:
+    - cron: '23 4 * * *'   # every day 04:23 UTC
+  workflow_dispatch:       # "Run workflow" button for a manual backup
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    env:
+      SB_URL: https://jqlerbkqkuewppzpakjb.supabase.co
+      SB_KEY: sb_publishable_jrW-vdBapDL8TZPtUzNFPQ_Jw0jIdic   # public key, safe to show
+      BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+    steps:
+      - name: Wake the database (stops Supabase from pausing it)
+        run: |
+          curl -fsS -X POST "$SB_URL/rest/v1/rpc/sld_top" -H "apikey: $SB_KEY" \
+            -H "Content-Type: application/json" -d '{"p_limit":1}' > /dev/null
+          echo "Database is awake."
+
+      - name: Save an encrypted backup to the 'backups' branch
+        if: env.BACKUP_PASSWORD != ''
+        run: |
+          set -e
+          jq -n --arg k "$BACKUP_PASSWORD" '{p_key:$k}' > req.json
+          curl -fsS -X POST "$SB_URL/rest/v1/rpc/sld_backup" -H "apikey: $SB_KEY" \
+            -H "Content-Type: application/json" --data @req.json -o backup.json
+          rm req.json
+          jq -e '.players' backup.json > /dev/null
+          echo "Players: $(jq '.players|length' backup.json), scores: $(jq '.scores|length' backup.json), duels: $(jq '.matches|length' backup.json)"
+          D=$(date -u +%Y-%m-%d)
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in backup.json -out "sld-backup-$D.json.enc" -pass env:BACKUP_PASSWORD
+          rm backup.json
+          REPO="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          git config --global user.name "sld-backup-bot"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git clone -q --depth 1 --branch backups "$REPO" bk; then :; else
+            mkdir bk && cd bk && git init -q -b backups && git remote add origin "$REPO" && cd ..
+          fi
+          mv sld-backup-*.json.enc bk/
+          cd bk
+          ls -1 sld-backup-*.json.enc | sort | head -n -90 | xargs -r rm --   # keep the last 90 days
+          git add -A
+          git commit -qm "Backup $D" || echo "nothing new"
+          git push -q origin backups

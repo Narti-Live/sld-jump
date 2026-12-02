@@ -1,4 +1,4 @@
-# SLD Jump v2.4
+# SLD Jump v2.5
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,11 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v2.5
+- **11 hidden tricks** for skilled play, found while playing (Close call, Flip over, Perfect slide, Slide jump, Dive jump, Double stomp, Truck jump, Last-second helmet, All coins, Wrecking ball, Header). Each gives bonus points and keeps your combo alive. The menu shows how many you've found, with a cryptic hint for the rest.
+- **Encouraging game-over messages:** your best ever, how close you got to your record, your best today, % better than your recent runs, or a tip that fits whatever stopped you.
+- **Guests are reminded to register:** "941 points would be #2 in the SLD Top 10!" with a one-tap register button.
 
 ## What's new in v2.4
 - **Shorter, fairer runs:** the game speeds up sooner and gets denser over time. After 1:40 comes **OVERTIME**, with tighter gaps and more combined obstacles. Döner only gives a life back in the first 90 seconds, and the combo multiplier is capped at ×3. A strong player now lasts about 1–4 minutes.

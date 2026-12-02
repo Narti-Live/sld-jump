@@ -435,8 +435,8 @@ begin
   update runs set used = true where id = p_run;
   if el < 3 or el > 3 * 3600
      or m > 28 * el + 50
-     or sc > 160 * el + 300
-     or sc > 9 * m + 400
+     or sc > 250 * el + 500
+     or sc > 15 * m + 800
      or coalesce(p_doner,0) > el / 3 + 5
      or coalesce(p_stomps,0) > el / 2 + 5 then
     raise exception 'rejected';
@@ -599,8 +599,8 @@ begin
   update runs set used = true where id = p_run;
   if el < 3 or el > 3 * 3600
      or m > 28 * el + 50
-     or sc > 160 * el + 300
-     or sc > 9 * m + 400
+     or sc > 250 * el + 500
+     or sc > 15 * m + 800
      or coalesce(p_doner,0) > el / 3 + 5
      or coalesce(p_stomps,0) > el / 2 + 5 then
     raise exception 'rejected';

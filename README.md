@@ -1,4 +1,4 @@
-# SLD Jump v2.0
+# SLD Jump v2.1
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -22,21 +22,23 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - **Animations:** cards pop in, lists slide in, the score bounces, medals shine, numbers count up, and missions end in confetti.
 - **Fixes:** the phone HUD no longer gets squeezed, profiles show the right face, the floating points no longer cover your face, and an old database is handled gracefully.
 
-## Duels (online 1-vs-1)
-- Tap **⚔ Duel** to see which colleagues are online right now, and challenge one.
-- You both run **the same course** at the same time. Your rival runs next to you as a see-through ghost with their name above.
-- Every 5 coins (or a monster stomp) charge an **ATTACK**: send your rival a flight case, flying TVs or a monster.
-- Quick taunts: *Haha!*, *GG*, *Döner?!*, *Scheiße!*
-- Everyone starts with 1000 points. Winning earns points and losing costs points (more for beating a stronger player).
-- Medals by points: Bronze (start) → Silver 1050 → Gold 1150 → Platinum 1250 → Diamond 1350 → Champion 1500.
-- Each player has a **profile** with wins, losses, K/D, win rate, hits, streaks, solo best, head-to-head and recent duels.
-- The **SLD News** board opens with the game and shows recent duels, records, new medals, streaks and new players.
+## Duels: live 1-vs-1 fights (v2.1)
+- Tap **⚔ Duel** to see who is online and challenge them. Once they accept, you both fight **live**: each of you sees the other move and attack in real time.
+- **Best of 3 rounds**, 60 seconds each. A round ends with a **K.O.!**, or when time runs out (**ZEIT!**) the one with more health wins it.
+- **Moves:** walk, jump, **punch** (fast), **kick** (more reach), **block** (only a little damage gets through), kick in the air.
+- **Power bar** fills while you fight: throw a **TV** (35 %) or send a rolling **flight case** (full bar). Jump over them to dodge.
+- A **döner** drops into the arena each round and gives +15 health.
+- **Fair:** every fighter has the same health, speed and moves; faces are only looks. Hits are decided on the device of the player being hit, using where they really are, so lag never makes you get hit from far away.
+- The arena is Messe Nürnberg or the SLD Lager, by day or night.
+- Winners earn points and medals: Bronze → Silver 1050 → Gold 1150 → Platinum 1250 → Diamond 1350 → Champion 1500.
+- **Phone controls:** ◀ ▲ ▶ on the left; BLOCK, PUNCH, KICK, TV and CASE on the right. Sideways is best.
+- **PC controls:** A/D move · W or Space jump · S block · J punch · K kick · U TV · I flight case.
+- Profiles show wins, losses, K/D, win rate, hits, streaks and the record against every player.
 
 ## Controls
 - **Tap / Space / ↑**: jump. Tap again in the air for a flip (double jump).
 - **Swipe down / ↓**: drop quickly.
 - **P**: pause · **M**: music · **F**: fullscreen.
-- In a duel: **A** = attack, **1–4** = taunts.
 
 ## Install it like an app
 - **iPhone:** Safari → Share → **Add to Home Screen**.

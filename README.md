@@ -1,4 +1,4 @@
-# SLD Jump v2.3
+# SLD Jump v2.4
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,10 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v2.4
+- **Shorter, fairer runs:** the game speeds up sooner and gets denser over time. After 1:40 comes **OVERTIME**, with tighter gaps and more combined obstacles. Döner only gives a life back in the first 90 seconds, and the combo multiplier is capped at ×3. A strong player now lasts about 1–4 minutes.
+- **New solo season:** [`supabase-reset-solo.sql`](supabase-reset-solo.sql) clears the solo Top 10. It first copies all old scores into a private archive table. Accounts, duel points, medals and streaks stay.
 
 ## What's new in v2.3
 - **Play streak:** counts workdays in a row. **Weekends never break it.** It's shown in the menu and on every profile.

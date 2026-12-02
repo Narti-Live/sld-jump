@@ -273,7 +273,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
   <div class="tips"><span class="tcon" data-k="tipT"></span><span class="pcon" data-k="tipP"></span></div>
   <div class="mis" id="mis"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v2.3</div>
+  <div class="ver">SLD Jump v2.4</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -387,7 +387,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const st={get(k,d){try{const v=localStorage.getItem('sld_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sld_'+k,JSON.stringify(v))}catch(e){}}};
 let oldBest=0;try{oldBest=+localStorage.getItem('sldBest')||0}catch(e){}
 const cfg={hero:st.get('hero','A'),mode:'classic',loc:st.get('loc','messe'),music:st.get('music',true),lang:st.get('lang','en'),sfx:st.get('sfx',true)};
-const bests={classic:st.get('best_classic',oldBest)};
+const bests={classic:st.get('best_s2',0)};
 let totDoner=st.get('totDoner',0);
 const TX={
  en:{score:'SCORE',best:'BEST',sub:'After-work escape through Messe and warehouse',who:'WHO RUNS?',where:'LOCATION',modeL:'MODE',monsNote:'The others become the monsters.',lager:'SLD Warehouse',random:'Random',
@@ -409,8 +409,8 @@ const TX={
   win:'You won!',lose:n=>`${n} beat you.`,winSub:n=>`You beat ${n}.`,forfeit:'Your rival disconnected.',
   ds:['Hits','Hits taken','Distance','Coins'],atkReady:'⚡ Attack ready!',atkSent:'Sent!',hitIt:'Hit!',incoming:(n,k)=>`⚠ ${n}: ${k}`,atkNames:{case:'Flight case!',tv:'TV incoming!',mon:'Monster!'},
   pf:['Wins','Losses','K/D','Win rate','Hits','Best win streak','Points','Duel rank','Runs','Best (all)','Best Messe','Best Lager','Days in a row','Most days in a row',d=>`Played · ${d} day${d===1?'':'s'}`],h2h:(a,b,n)=>`You vs ${n}: ${a} – ${b}`,since:'Player since',noDuels:'No duels yet.',vs:'vs',
-  nw:{duel:(a,b,n,m)=>`${a} beat ${b} <span class="up">+${n}</span>${m>=3?` · ${m} wins in a row`:''}`,join:a=>`${a} joined SLD Jump. Welcome!`,record:(a,n)=>`${a} set a new solo record: <b>${n}</b>`,rank:(a,t)=>`${a} won the ${t} medal`,streak:(a,n)=>`${a} is on fire: ${n} wins in a row`,daystreak:(a,n)=>`${a} has played ${n} workdays in a row`},
-  nk:{duel:'DUEL',join:'NEW',record:'RECORD',rank:'MEDAL',daystreak:'STREAK',streak:'STREAK'},noNews:'Nothing happened yet. Start the first duel!',lbLoad:'Loading…',lbErr:'Could not load the Top 10.',notConn:'Top 10 is not connected yet.',
+  nw:{duel:(a,b,n,m)=>`${a} beat ${b} <span class="up">+${n}</span>${m>=3?` · ${m} wins in a row`:''}`,join:a=>`${a} joined SLD Jump. Welcome!`,record:(a,n)=>`${a} set a new solo record: <b>${n}</b>`,rank:(a,t)=>`${a} won the ${t} medal`,streak:(a,n)=>`${a} is on fire: ${n} wins in a row`,daystreak:(a,n)=>`${a} has played ${n} workdays in a row`,season:()=>`New season! The solo Top 10 starts from zero. Go!`},
+  nk:{duel:'DUEL',join:'NEW',record:'RECORD',rank:'MEDAL',daystreak:'STREAK',season:'SEASON',streak:'STREAK'},noNews:'Nothing happened yet. Start the first duel!',lbLoad:'Loading…',lbErr:'Could not load the Top 10.',notConn:'Top 10 is not connected yet.',
   bestN:n=>'Best '+n,tot:n=>`${n} döner eaten so far`,newBest:'New record! Show-off.',bestM:(m,n)=>`Best (${m}): ${n}`,
   st:['Distance','Döner','Coins','Stomps'],life:'+1 life',dark:'Night falls…',morning:'Guten Morgen!',
   time:d=>[`Time's up! ${d} döner devoured.`,'The clock was faster than you.']},
@@ -433,8 +433,8 @@ const TX={
   win:'Du hast gewonnen!',lose:n=>`${n} hat dich besiegt.`,winSub:n=>`Du hast ${n} besiegt.`,forfeit:'Dein Gegner ist weg.',
   ds:['Treffer','Abbekommen','Strecke','Münzen'],atkReady:'⚡ Angriff bereit!',atkSent:'Geschickt!',hitIt:'Treffer!',incoming:(n,k)=>`⚠ ${n}: ${k}`,atkNames:{case:'Flightcase!',tv:'Fernseher!',mon:'Monster!'},
   pf:['Siege','Niederlagen','K/D','Siegquote','Treffer','Beste Siegserie','Punkte','Duell-Platz','Läufe','Rekord (alle)','Rekord Messe','Rekord Lager','Tage in Folge','Meiste Tage in Folge',d=>`Gespielt · ${d} Tag${d===1?'':'e'}`],h2h:(a,b,n)=>`Du gegen ${n}: ${a} – ${b}`,since:'Dabei seit',noDuels:'Noch keine Duelle.',vs:'gegen',
-  nw:{duel:(a,b,n,m)=>`${a} hat ${b} besiegt <span class="up">+${n}</span>${m>=3?` · ${m} Siege in Folge`:''}`,join:a=>`${a} spielt jetzt mit. Willkommen!`,record:(a,n)=>`${a} hat einen neuen Solo-Rekord: <b>${n}</b>`,rank:(a,t)=>`${a} hat die ${t}-Medaille geholt`,streak:(a,n)=>`${a} ist nicht zu stoppen: ${n} Siege in Folge`,daystreak:(a,n)=>`${a} hat ${n} Arbeitstage in Folge gespielt`},
-  nk:{duel:'DUELL',join:'NEU',record:'REKORD',rank:'MEDAILLE',daystreak:'SERIE',streak:'SERIE'},noNews:'Noch nichts passiert. Starte das erste Duell!',lbLoad:'Lade…',lbErr:'Top 10 konnte nicht geladen werden.',notConn:'Top 10 ist noch nicht verbunden.',
+  nw:{duel:(a,b,n,m)=>`${a} hat ${b} besiegt <span class="up">+${n}</span>${m>=3?` · ${m} Siege in Folge`:''}`,join:a=>`${a} spielt jetzt mit. Willkommen!`,record:(a,n)=>`${a} hat einen neuen Solo-Rekord: <b>${n}</b>`,rank:(a,t)=>`${a} hat die ${t}-Medaille geholt`,streak:(a,n)=>`${a} ist nicht zu stoppen: ${n} Siege in Folge`,daystreak:(a,n)=>`${a} hat ${n} Arbeitstage in Folge gespielt`,season:()=>`Neue Saison! Die Solo-Top-10 startet bei null. Los geht’s!`},
+  nk:{duel:'DUELL',join:'NEU',record:'REKORD',rank:'MEDAILLE',daystreak:'SERIE',season:'SAISON',streak:'SERIE'},noNews:'Noch nichts passiert. Starte das erste Duell!',lbLoad:'Lade…',lbErr:'Top 10 konnte nicht geladen werden.',notConn:'Top 10 ist noch nicht verbunden.',
   bestN:n=>'Rekord '+n,tot:n=>`Insgesamt ${n} Döner gegessen`,newBest:'Neuer Rekord! Angeber.',bestM:(m,n)=>`Rekord (${m}): ${n}`,
   st:['Strecke','Döner','Münzen','Stomps'],life:'+1 Leben',dark:'Es wird dunkel…',morning:'Guten Morgen!',
   time:d=>[`Zeit um! ${d} Döner verdrückt.`,'Die Uhr war schneller als du.']}};
@@ -448,7 +448,7 @@ const ok=img=>img.complete&&img.naturalWidth>0;
 const others=h=>['A','B','C','D'].filter(x=>x!==h);
 
 const MODES={
-  classic:{name:'Endlos',monSeg:5,lives:3,base:330,max:1080,ramp:95,wOb:5,wOb2:2,wMon:2.2,wCoin:2.2,wDoner:.8,monFrom:55,friend:.32,mult:1,timer:0,gap:1},
+  classic:{name:'Endlos',monSeg:5,lives:3,base:340,max:1080,ramp:55,wOb:5,wOb2:2,wMon:2.2,wCoin:2.2,wDoner:.8,monFrom:55,friend:.32,mult:1,timer:0,gap:1},
   rush:{name:'Döner-Rush',monSeg:3,lives:0,base:380,max:760,ramp:55,wOb:3,wOb2:.8,wMon:2.4,wCoin:4,wDoner:2.4,monFrom:12,friend:.6,mult:1,timer:60,gap:.9},
   duel:{name:'Duel',monSeg:4,lives:3,base:400,max:1180,ramp:55,wOb:5,wOb2:2.5,wMon:2.2,wCoin:3,wDoner:.45,monFrom:0,friend:.25,mult:1,timer:0,gap:.95},
   hard:{name:'Hardcore',monSeg:3,lives:1,base:520,max:1260,ramp:70,wOb:5,wOb2:3,wMon:3.4,wCoin:1.6,wDoner:.5,monFrom:25,friend:.15,mult:2,timer:0,gap:.85}};
@@ -900,7 +900,7 @@ function banner(s){if(run)run.banners.push({s,t:1.9})}
 
 // ======================================================================= gameplay
 function addPts(base,x,y,label){
-  run.combo++;run.comboT=2.6;run.mult=Math.min(5,1+Math.floor(run.combo/4));
+  run.combo++;run.comboT=2.6;run.mult=Math.min(3,1+Math.floor(run.combo/5));
   const v=base*run.mult*run.M.mult;run.pts+=v;addFloat((label?label+' ':'')+'+'+v,x,y);bumpScore();
 }
 function doJump(n){
@@ -933,11 +933,11 @@ function director(dx){
   if(run.lock){const m=run.lock;if(m.dead||m.fed||m.rm||m.x<PX()-80*u)run.lock=null;else return}
   if(run.next>0)return;
   run.segs++;
-  const M=run.M,d=clamp(run.segs/60,0,1),spd=run.speed;
+  const M=run.M,d=clamp(run.segs/40,0,1),spd=run.speed,ot=run.duel?0:clamp((run.playT-100)/90,0,1);
   const minGap=spd*.72+80*u,x0=W+30*u,kinds=LOCOBS[env.loc];
-  const opts=[['ob',M.wOb],['ob2',d>.2?M.wOb2:0],['mon',run.segs>=M.monSeg?M.wMon:0],['coins',M.wCoin],['doner',M.wDoner],['over',run.segs>=3&&!run.duel?2.2:0],['drop',run.segs>=6&&!run.duel?1.6:0],['mover',run.segs>=8&&!run.duel?1.3:0],['combo',run.segs>=14&&!run.duel?1.2:0],['genie',run.segs>=10&&!run.duel?1.3:0],['truck',run.segs>=5&&!run.duel?1.2:0]];
+  const opts=[['ob',M.wOb],['ob2',d>.2?M.wOb2*(1+ot*2):0],['mon',run.segs>=M.monSeg?M.wMon:0],['coins',M.wCoin],['doner',M.wDoner],['over',run.segs>=3&&!run.duel?2.2:0],['drop',run.segs>=6&&!run.duel?1.6:0],['mover',run.segs>=8&&!run.duel?1.3:0],['combo',run.segs>=14&&!run.duel?1.2*(1+ot*2):0],['genie',run.segs>=10&&!run.duel?1.3:0],['truck',run.segs>=5&&!run.duel?1.2:0]];
   let tot=opts.reduce((a,o)=>a+o[1],0),r=rng()*tot,ch='ob';for(const o of opts){r-=o[1];if(r<=0){ch=o[0];break}}
-  const extra=RR(60,460)*u*(1.15-d*.55)*M.gap;
+  const extra=RR(60,460)*u*(1.15-d*.55)*M.gap*(1-ot*.75);
   if(ch==='truck'){const e={t:'truck',x:x0,w:TRK.w*u,h:TRK.boxH*u};ents.push(e);hint('truck');
     for(let i=0;i<5;i++)ents.push({t:'coin',x:x0+(TRK.cab+40+i*44)*u,h:(TRK.boxH+38)*u});
     run.truckBonus=0;run.next=e.w+minGap+extra;return}
@@ -1029,7 +1029,7 @@ function collect(e){
 }
 function gotDoner(x,y){
   run.stats.doner++;totDoner++;addPts(50,x,y,'Döner');sfx('doner');burst(x,y,16,['#ffcf33','#e9b467','#4fae3c','#e8402f']);
-  if(run.M.lives>0&&run.lives<run.M.lives){run.lives++;addFloat(L_().life,PX(),GY-p.y-240*K(),'#ff8a9a',22)}
+  if(run.M.lives>0&&run.lives<run.M.lives&&run.playT<90){run.lives++;addFloat(L_().life,PX(),GY-p.y-240*K(),'#ff8a9a',22)}
   if(run.M.timer){run.timeLeft+=3;addFloat('+3 s',PX()+60*u,GY-p.y-200*K(),'#7fd4ff',22)}
   if(run.power<=0){sfx('power');banner('DÖNER-POWER!')}run.power=6;
 }
@@ -1105,7 +1105,7 @@ function die(cause){
   cv.classList.remove('playing');sfx('wah');
   const QQ=cfg.lang==='de'?QUIPS:QUIPS_EN,q=cause==='time'?L_().time(run.stats.doner):(QQ[cause]||QQ.box);
   $('quip').textContent=pick(q);$('word').textContent=run.word;
-  const s=run.score,isNew=s>bests[run.mode];if(isNew){bests[run.mode]=s;st.set('best_'+run.mode,s)}
+  const s=run.score,isNew=s>bests[run.mode];if(isNew){bests[run.mode]=s;st.set(run.mode==='classic'?'best_s2':'best_'+run.mode,s)}
   st.set('totDoner',totDoner);$('bs').textContent=bests[run.mode];submitRun(s);
   $('final').textContent=s;$('bestline').textContent=isNew&&s>0?L_().newBest:L_().bestN(bests[run.mode]);
   const S=run.stats;$('stats').innerHTML=[[Math.floor(run.meters)+' m',L_().st[0]],[S.doner,L_().st[1]],[S.coin,L_().st[2]],[S.stomp+S.smash,L_().st[3]]].map(a=>`<div><b>${a[0]}</b><small>${a[1]}</small></div>`).join('');
@@ -1149,7 +1149,7 @@ $('authF').addEventListener('submit',async e=>{
   $('asub').disabled=true;$('aerr').textContent='';
   try{const r=await rpc(authMode==='login'?'sld_login':'sld_register',{p_name:name,p_pass:pass});
     acct={token:r.token,name:r.name,best:r.best||0};st.set('acct',acct);
-    if(acct.best>bests.classic){bests.classic=acct.best;st.set('best_classic',acct.best)}
+    if(acct.best>bests.classic){bests.classic=acct.best;st.set('best_s2',acct.best)}
     $('apass').value='';$('auth').hidden=true;sfx('level');showMenu();flush();joinLobby();refreshMe(false);
   }catch(err){$('aerr').textContent=T.err[err.message]||T.err.net}
   finally{$('asub').disabled=false}
@@ -1413,7 +1413,7 @@ $('pfRecent').addEventListener('click',e=>{const n=e.target.closest('[data-p]');
 function ago(at,rf){const s=(new Date(at)-Date.now())/1000,a=Math.abs(s);return a<60?rf.format(Math.round(s),'second'):a<3600?rf.format(Math.round(s/60),'minute'):a<86400?rf.format(Math.round(s/3600),'hour'):rf.format(Math.round(s/86400),'day')}
 
 // ----------------------------------------------------------------- news board
-const NKC={duel:'#e2552b',join:'#3d8fe0',record:'#d39b00',rank:'#8b45f0',streak:'#e2552b',daystreak:'#ff7a1a'};
+const NKC={season:'#14161a',duel:'#e2552b',join:'#3d8fe0',record:'#d39b00',rank:'#8b45f0',streak:'#e2552b',daystreak:'#ff7a1a'};
 async function showNews(){
   const T=L_();for(const id of['menu','over','top','lobby','profile','duelres','auth'])$(id).hidden=true;$('news').hidden=false;
   renderNewsOnline();if(!ONLINE){$('feed').innerHTML=`<li class="empty">${esc(T.notConn)}</li>`;return}
@@ -1441,7 +1441,7 @@ function refreshMe(after){
   return rpc('sld_me',{p_token:acct.token}).then(r=>{
     acct.best=r.best;acct.name=r.name;if(r.rating!=null)acct.rating=r.rating;
     if(r.day_streak!=null){acct.dayStreak=r.day_streak;acct.bestDay=r.best_day_streak;acct.today=r.played_today}
-    st.set('acct',acct);if(r.best>bests.classic){bests.classic=r.best;st.set('best_classic',r.best)}
+    st.set('acct',acct);if(r.best>bests.classic){bests.classic=r.best;st.set('best_s2',r.best)}
     if(after&&acct.dayStreak>before){const T=L_(),rw=REWARDS.find(x=>x[0]===acct.dayStreak);toast(rw?T.unlock(acct.dayStreak,T.rw[rw[1]]):T.dayN(acct.dayStreak),4200);if(rw)sfx('power')}
     renderAcct();if(!$('menu').hidden)renderMissions()}).catch(e=>{if(e.message==='bad_session'){acct=null;st.set('acct',null);renderAcct()}});
 }
@@ -1936,6 +1936,7 @@ function update(dt){
     const M=run.M;run.playT+=dt;env.tod=(env.tod+dt/110)%1;
     spd=(M.base+(M.max-M.base)*(1-Math.exp(-run.playT/M.ramp)))*u;if(run.power>0)spd*=1.12;if(run.stun>0)spd*=.55;run.speed=spd;
     const dx=spd*dt;run.dist+=dx;run.meters=run.dist/(40*u);
+    if(!run.otShown&&run.playT>100&&!run.duel){run.otShown=1;banner('OVERTIME!');sfx('power')}
     const Lv=Math.floor(run.playT/25);if(Lv>run.lvl){run.lvl=Lv;banner(['Schneller!','Noch schneller!','Turbo!','Warp-Speed!','Lichtgeschwindigkeit!','Bist du irre?!'][Math.min(Lv-1,5)]);sfx('level')}
     const Lt=light(env.tod);if(run.prevL>.5&&Lt<=.5)banner(L_().dark);if(run.prevL<.5&&Lt>=.5)banner(L_().morning);run.prevL=Lt;
     run.inv=Math.max(0,run.inv-dt);run.stun=Math.max(0,run.stun-dt);

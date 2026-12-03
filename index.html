@@ -253,6 +253,22 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 #rstat.ok{color:#3ddc84;font-weight:800}
 #admList li{grid-template-columns:1fr auto auto}#admList .ch.ok{background:#22a06b}#admList code{font:400 22px "Bebas Neue",sans-serif;letter-spacing:.12em;color:var(--hi)}
 label.fl{width:auto;height:auto;vertical-align:baseline}
+
+/* duel touch controls: floating joystick left, arc of attack buttons right */
+.fjoy{display:none;position:absolute;left:0;bottom:0;width:46%;height:min(46%,300px);pointer-events:auto;touch-action:none}
+@media(pointer:coarse){.fjoy{display:block}.fpad{display:none!important}.fbtn{pointer-events:auto;touch-action:none}}
+.jbase{position:absolute;left:90px;top:calc(100% - 100px);width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:rgba(20,22,27,.45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);transition:opacity .15s}
+.fjoy:not(.on) .jbase{left:90px!important;top:calc(100% - 100px)!important;opacity:.75}
+.jbase i{position:absolute;font:700 13px system-ui;color:rgba(255,255,255,.55);font-style:normal}
+.jt{left:50%;top:6px;transform:translateX(-50%)}.jd{left:50%;bottom:4px;transform:translateX(-50%);font-size:12px!important}.jl{left:7px;top:50%;transform:translateY(-50%)}.jr{right:7px;top:50%;transform:translateY(-50%)}
+.jknob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2f4f7,#aeb5bf);box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.fjoy.on .jknob{background:radial-gradient(circle at 35% 30%,#fff,#ffd23a)}
+@media(pointer:coarse){
+  .fbtn{grid-template-columns:repeat(3,auto)!important;grid-template-areas:". t s" "b k p" !important;gap:8px!important;align-items:end}
+  .fbtn .fp{width:84px!important;height:84px!important;font-size:17px}.fbtn .fk{width:70px!important;height:70px!important}.fbtn .fb{width:60px!important;height:60px!important;font-size:22px}
+  .fbtn .ft,.fbtn .fs{width:54px!important;height:54px!important;font-size:13px}
+}
+@media(pointer:coarse) and (orientation:portrait){.fbtn .fp{width:78px!important;height:78px!important}.fbtn .fk{width:64px!important;height:64px!important}.fbtn .fb{width:56px!important;height:56px!important}.fjoy{height:min(40%,300px)}}
 #pwa{z-index:8}
 .oldv{font:700 11px Barlow,sans-serif;color:#ff9a6b;white-space:nowrap}
 .inst{appearance:none;display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;padding:8px 14px 6px;border:1px dashed #4a505a;border-radius:10px;background:rgba(61,139,255,.08);color:#cfe0ff;font:400 17px "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;cursor:pointer}
@@ -413,7 +429,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v3.7</div>
+  <div class="ver">SLD Jump v3.8</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -534,12 +550,13 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
 <div class="toast" id="toast" hidden></div>
 <div class="fc" id="fc" hidden>
   <div class="fpad"><button data-i="left" aria-label="Left">◀</button><button data-i="up" aria-label="Jump">▲</button><button data-i="right" aria-label="Right">▶</button></div>
+  <div class="fjoy" id="fjoy"><div class="jbase" id="jbase"><i class="jt">▲</i><i class="jl">◀</i><i class="jr">▶</i><i class="jd">🛡</i><div class="jknob" id="jknob"></div></div></div>
   <div class="fbtn">
     <button data-i="throw" id="fbT" class="ft">TV<small>U</small></button>
     <button data-i="super" id="fbS" class="fs">CASE<small>I</small></button>
-    <button data-i="block" class="fb">BLOCK<small>S</small></button>
-    <button data-i="punch" class="fp">PUNCH<small>J</small></button>
+    <button data-i="block" class="fb">🛡<small>S</small></button>
     <button data-i="kick" class="fk">KICK<small>K</small></button>
+    <button data-i="punch" class="fp">PUNCH<small>J</small></button>
   </div>
   <button class="fquit" id="fquit" aria-label="Give up">✕</button>
   <button class="ffs" id="ffs" aria-label="Fullscreen" hidden>⛶</button>
@@ -648,7 +665,7 @@ function resize(){
   const D=Math.min(devicePixelRatio||1,2);try{scrollTo(0,0)}catch(e){}
   W=Math.round(cv.clientWidth||document.documentElement.clientWidth||innerWidth);H=Math.round(cv.clientHeight||document.documentElement.clientHeight||innerHeight);
   cv.width=Math.round(W*D);cv.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);
-  const LS=W>H&&H<540;u=Math.max(.55,Math.min(1.9,LS?H/560:Math.min(H/720,W/420)));GY=Math.round(H*(LS?.85:.8));
+  const LS=W>H&&H<540;u=Math.max(.5,Math.min(1.9,LS?H/560:W<H?Math.min(H/760,W/540):Math.min(H/720,W/420)));GY=Math.round(H*(LS?.85:.8));
   far=makeLayer(50,120,120,320,[2,16]);
   stars=Array.from({length:90},()=>({x:Math.random(),y:Math.random()*.7,r:R(.6,1.8),p:R(0,6)}));
   clouds=Array.from({length:7},()=>({x:R(0,W+300),y:R(.06,.36)*H,s:R(.6,1.3)}));
@@ -2265,7 +2282,7 @@ function joinLobby(){
   ch.subscribe(st=>{if(st==='SUBSCRIBED')track()});
 }
 function leaveLobby(){if(lobby){try{lobby.untrack&&lobby.untrack();lobby.unsubscribe()}catch(e){}lobby=null;online={};renderOnline()}}
-const APP_V='3.7',DUEL_V=3;
+const APP_V='3.8',DUEL_V=3;
 function track(){if(lobby&&acct)try{lobby.track({name:acct.name,hero:cfg.hero,rating:acct.rating||1000,st:myStatus,dv:DUEL_V,v:APP_V})}catch(e){}}
 function setStatus(x){if(myStatus!==x){myStatus=x;track()}}
 function others_(){return Object.values(online).filter(o=>!me(o.name)).sort((a,b)=>(a.st==='menu'?0:1)-(b.st==='menu'?0:1)||b.rating-a.rating)}
@@ -2660,12 +2677,13 @@ function spark(x,y,blocked,big){
   if(!blocked){fight.hype=Math.min(1,(fight.hype||0)+(big?.5:.22));if(big)sfx('ooh')}
   if(!blocked&&fight.pows.length<4)fight.pows.push({s:pick(big?['WUMMS!','KRACH!','BÄM!']:['POW!','ZACK!','KLATSCH!','BAM!','PAFF!']),x:x+R(-24,24),y:y-46*fight.S,t:0,r:R(-.3,.3)});
 }
+function buzz(ms){try{if(navigator.vibrate&&matchMedia('(pointer:coarse)').matches)navigator.vibrate(ms)}catch(_){}}
 function takeHit(h){
   const F=fight,me=F.me;if(me.ko||F.phase!=='fight')return;
   const blocked=me.blk&&me.y<=.5&&me.f===-h.dir;let d=h.dmg;
   if(blocked){d=Math.max(1,Math.round(d*h.chip));me.stun=.12;me.kbv=h.dir*h.kb*1.3;F.stats.blocks++;sfx('block');me.m=Math.min(100,me.m+3)}
   else{me.stun=h.stun;me.kbv=h.dir*h.kb*3;me.act=null;if(me.y>0)me.vy=Math.max(me.vy,320);F.stats.taken++;sfx(h.big?'smash':'kick');me.m=Math.min(100,me.m+6);F.combo=0}
-  me.hp=Math.max(0,me.hp-d);if(blocked){F.blkN=(F.blkN||0)+1;if(F.blkN%3===2){fsay(me,'block',1.3);emote(F.op,'anger',.8)}}else{me.hq=1;F.hitN=(F.hitN||0)+1;F.hitNT=1.2;if(F.hitN===3||h.big)fsay(me,'ouch',1.3);if(!me.lowSaid&&me.hp<FHP*.25&&me.hp>0){me.lowSaid=1;fsay(me,'low',1.8,.4)}if(h.big)emote(me,'stars',1);else if(me.hp>0&&me.hp<FHP*.3)emote(me,'sweat',1.2)}
+  buzz(blocked?12:h.big?[40,30,60]:35);me.hp=Math.max(0,me.hp-d);if(blocked){F.blkN=(F.blkN||0)+1;if(F.blkN%3===2){fsay(me,'block',1.3);emote(F.op,'anger',.8)}}else{me.hq=1;F.hitN=(F.hitN||0)+1;F.hitNT=1.2;if(F.hitN===3||h.big)fsay(me,'ouch',1.3);if(!me.lowSaid&&me.hp<FHP*.25&&me.hp>0){me.lowSaid=1;fsay(me,'low',1.8,.4)}if(h.big)emote(me,'stars',1);else if(me.hp>0&&me.hp<FHP*.3)emote(me,'sweat',1.2)}
   const sx=wx(me.x)-h.dir*(F.mir?-1:1)*18*F.S,sy=wy(me.y+150);spark(sx,sy,blocked,h.big);
   shake=Math.max(shake,blocked?.1:h.big?.45:.25);F.freeze=blocked?.04:.08;
   fFloat((blocked?'':'-')+d,sx,sy-50*F.S,blocked?'#9ad1ff':'#ff6b6b');
@@ -2678,7 +2696,7 @@ function onOppHurt(q){
   const F=fight;if(q.r!==F.r)return;F.op.hp=q.hp;
   F.projs=F.projs.filter(p=>p.id!==q.id);
   const o=opPos(),big=String(q.id).startsWith('c'),sx=wx(o.x)+F.me.f*(F.mir?-1:1)*-18*F.S,sy=wy(o.y+150);
-  spark(sx,sy,q.b,big);F.freeze=q.b?.04:.08;shake=Math.max(shake,q.b?.08:.2);
+  spark(sx,sy,q.b,big);buzz(q.b?8:big?45:18);F.freeze=q.b?.04:.08;shake=Math.max(shake,q.b?.08:.2);
   if(q.b){sfx('block');F.me.m=Math.min(100,F.me.m+3);F.oblk=(F.oblk||0)+1;if(F.oblk%3===2){fsay(F.op,'block',1.3);emote(F.me,'anger',.8)}}
   else{sfx(big?'smash':'punch');if(big)emote(F.op,'stars',1);F.stats.hits++;F.combo++;F.op.hq=1;if(F.combo===3){fsay(F.me,'brag',1.3);fsay(F.op,'ouch',1.3,.35)}if(!F.op.lowSaid&&q.hp<FHP*.25&&q.hp>0){F.op.lowSaid=1;fsay(F.op,'low',1.8,.4)}F.comboT=1.2;if(F.combo>=2)F.comboShow={n:F.combo,t:1.1};F.me.m=Math.min(100,F.me.m+9)}
   fFloat((q.b?'':'-')+q.d,sx,sy-50*F.S,q.b?'#9ad1ff':'#ffe14d');
@@ -2892,7 +2910,7 @@ function fightHud(){
 function fightRender(){
   const F=fight;if(!F)return;
   const LS=W>H,GYf=Math.round(H*(LS?.86:.62));F.GYf=GYf;
-  const narrow=W<640&&H>W,koZ=F.phase==='end'&&(F.me.ko||F.op.ko)?.78:1,want=koZ*(narrow?clamp(Math.abs(F.me.x-F.op.x)+380,460,STAGE):clamp(Math.abs(F.me.x-F.op.x)+560,680,STAGE));F.camW+=(want-F.camW)*.06;
+  const narrow=W<640&&H>W,koZ=F.phase==='end'&&(F.me.ko||F.op.ko)?.78:1,want=koZ*(narrow?clamp(Math.abs(F.me.x-F.op.x)+420,540,STAGE):clamp(Math.abs(F.me.x-F.op.x)+560,680,STAGE));F.camW+=(want-F.camW)*.06;
   const S=Math.min(W/F.camW,(GYf-40)/420);F.S=S;
   const half=W/S/2,mid=F.mir?STAGE-(F.me.x+F.op.x)/2:(F.me.x+F.op.x)/2,tcx=half>=STAGE/2?STAGE/2:clamp(mid,half,STAGE-half);F.cx+=(tcx-F.cx)*.1;
   const L=light(env.tod),nt=1-L,wm=warmth(L),oGY=GY;GY=GYf;off=3000+F.cx*S*1.1;
@@ -2937,11 +2955,33 @@ function fin(k,down){const F=fight;if(!F)return;
   if(k==='left'||k==='right'||k==='block')F.keys[k]=down;
   else if(k==='up'){if(down){F.keys.up=true;clearTimeout(F.upT);F.upT=setTimeout(()=>{if(fight)fight.keys.up=false},180)}}
   else if(down)F.q={k,t:F.pt}}
-for(const b of document.querySelectorAll('#fc [data-i]')){const k=b.dataset.i;
+{const pad=document.querySelector('#fc .fbtn'),held=new Map();
+  const press=(pid,b)=>{const o=held.get(pid);if(o===b)return;if(o){fin(o.dataset.i,false);o.classList.remove('on')}held.set(pid,b);if(b){aInit();fin(b.dataset.i,true);b.classList.add('on')}};
+  const at=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const b=el&&el.closest('.fbtn [data-i]');return b&&!b.hidden&&!b.disabled?b:null};
+  pad.addEventListener('pointerdown',e=>{e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch(_){}press(e.pointerId,at(e))});
+  pad.addEventListener('pointermove',e=>{if(held.has(e.pointerId)){const b=at(e);if(b)press(e.pointerId,b)}});
+  const rel=e=>{if(!held.has(e.pointerId))return;press(e.pointerId,null);held.delete(e.pointerId)};
+  for(const ev of['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(ev,rel);
+  pad.addEventListener('contextmenu',e=>e.preventDefault())}
+for(const b of document.querySelectorAll('#fc .fpad [data-i]')){const k=b.dataset.i;
   b.addEventListener('pointerdown',e=>{e.preventDefault();aInit();fin(k,true);b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}});
   const up=()=>{fin(k,false);b.classList.remove('on')};
   for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,up);
   b.addEventListener('contextmenu',e=>e.preventDefault())}
+
+// ---------------------------------------------------------------- duel joystick (touch): floats where your thumb lands
+{const zone=$('fjoy'),base=$('jbase'),knob=$('jknob');let pid=null,ox=0,oy=0,st={left:0,right:0,block:0,up:0};
+  const set=(k,v)=>{if(st[k]===v)return;st[k]=v;if(k==='up'){if(v)fin('up',true)}else fin(k,!!v)};
+  const R=()=>Math.min(56,Math.max(44,innerWidth*.12));
+  zone.addEventListener('pointerdown',e=>{if(pid!==null)return;e.preventDefault();aInit();pid=e.pointerId;const zr=zone.getBoundingClientRect();ox=clamp(e.clientX,zr.left+R()+6,zr.right-R()-6);oy=clamp(e.clientY,zr.top+R()+6,zr.bottom-R()-6);
+    base.style.left=(ox-zr.left)+'px';base.style.top=(oy-zr.top)+'px';zone.classList.add('on');try{zone.setPointerCapture(pid)}catch(_){}move(e)});
+  const move=e=>{if(e.pointerId!==pid)return;const r=R(),dx=e.clientX-ox,dy=e.clientY-oy,d=Math.hypot(dx,dy),k=d>r?r/d:1;knob.style.transform=`translate(${dx*k}px,${dy*k}px)`;
+    set('right',dx>r*.35?1:0);set('left',dx<-r*.35?1:0);
+    if(dy<-r*.55){if(!st.up)set('up',1)}else if(dy>-r*.3)st.up=0;
+    set('block',dy>r*.55&&Math.abs(dx)<r*.9?1:0)};
+  const end=e=>{if(e.pointerId!==pid)return;pid=null;knob.style.transform='';zone.classList.remove('on');for(const k of['left','right','block'])set(k,0);st.up=0};
+  zone.addEventListener('pointermove',move);for(const ev of['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(ev,end);
+  zone.addEventListener('contextmenu',e=>e.preventDefault())}
 const FKEYS={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',Space:'up',ArrowDown:'block',KeyS:'block',KeyL:'block',KeyJ:'punch',KeyK:'kick',KeyU:'throw',KeyI:'super'};
 function fightKey(e,down){const k=FKEYS[e.code];if(e.code==='KeyF'&&down){toggleFS();return}if(!k)return;e.preventDefault();if(down&&e.repeat&&k!=='left'&&k!=='right'&&k!=='block')return;fin(k,down)}
 $('fquit').addEventListener('click',()=>{const F=fight;if(!F||F.ended)return;if(F.pt-F.quitT<3){fightFinish(false)}else{F.quitT=F.pt;toast(L_().giveUp,3000)}});

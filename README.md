@@ -14,6 +14,13 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.8
+- **Portrait zoom-out:** holding the phone upright now shows about 20% more of the level, so obstacles are visible earlier. Landscape is unchanged.
+- **Duel joystick (touch):** a floating stick appears wherever your left thumb lands. Left/right walks, up jumps, up again in the air double-jumps, and down blocks. The ◀▲▶ buttons stay on PC.
+- **Better attack pad:** PUNCH is the biggest button under your thumb, with KICK next to it and 🛡 block beside that; TV and CASE sit above as specials. You can roll your thumb from PUNCH to KICK in one motion, as on arcade pads.
+- **Haptics:** short vibrations on hits and blocks on Android (iPhone browsers don't allow vibration).
+- Slightly wider duel camera in portrait.
+
 ## What's new in v3.7
 - **Auto-update:** the game checks `version.json` on start, every 5 minutes and when you come back to the tab. A newer version reloads itself, but only in the menu, never during a run or a duel. The Android APK shows a "new version" note instead.
 - **Duels only between the same version:** players on an old version show as "alte Version" in the duel list and can't be challenged. If an old version invites you, it's declined with a message to reload. No more half-working duels.

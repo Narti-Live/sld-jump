@@ -1,4 +1,4 @@
-# SLD Jump v3.2
+# SLD Jump v3.3
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,10 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v3.3
+- **iPhone fixes:** the game always fills the real screen, including after turning the phone sideways and back. No more black strip at the bottom, missing fight buttons or stuck zoom.
+- **Duel: you're always on the left**, your opponent always on the right, with your health bar on the left. ◀ ▶ are flipped to match, so ▶ always walks towards your opponent.
 
 ## What's new in v3.2
 - **Forgot password? Only with the admin, in person.** On the login screen, "Forgot password?" lets a player enter their name and a new password. They get a 4-digit code, and the new password stays inactive. They show the code to Justinas in person, and only after he approves does the new password work (and the account is logged out on all devices). Nobody can reset someone else's account on their own.

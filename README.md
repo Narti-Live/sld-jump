@@ -1,4 +1,4 @@
-# SLD Jump v3.5
+# SLD Jump v3.6
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,14 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v3.6
+- **The real SLD truck:** drawn from the photo. A white cab-over truck with a roof spoiler, the "sld / mediatec" logo with the blue and red ellipses, "CREATING NEXT MEDIA SYSTEMS", www.sld-mediatec.de, all eight services with red icons, the job sticker with QR code, a silver side skirt and dual rear wheels.
+- **The Lager map changes as you run** (about every 15 seconds), looping through:
+  1. the warehouse as before,
+  2. **the SLD yard:** the navy/white office buildings with the big grid windows, the outdoor stairs, a beer table and umbrella, Merkel skips, pallet stacks, roller doors and the "sld mediatec" sign, with the phone mast behind,
+  3. **the blue hall:** a corrugated steel hall with open double doors, parked SLD vans (Sprinter, Crafter, Vito), containers, cable drums, bare trees and the church dome.
+  At night the windows, doors and floodlights light up.
 
 ## What's new in v3.5
 - **The duel is a show now:**

@@ -176,7 +176,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 .duelb:active{box-shadow:0 2px 0 #a8391a}
 .tier{display:inline-flex;align-items:center;gap:4px;font:800 11.5px Barlow,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--c);border-radius:999px;padding:1px 8px 1px 3px;white-space:nowrap;vertical-align:middle}
 .med{width:14px;height:14px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85) 0 18%,transparent 40%),var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
-.tabs{display:flex;gap:6px;justify-content:center;margin:0 0 8px}.tab{appearance:none;border:2px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 16px;font:800 13px Barlow,sans-serif;cursor:pointer;min-height:36px}.tab.on{border-color:var(--blue);background:#eaf3ff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.tab{appearance:none;border:2px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 16px;font:800 13px Barlow,sans-serif;cursor:pointer;min-height:36px}.tab.on{border-color:var(--blue);background:#eaf3ff}
 .lb .n{cursor:pointer}.lb .n:hover{color:var(--blue)}.lb .wl{font-size:12px;color:var(--mut);font-weight:800}
 .lb li.d{grid-template-columns:2em 1fr auto auto}
 .feed{list-style:none;margin:6px 0 6px;padding:0;text-align:left;max-height:46vh;overflow:auto}
@@ -440,7 +440,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v3.18</div>
+  <div class="ver">SLD Jump v3.19</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -497,7 +497,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
 
 <div class="card" id="top" hidden>
   <h1>Top 10</h1>
-  <div class="tabs" id="tabs"><button class="tab on" data-t="solo" data-k="allMaps"></button><button class="tab" data-t="messe">Messe</button><button class="tab" data-t="lager" data-k="lagerShort"></button><button class="tab" data-t="duel" data-k="duel"></button></div>
+  <div class="tabs" id="tabs"><button class="tab on" data-t="solo" data-k="allMaps"></button><button class="tab" data-t="messe">Messe</button><button class="tab" data-t="lager" data-k="lagerShort"></button><button class="tab" data-t="duel" data-k="duel"></button><button class="tab" data-t="climb" data-k="climbTab"></button></div>
   <ol class="lb" id="lb"></ol>
   <div class="btns"><button class="btn ghost" id="tback" data-k="back"></button></div>
 </div>
@@ -602,7 +602,7 @@ const bests={classic:st.get('best_s2',0)};
 let totDoner=st.get('totDoner',0);
 const TX={
  en:{score:'SCORE',best:'BEST',sub:'After-work escape through Messe and warehouse',who:'WHO RUNS?',where:'LOCATION',modeL:'MODE',monsNote:'The others become the monsters.',lager:'SLD Warehouse',random:'Random',
-  climbBtn:'⬆ High Stacker',climbSub:'New mode: jump up from the basement to space',m_classic:'Endless',d_classic:'3 lives · keeps getting faster',m_rush:'Döner Rush',d_rush:'60 seconds · grab everything',m_hard:'Hardcore',d_hard:'1 life · full speed · points ×2',go:"Let's go!",
+  climbTab:'⬆ High Stacker',climbBtn:'⬆ High Stacker',climbSub:'New mode: jump up from the basement to space',m_classic:'Endless',d_classic:'3 lives · keeps getting faster',m_rush:'Döner Rush',d_rush:'60 seconds · grab everything',m_hard:'Hardcore',d_hard:'1 life · full speed · points ×2',go:"Let's go!",
   tipT:'Tap = jump (twice = flip) · ⬇ = slide · hold ⛑ = helmet · find the hidden tricks',tipP:'<kbd>Space</kbd> jump · <kbd>↓</kbd> slide · hold <kbd>H</kbd> helmet · <kbd>P</kbd> pause · <kbd>M</kbd> music',
   coffee:'Coffee break?',resume:'Resume',menu:'Menu',again:'Again!',music:'Music',sound:'Sound',on:'on',off:'off',lang:'Deutsch',nameL:'NAME',passL:'PASSWORD',back:'Back',login:'Log in',register:'Create account',loginT:'Log in',registerT:'Register',
   swapReg:'No account yet? Register',swapLog:'Already registered? Log in',loggedAs:n=>`Playing as <b>${n}</b>`,logout:'Log out',acctBtn:'Log in / Register',
@@ -627,7 +627,7 @@ const TX={
   st:['Distance','Döner','Coins','Stomps'],life:'+1 life',dark:'Lights on! Es wird dunkel…',morning:'Guten Morgen!',
   time:d=>[`Time's up! ${d} döner devoured.`,'The clock was faster than you.']},
  de:{score:'PUNKTE',best:'REKORD',sub:'Feierabend-Flucht durch Messe und Lager',who:'WER LÄUFT?',where:'ORT',modeL:'MODUS',monsNote:'Die anderen werden zu Monstern.',lager:'SLD Lager',random:'Zufall',
-  climbBtn:'⬆ Hochstapler',climbSub:'Neuer Modus: vom Keller bis ins All hochspringen',m_classic:'Endlos',d_classic:'3 Leben · wird immer schneller',m_rush:'Döner-Rush',d_rush:'60 Sekunden · alles einsammeln',m_hard:'Hardcore',d_hard:'1 Leben · Vollgas · Punkte ×2',go:"Los geht's!",
+  climbTab:'⬆ Hochstapler',climbBtn:'⬆ Hochstapler',climbSub:'Neuer Modus: vom Keller bis ins All hochspringen',m_classic:'Endlos',d_classic:'3 Leben · wird immer schneller',m_rush:'Döner-Rush',d_rush:'60 Sekunden · alles einsammeln',m_hard:'Hardcore',d_hard:'1 Leben · Vollgas · Punkte ×2',go:"Los geht's!",
   tipT:'Tippen = springen (2× = Salto) · ⬇ = rutschen · ⛑ halten = Helm · finde die versteckten Tricks',tipP:'<kbd>Space</kbd> springen · <kbd>↓</kbd> rutschen · <kbd>H</kbd> halten = Helm · <kbd>P</kbd> Pause · <kbd>M</kbd> Musik',
   coffee:'Kurz Kaffee holen?',resume:'Weiter',menu:'Menü',again:'Nochmal!',music:'Musik',sound:'Sound',on:'an',off:'aus',lang:'English',nameL:'NAME',passL:'PASSWORT',back:'Zurück',login:'Einloggen',register:'Konto erstellen',loginT:'Einloggen',registerT:'Registrieren',
   swapReg:'Noch kein Konto? Registrieren',swapLog:'Schon registriert? Einloggen',loggedAs:n=>`Du spielst als <b>${n}</b>`,logout:'Ausloggen',acctBtn:'Einloggen / Registrieren',
@@ -1862,6 +1862,16 @@ const CZ=[[0,'keller'],[5000,'lager'],[14000,'yard'],[25000,'messe'],[38000,'sky
 const czAt=y=>{let z=CZ[0][1];for(const[h,n]of CZ)if(y>=h)z=n;return z};
 const CZN={keller:['Keller','Basement'],lager:['Lager','Warehouse'],yard:['Hof','Yard'],messe:['Messe','Trade fair'],sky:['Über Nürnberg','Above Nuremberg'],space:['Weltall','Space']};
 const CJ=1250,CG=2600,CSP=1950;
+
+async function climbSubmit(C,s_){const el=$('online'),de=cfg.lang==='de';el.classList.remove('warn');
+  if(!ONLINE){el.textContent='';return}
+  if(!acct){el.textContent=de?'Einloggen, um in die Hochstapler-Top-10 zu kommen.':'Log in to get into the High Stacker Top 10.';return}
+  for(let i=0;i<15&&!C.rid&&!C.ridErr;i++)await new Promise(r=>setTimeout(r,200));
+  if(!C.rid){el.textContent=C.ridErr==='nofn'?(de?'Hochstapler-Top-10 wird gerade eingerichtet. Dein Rekord ist auf diesem Gerät gespeichert.':'The High Stacker Top 10 is being set up. Your best is saved on this device.'):L_().noRun;el.classList.add('warn');return}
+  el.textContent=L_().saving;
+  try{const r=await rpc('sld_climb_submit',{p_token:acct.token,p_run:C.rid,p_score:s_,p_height:Math.floor(C.maxY/10),p_coins:C.coins,p_stomps:C.stomps});
+    el.textContent=de?`In der Hochstapler-Top-10 gespeichert ✓ Dein Rekord: ${r&&r.best!=null?r.best:s_}`:`Saved to the High Stacker Top 10 ✓ Your best: ${r&&r.best!=null?r.best:s_}`}
+  catch(e){el.textContent=e.message==='rejected'?L_().rejected:e.message==='nofn'?(de?'Hochstapler-Top-10 wird gerade eingerichtet.':'The High Stacker Top 10 is being set up.'):(de?'Konnte nicht speichern (Netz).':'Could not save (network).');el.classList.add('warn')}}
 function climbBest(){return st.get('best_climb',0)}
 function startClimb(){
   aInit();climbLast=true;if(coop)exitCoop();
@@ -1870,7 +1880,7 @@ function startClimb(){
   $('hud').hidden=false;for(const id of['lv','mx','chase','tm','rb','opp'])if($(id))$(id).hidden=true;$('bs').textContent=climbBest();
   run=null;ents=[];parts=[];floats=[];
   climb={x:0,y:0,vx:0,vy:CJ,maxY:0,cam:-120,plats:[],mons:[],items:[],deb:[],genY:0,score:0,coins:0,stomps:0,dir:0,touch:0,rocket:0,drone:0,squash:0,t:0,dead:false,deadT:0,banner:null,zone:'keller',hint:3.5,face:1};
-  const C=climb,cw=climbCW();C.x=cw/2;C.plats.push({x:0,y:0,w:cw,k:'floor'});C.genY=0;while(C.genY<C.cam+H/u+400)climbGen();
+  const C=climb,cw=climbCW();if(ONLINE&&acct)rpc('sld_climb_start',{p_token:acct.token}).then(r=>{if(climb===C)C.rid=r}).catch(e=>{if(climb===C)C.ridErr=e.message});C.x=cw/2;C.plats.push({x:0,y:0,w:cw,k:'floor'});C.genY=0;while(C.genY<C.cam+H/u+400)climbGen();
   state='climb';paused=false;cv.classList.add('playing');sfx('go');climbBanner(cfg.lang==='de'?'AUFZUG KAPUTT! KLETTER RAUS!':'LIFT IS BROKEN! CLIMB OUT!')}
 function climbCW(){return Math.min(W/u,560)}
 function climbBanner(s_){if(climb)climb.banner={s:s_,t:2.2}}
@@ -1931,7 +1941,7 @@ function climbDie(cause){const C=climb;if(C.dead)return;C.dead=true;C.cause=caus
   $('word').textContent=pickWord();$('quip').textContent=pick(Q[cause]||Q.fall);$('final').textContent=s_;$('motiv').textContent='';$('chaseL').textContent='';$('misdone').innerHTML='';{const l=$('coopL');if(l)l.textContent=''}
   $('bestline').textContent=isNew&&s_>0?L_().newBest:(de?`Hochstapler-Rekord: ${best}`:`High stacker best: ${best}`);
   $('stats').innerHTML=[[Math.floor(C.maxY/10)+' m',de?'Höhe':'Height'],[C.coins,de?'Münzen':'Coins'],[C.stomps,de?'Monster':'Monsters'],[CZN[C.zone][de?0:1],de?'Erreicht':'Reached']].map(a=>`<div><b>${esc(a[0])}</b><small>${esc(a[1])}</small></div>`).join('');
-  $('online').textContent=de?'Hochstapler-Rekorde werden nur auf diesem Gerät gespeichert.':'High stacker records are saved on this device only.';$('online').classList.remove('warn');
+  climbSubmit(C,s_);
   setTimeout(()=>{if(state==='over'&&climb===C){countUp($('final'),s_);$('over').hidden=false;$('word').classList.remove('pop');void $('word').offsetWidth;$('word').classList.add('pop')}},900)}
 // screen mapping: world (gu, y up) → canvas px
 function climbX0(){return(W-climbCW()*u)/2}
@@ -2760,17 +2770,19 @@ async function showTop(from,tab){
   lb.innerHTML=`<li class="msg">${esc(T.lbLoad)}</li>`;
   const mine=n=>acct&&n.toLowerCase()===acct.name.toLowerCase()?'me':'',want=topTab;
   try{let html;
-    if(want==='duel'){const rows=await rpc('sld_rank_top',{p_limit:10});
+    if(want==='climb'){const rows=await rpc('sld_climb_top',{p_limit:10});
+      html=rows.length?rows.map((r,i)=>`<li class="${mine(r.name)}"><span class="r">${i+1}</span><span class="n" data-p="${esc(r.name)}">${esc(r.name)} <small style="opacity:.6">${esc(r.height)} m</small></span><span class="s">${esc(r.best)}</span></li>`).join(''):`<li class="msg">${esc(cfg.lang==='de'?'Noch keine Hochstapler. Sei der Erste!':'No high stackers yet. Be the first!')}</li>`}
+    else if(want==='duel'){const rows=await rpc('sld_rank_top',{p_limit:10});
       html=rows.length?rows.map((r,i)=>`<li class="d ${mine(r.name)}"><span class="r">${i+1}</span><span class="n" data-p="${esc(r.name)}">${esc(r.name)} ${badge(r.rating)}</span><span class="wl">${r.wins}–${r.losses}</span></li>`).join(''):`<li class="msg">${esc(T.noDuels)}</li>`}
     else{const rows=want==='solo'?await rpc('sld_top',{p_limit:10}):await rpc('sld_top_loc',{p_loc:want,p_limit:10});
       html=rows.length?rows.map((r,i)=>`<li class="${mine(r.name)}"><span class="r">${i+1}</span><span class="n" data-p="${esc(r.name)}">${esc(r.name)}</span><span class="s">${esc(r.best)}</span></li>`).join(''):`<li class="msg">${esc(T.lbEmpty)}</li>`}
     if(topTab===want)lb.innerHTML=html;
-  }catch(e){if(topTab===want)lb.innerHTML=`<li class="msg">${esc(e.message==='nofn'?T.needUpdate:T.lbErr)}</li>`}
+  }catch(e){if(topTab===want)lb.innerHTML=`<li class="msg">${esc(e.message==='nofn'?(want==='climb'?(cfg.lang==='de'?'Die Hochstapler-Top-10 wird gerade eingerichtet.':'The High Stacker Top 10 is being set up.'):T.needUpdate):T.lbErr)}</li>`}
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){sfx('click');showTop(null,b.dataset.t)}});
 $('lb').addEventListener('click',e=>{const n=e.target.closest('[data-p]');if(n)showProfile(n.dataset.p,'top')});
 $('tback').addEventListener('click',()=>{$('top').hidden=true;const f=$('top').dataset.from;if(f==='over')$('over').hidden=false;else if(f==='news')showNews();else showMenu()});
-$('otop').addEventListener('click',()=>showTop('over'));
+$('otop').addEventListener('click',()=>showTop('over',climbLast?'climb':topTab==='climb'?'solo':null));
 async function flush(){
   if(!ONLINE||flushing||!queue.length)return;flushing=true;let ok=null;
   try{while(queue.length){const q=queue[0];
@@ -2827,7 +2839,7 @@ function joinLobby(){
   ch.subscribe(st=>{if(st==='SUBSCRIBED')track()});
 }
 function leaveLobby(){if(lobby){try{lobby.untrack&&lobby.untrack();lobby.unsubscribe()}catch(e){}lobby=null;online={};renderOnline()}}
-const APP_V='3.18',DUEL_V=4;
+const APP_V='3.19',DUEL_V=4;
 function track(){if(lobby&&acct)try{lobby.track({name:acct.name,hero:cfg.hero,rating:acct.rating||1000,st:myStatus,dv:DUEL_V,v:APP_V})}catch(e){}}
 function setStatus(x){if(myStatus!==x){myStatus=x;track()}}
 function others_(){return Object.values(online).filter(o=>!me(o.name)).sort((a,b)=>(a.st==='menu'?0:1)-(b.st==='menu'?0:1)||b.rating-a.rating)}

@@ -14,6 +14,9 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.19
+- **Separate Top 10 for Hochstapler:** new "⬆ Hochstapler" tab in the Top 10 (best score + height). Climbs are checked on the server like runs (start id, time and height limits) and never mix into the runner Top 10. **Needs `supabase-update-5.sql` to be run once in Supabase** (SQL Editor). Until then the game shows "being set up" and keeps your best on the device.
+
 ## What's new in v3.18
 - **Menu buttons:** LET'S GO, DUEL and HOCHSTAPLER are now the same size. LET'S GO is the main button (SLD yellow, gently pulsing), Duel stays orange, Hochstapler is purple.
 

@@ -14,6 +14,15 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.20
+- **Messe map: sometimes inside one of the 12 halls.** Like the Lager, the run sometimes goes through a hall gate ("HALLE 5", banner e.g. "HALLE 7 · Aufbau läuft"). Every visit rolls a random hall (1–12) and what's happening in it:
+  - **Messetag:** full of visitors, truss booths with banners, gallery with stands
+  - **nur Lager:** empty hall used as storage (flight-case blocks, Samsung pallets, mesh cages, a forklift)
+  - **Aufbau:** technicians in work gear building a stage (truss with moving heads, boom lift and scissor lift with people on them, flight cases, chains from the roof)
+  - **TV-Halle:** TVs on white stands and LED walls with changing pictures
+  - Hall architecture from the photos: hall 3 = new hall 3C (dark wave roof, big glass front), hall 7 = dark roof with the orange "7" pillars, others with the green space-frame roof or steel beams. Hall number on the pillars and the gate.
+- **Same difficulty inside and outside the Messe:** the halls are huge, so no ceiling rule; double jumps and all obstacles work exactly as outside. Only looks change (cone → barrier post with belt, box → Eurobox). No rain inside.
+
 ## What's new in v3.19
 - **Separate Top 10 for Hochstapler:** new "⬆ Hochstapler" tab in the Top 10 (best score + height). Climbs are checked on the server like runs (start id, time and height limits) and never mix into the runner Top 10. **Needs `supabase-update-5.sql` to be run once in Supabase** (SQL Editor). Until then the game shows "being set up" and keeps your best on the device.
 

@@ -14,6 +14,9 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.9
+- **Safe auto-update:** when a new version is out, players see a small "Update ready · installs after this round" note. The reload only happens on the menu, or right before the next run when tapping Start/Again, never during a run, duel, pause or the score screen. After reloading, a "✓ Updated to vX" note confirms it.
+
 ## What's new in v3.8
 - **Portrait zoom-out:** holding the phone upright now shows about 20% more of the level, so obstacles are visible earlier. Landscape is unchanged.
 - **Duel joystick (touch):** a floating stick appears wherever your left thumb lands. Left/right walks, up jumps, up again in the air double-jumps, and down blocks. The ◀▲▶ buttons stay on PC.

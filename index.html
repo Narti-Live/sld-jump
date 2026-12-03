@@ -269,6 +269,7 @@ label.fl{width:auto;height:auto;vertical-align:baseline}
   .fbtn .ft,.fbtn .fs{width:54px!important;height:54px!important;font-size:13px}
 }
 @media(pointer:coarse) and (orientation:portrait){.fbtn .fp{width:78px!important;height:78px!important}.fbtn .fk{width:64px!important;height:64px!important}.fbtn .fb{width:56px!important;height:56px!important}.fjoy{height:min(40%,300px)}}
+#updPill{position:fixed;left:50%;transform:translateX(-50%);top:max(54px,calc(env(safe-area-inset-top) + 48px));z-index:7;background:rgba(20,22,27,.85);color:#ffd23a;font:700 12px Barlow,sans-serif;padding:5px 12px;border-radius:99px;pointer-events:none;white-space:nowrap}
 #pwa{z-index:8}
 .oldv{font:700 11px Barlow,sans-serif;color:#ff9a6b;white-space:nowrap}
 .inst{appearance:none;display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;padding:8px 14px 6px;border:1px dashed #4a505a;border-radius:10px;background:rgba(61,139,255,.08);color:#cfe0ff;font:400 17px "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;cursor:pointer}
@@ -429,7 +430,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v3.8</div>
+  <div class="ver">SLD Jump v3.9</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -547,7 +548,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   <button class="atk" id="atk"><b id="atkN">0</b><small>ATTACK</small><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" pathLength="100" id="atkRing"/></svg></button>
 </div>
 <div class="rb" id="rb" hidden><button id="slideb" aria-label="Slide">⬇<small>↓</small></button><button id="helmb" aria-label="Helmet">⛑<small>H</small></button></div>
-<div class="toast" id="toast" hidden></div>
+<div id="updPill" hidden></div><div class="toast" id="toast" hidden></div>
 <div class="fc" id="fc" hidden>
   <div class="fpad"><button data-i="left" aria-label="Left">◀</button><button data-i="up" aria-label="Jump">▲</button><button data-i="right" aria-label="Right">▶</button></div>
   <div class="fjoy" id="fjoy"><div class="jbase" id="jbase"><i class="jt">▲</i><i class="jl">◀</i><i class="jr">▶</i><i class="jd">🛡</i><div class="jknob" id="jknob"></div></div></div>
@@ -2194,17 +2195,22 @@ const vNum=v=>String(v||'0').split('.').map(Number).reduce((a,x,i)=>a+x*Math.pow
 let updPending=null;
 async function checkUpdate(){
   try{const base=location.protocol==='file:'?WEB_URL:'';const r=await fetch(base+'version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
-    if(vNum(j.v)>vNum(APP_V)){updPending=j.v;applyUpdate()}}catch(e){}
+    if(vNum(j.v)>vNum(APP_V)){updPending=j.v;updPill();applyUpdate()}}catch(e){}
 }
+const updSafe=()=>state==='menu'&&!fight&&!duel&&!paused; // only on the menu: never during a run, a duel, a pause or the score screen
+function updPill(){const el=$('updPill');if(!el)return;const show=!!updPending&&location.protocol!=='file:'&&!updSafe();el.hidden=!show;
+  if(show)el.textContent=(cfg.lang==='de'?'🔄 Update v'+updPending+' bereit · kommt nach dieser Runde':'🔄 Update v'+updPending+' ready · installs after this round')}
+setInterval(updPill,1000);
 function applyUpdate(){
-  if(!updPending)return;if(state==='play'||state==='count'||fight||duel)return; // never interrupt a run or a duel
+  if(!updPending)return;updPill();if(!updSafe())return;
   if(location.protocol==='file:'){toast(cfg.lang==='de'?'Neue Version da! Am besten über die Website installieren (Menü → Als App installieren).':'New version available! Best: install it from the website (menu → Install as app).',5000);updPending=null;return}
   let tried='';try{tried=sessionStorage.getItem('sldUpd')||''}catch(e){}
   if(tried===updPending){toast(cfg.lang==='de'?'Neue Version da: bitte die Seite neu laden.':'New version available: please reload the page.',4000);updPending=null;return}
   try{sessionStorage.setItem('sldUpd',updPending)}catch(e){}
   toast(cfg.lang==='de'?'Update wird geladen…':'Loading the update…',2000);
-  setTimeout(()=>{if(location.protocol==='file:')location.replace(WEB_URL+'?app=1&v='+updPending);else location.replace(location.pathname+'?v='+updPending+location.hash)},700);
+  setTimeout(()=>{if(!updSafe()){try{sessionStorage.removeItem('sldUpd')}catch(e){}updPill();return}if(location.protocol==='file:')location.replace(WEB_URL+'?app=1&v='+updPending);else location.replace(location.pathname+'?v='+updPending+location.hash)},700);
 }
+try{if(sessionStorage.getItem('sldUpd')===APP_V){sessionStorage.removeItem('sldUpd');setTimeout(()=>toast(cfg.lang==='de'?'✓ Aktualisiert auf v'+APP_V:'✓ Updated to v'+APP_V,3000),1200)}}catch(e){}
 setTimeout(checkUpdate,2500);setInterval(checkUpdate,5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 let topTab='solo';
 async function showTop(from,tab){
@@ -2282,7 +2288,7 @@ function joinLobby(){
   ch.subscribe(st=>{if(st==='SUBSCRIBED')track()});
 }
 function leaveLobby(){if(lobby){try{lobby.untrack&&lobby.untrack();lobby.unsubscribe()}catch(e){}lobby=null;online={};renderOnline()}}
-const APP_V='3.8',DUEL_V=3;
+const APP_V='3.9',DUEL_V=3;
 function track(){if(lobby&&acct)try{lobby.track({name:acct.name,hero:cfg.hero,rating:acct.rating||1000,st:myStatus,dv:DUEL_V,v:APP_V})}catch(e){}}
 function setStatus(x){if(myStatus!==x){myStatus=x;track()}}
 function others_(){return Object.values(online).filter(o=>!me(o.name)).sort((a,b)=>(a.st==='menu'?0:1)-(b.st==='menu'?0:1)||b.rating-a.rating)}
@@ -2996,6 +3002,7 @@ function showMenu(){fromMenu=true;if(typeof updPending!=='undefined'&&updPending
   syncUI();renderMissions();loadTop();renderWx();
 }
 function startRun(){
+  if(updPending&&location.protocol!=='file:'&&!run?.duel){state='menu';applyUpdate();if(updSafe())return}
   aInit();newRun();state='count';paused=false;if(!run.duel&&(introLoc!==env.loc||!$('menu').hidden||fromMenu)){run.introT=1;run.introE=0;introLoc=env.loc}fromMenu=false;
   for(const id of['over','pause','menu','auth','top'])$(id).hidden=true;$('hud').hidden=false;
   for(const id of['news','lobby','profile','invite','duelres'])$(id).hidden=true;

@@ -23,7 +23,7 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - **Monsters move:** some **waddle** towards you, some **hop** (stomp them, or slide under them while they're in the air), and some **charge** after a short warning (jump or stomp; sliding won't save you).
 - **Hubwagen-Express:** during Döner-Power you ride a pallet jack (looks only; Döner-Power itself is unchanged).
 - **Gold chain:** finish all of today's missions and you wear a gold SLD chain until tomorrow (looks only).
-- **Winter season tricks ❄:** 18 tricks rated ★ easy to ★★★★ legendary. New: Parkour, Under-slide, Untouchable, Lunch king, and legendary ones you can only get on rare days: Snow angel (real snow in Nürnberg), Nikolaus stomp (Nikolaus/Christmas), Lightning rod (real thunderstorm).
+- **Winter season tricks ❄:** 10 tricks rated ★ easy to ★★★★ legendary: 3 easy, 3 medium, 2 hard (Parkour, Under-slide) and 2 legendary ones you can only get on rare days: Snow angel (real snow in Nürnberg) and Nikolaus stomp (Nikolaus/Christmas).
 
 ## What's new in v2.6
 - **Real Nürnberg weather and time:** live data from Open-Meteo (Nürnberg, refreshed every 20 min) and German time, so the sky matches the window: rain, drizzle, fog, snow, thunderstorms, sunrise and sunset. If there's no connection, a different weather picked for each day is used. It is only visual: every player gets the same game.

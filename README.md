@@ -1,4 +1,4 @@
-# SLD Jump v2.10
+# SLD Jump v3.0
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,14 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v3.0
+- **New look, made for the crew:** menus are dark flight-case panels with metal corners. The logo is a white gaffer-tape label. You pick your runner from backstage passes (the chosen one gets ALL ACCESS) and the location from road-case labels. Buttons are chunky hardware buttons, toggles look like mixing-desk buttons with LEDs, and mission bars have hazard stripes.
+- **Fonts built in:** Bebas Neue (stage signage, scores), Barlow (text), Lilita One (cartoon shouts in the game). They are embedded, so the game looks the same everywhere, even offline in the app.
+- **Physics engine:** the simulation runs in small steps of at most 1/120 s, so jumps are the same height on 60 Hz and 120 Hz phones. That's fairer for the Top 10, and at top speed you can no longer slip through thin obstacles on a slow phone.
+- **Game feel:** a short hit-stop on stomps and hits, hold jump on a stomp to bounce higher, hard landings squash and kick up dust, footsteps with little dust puffs, a ring on double jumps, speed lines at high speed, ghost trails on the Hubwagen, coins fly into your score, TVs throw a shadow before they land, and the camera follows you up on high jumps.
+- **Audio engine:** compressor and hall reverb (it sounds like a Messe hall), stereo panning by position, coin sounds that climb in pitch with your combo, footsteps, wood/metal/case landing sounds, monster grunts, laughs and "Hey!" shouts, clattering wreckage, a Hubwagen rattle, warning beeps when Döner-Power runs out, and rain/wind ambience to match the real weather.
+- **Music:** composed songs with verses, choruses and a breakdown: synth-pop at the Messe, funk in the Lager, a chill lo-fi menu loop and a hard fight track. Instruments come in the longer you survive (drums → bass → pads → melody → arpeggios) and the tempo follows your speed. Döner-Power lifts the melody an octave.
 
 ## What's new in v2.10
 - **Harder daily missions** (they add up over the whole day): e.g. eat 20–30 döner, 20–30 flips, 2,000–6,000 points in one run, 3–8 km, 15–40 stomps.

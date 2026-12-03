@@ -1,4 +1,4 @@
-# SLD Jump v2.8
+# SLD Jump v2.9
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -14,9 +14,15 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v2.9
+- **New event-tech obstacles:** subwoofer (you can land on it), monitor wedge, lighting stand with colored PARs, and a moving head with a sweeping beam. The light beams glow more at night.
+- **Safety first:** at the Messe, monsters sometimes shout "Warnweste an!" / "Wo ist deine Weste?!". If you're wearing the (now neon green) hi-vis vest outfit, they compliment you instead.
+- **Lighter smoke:** fog machine and slide smoke are much more transparent.
+- **Daily outfit needs 5,000 points across the day's runs** (progress shown in the missions box).
+
 ## What's new in v2.8
 - **Tricks are a small bonus, not a shortcut:** each trick pays less every time you repeat it in a run (100% → 50% → 25% → 10%), and all trick points together are capped at about 10% of your run score. Skill and distance decide the Top 10.
-- **Daily outfit:** every day there is a different accessory: headset, backstage pass, Franconian hat, party hat, crown, bow tie, hi-vis vest, scarf, Schnauzer, SLD cap, walkie-talkie, plus beanie in winter, reindeer antlers in December and a flower chain in summer. Score 250 in one run to wear it. It's only for that day; tomorrow there's a new one. Your duel opponent sees it too.
+- **Daily outfit:** every day there is a different accessory: headset, backstage pass, Franconian hat, party hat, crown, bow tie, hi-vis vest, scarf, Schnauzer, SLD cap, walkie-talkie, plus beanie in winter, reindeer antlers in December and a flower chain in summer. Collect 5,000 points across the day's runs to wear it. It's only for that day; tomorrow there's a new one. Your duel opponent sees it too.
 - **The workday in German time:** morning coffee from 8:00 (the runner holds a cup in the menu), "lunch in 21 min" from 11:30, lunch break 12:00–12:45, food coma after lunch, a Feierabend countdown from 15:30, "FEIERABEND!" with confetti from 16:30, and "ÜBERSTUNDEN?!" late in the evening.
 - **Duel fight, more alive:** angry eyebrows when attacking, worried when hit or low on health, X eyes on K.O., cool sunglasses when your super is ready, comic "POW! / KLATSCH! / WUMMS!" on hits, dust and squash when landing, dust when walking, dizzy stars and a victory note above heads, and the camera zooms in on a K.O.
 - **Smoother:** the number of particles is capped, so busy moments don't slow older phones down.

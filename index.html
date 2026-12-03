@@ -253,6 +253,13 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 #rstat.ok{color:#3ddc84;font-weight:800}
 #admList li{grid-template-columns:1fr auto auto}#admList .ch.ok{background:#22a06b}#admList code{font:400 22px "Bebas Neue",sans-serif;letter-spacing:.12em;color:var(--hi)}
 label.fl{width:auto;height:auto;vertical-align:baseline}
+#pwa{z-index:8}
+.inst{appearance:none;display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;padding:8px 14px 6px;border:1px dashed #4a505a;border-radius:10px;background:rgba(61,139,255,.08);color:#cfe0ff;font:400 17px "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;cursor:pointer}
+.inst:hover{background:rgba(61,139,255,.16)}.inst .ii{font-size:18px}.pwal{text-align:left;margin:6px 0 10px;padding-left:22px;font-weight:700;color:#dfe3e8;line-height:1.5}.pwal li{margin:6px 0}.pwal .nb{color:var(--mut);font-size:13px;list-style:none;margin-left:-22px}
+.pwal .shr{display:inline-block;background:#2a2e36;border-radius:6px;padding:0 6px;color:#7fb3ff}
+.opts .fsb:before{background:#7fb3ff;box-shadow:0 0 6px #7fb3ff}.opts .fsb.on:before{background:#3ddc84}
+.ffs{position:absolute;top:max(74px,calc(env(safe-area-inset-top) + 64px));left:max(10px,env(safe-area-inset-left));width:38px;height:38px;border-radius:10px;background:rgba(20,22,27,.55);font:700 17px system-ui!important}
+@media(orientation:landscape){.ffs{top:auto;bottom:max(14px,env(safe-area-inset-bottom));left:calc(50% + 28px)}}
 #tb i.lv{font-style:normal;color:#ffcf33;font-size:11px;letter-spacing:1px;margin-left:4px}
 
 /* ================= v2.11 crew theme: flight case, gaffer tape, backstage passes ================= */
@@ -399,12 +406,13 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   </div>
   <button class="btn" id="go" data-k="go"></button>
   <button class="btn duelb" id="duelb" hidden></button>
-  <div class="opts"><button class="tog" id="tmus">Musik: an</button><button class="tog" id="tsfx">Sound: an</button><button class="tog" id="tlang"></button></div>
+  <div class="opts"><button class="tog" id="tmus">Musik: an</button><button class="tog" id="tsfx">Sound: an</button><button class="tog" id="tlang"></button><button class="tog fsb" id="fsm" data-k="fsTxt" hidden></button></div>
+  <button class="inst" id="inst" hidden><span class="ii">📲</span><span id="instT"></span></button>
   <div class="tips"><span class="tcon" data-k="tipT"></span><span class="pcon" data-k="tipP"></span></div>
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v3.3</div>
+  <div class="ver">SLD Jump v3.4</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -416,6 +424,13 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
     <button class="btn" type="submit" id="asub"></button>
   </form>
   <div class="links"><button class="lnk" id="aswap"></button><button class="lnk" id="aforgot" data-k="forgot"></button><button class="lnk" id="aback" data-k="back"></button></div>
+</div>
+
+<div class="card" id="pwa" hidden>
+  <h1 id="pwaT"></h1>
+  <p class="note" id="pwaS"></p>
+  <ol class="pwal" id="pwaB"></ol>
+  <div class="btns"><button class="btn" id="pwaX">OK</button></div>
 </div>
 
 <div class="card" id="reset" hidden>
@@ -526,6 +541,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
     <button data-i="kick" class="fk">KICK<small>K</small></button>
   </div>
   <button class="fquit" id="fquit" aria-label="Give up">✕</button>
+  <button class="ffs" id="ffs" aria-label="Fullscreen" hidden>⛶</button>
   <div class="fkeys"><kbd>A</kbd><kbd>D</kbd> move · <kbd>W</kbd> jump · <kbd>S</kbd> block · <kbd>J</kbd> punch · <kbd>K</kbd> kick · <kbd>U</kbd> TV · <kbd>I</kbd> case</div>
 </div>
 
@@ -561,7 +577,7 @@ const TX={
   tipT:'Tap = jump (twice = flip) · ⬇ = slide · hold ⛑ = helmet · find the hidden tricks',tipP:'<kbd>Space</kbd> jump · <kbd>↓</kbd> slide · hold <kbd>H</kbd> helmet · <kbd>P</kbd> pause · <kbd>M</kbd> music',
   coffee:'Coffee break?',resume:'Resume',menu:'Menu',again:'Again!',music:'Music',sound:'Sound',on:'on',off:'off',lang:'Deutsch',nameL:'NAME',passL:'PASSWORD',back:'Back',login:'Log in',register:'Create account',loginT:'Log in',registerT:'Register',
   swapReg:'No account yet? Register',swapLog:'Already registered? Log in',loggedAs:n=>`Playing as <b>${n}</b>`,logout:'Log out',acctBtn:'Log in / Register',
-  forgot:'Forgot password?',rsT:'Password reset',rsNew:'New password',rsNew2:'New password again',rsSend:'Request reset',rsAgain:'Make a new request',admInfo:'Only for the admin. Approve a reset only when the person is standing in front of you.',admPin:'Admin passphrase',admLoad:'Show requests',err:{no_player:'There is no player with that name.',mismatch:'The two passwords don’t match.',admin_wrong:'Wrong passphrase.',admin_locked:'Too many wrong tries. Locked for 15 minutes.',admin_not_set:'No admin passphrase set yet (set it in Supabase).',not_found:'That request is no longer open.',name_taken:'That name is already taken.',bad_login:'Wrong name or password.',password_short:'Password needs at least 4 characters.',name_invalid:'Name: 2–20 letters, numbers, space, . _ -',net:'No connection. Try again.',too_fast:'Slow down a little.'},
+  fsTxt:'Fullscreen',forgot:'Forgot password?',rsT:'Password reset',rsNew:'New password',rsNew2:'New password again',rsSend:'Request reset',rsAgain:'Make a new request',admInfo:'Only for the admin. Approve a reset only when the person is standing in front of you.',admPin:'Admin passphrase',admLoad:'Show requests',err:{no_player:'There is no player with that name.',mismatch:'The two passwords don’t match.',admin_wrong:'Wrong passphrase.',admin_locked:'Too many wrong tries. Locked for 15 minutes.',admin_not_set:'No admin passphrase set yet (set it in Supabase).',not_found:'That request is no longer open.',name_taken:'That name is already taken.',bad_login:'Wrong name or password.',password_short:'Password needs at least 4 characters.',name_invalid:'Name: 2–20 letters, numbers, space, . _ -',net:'No connection. Try again.',too_fast:'Slow down a little.'},
   saved:b=>`Saved to the SLD Top 10 ✓ Your best: ${b}`,saving:'Saving…',notSaved:'Log in to get on the SLD Top 10.',queued:'No connection. Your score is saved and will be uploaded later.',
   lbEmpty:'No scores yet. Be the first!',allMaps:'All maps',mv:{pb:'Your best run ever. Keep that rhythm!',close:d=>`So close! Only ${d} points to your best.`,today:'Your best run today. You are getting better!',avg:n=>`${n}% better than your recent runs.`,warm:'Warm-up done. Most people get much better after a few runs.',tricks:n=>`Psst… ${n} hidden trick${n===1?'':'s'} still to find. They give extra points.`,
   tip:{slide:'Tip: tap ⬇ just before a truss or banner. One tap = one slide, holding makes it a bit longer.',helm:'Tip: when you see the blinking !, hold the helmet.',genie:'Tip: the Genie lift needs a double jump: tap twice.',truck:'Tip: jump ONTO the truck and run across the roof.',mon:'Tip: land on a monster’s head for bonus points.',jump:'Tip: it gets faster, so jump a little earlier.'}},trT:'WINTER SEASON TRICKS ❄',wouldRank:(s,r)=>`${s} points would be #${r} in the SLD Top 10!`,guestWhy:'Register to save your scores, get on the Top 10 and fight your colleagues.',regNow:'Register (10 seconds)',guestLine:'Free, just a name and a password. Saves your scores and unlocks duels.',unlock:(n,r)=>`${n} workdays in a row: ${r} unlocked!`,dayN:n=>`Day ${n} in a row. See you tomorrow!`,nextRw:(d,r)=>`${r} in ${d} more day${d===1?'':'s'} · weekends don’t count`,allRw:'All rewards unlocked. Legend.',playToday:n=>`One round today makes it ${n+1}`,rw:{gold:'Gold SLD letters',helmet:'Golden helmet',shoes:'Gold sneakers',trail:'Spark trail'},rejected:'This score was not accepted by the server.',noRun:'Not saved: the run started without a connection.',hSlide:'DUCKEN!',hHelm:'HELM AUF!',hGenie:'DOPPELSPRUNG!',tGenie:'Genie lift going up: jump twice to get over it, or stomp the technician',hTruck:'AUF DEN TRUCK!',tTruck:'Jump onto the SLD truck and run across the roof',tSlide:'Duck under it: tap ⬇ (or swipe down / ↓)',tHelm:'Something is falling: hold ⛑ (or H) to wear your helmet',lagerShort:'Lager',rivalsL:'DUEL RECORD AGAINST EVERYONE',recentL:'RECENT DUELS',noRivals:'No duels yet.',
@@ -586,7 +602,7 @@ const TX={
   tipT:'Tippen = springen (2× = Salto) · ⬇ = rutschen · ⛑ halten = Helm · finde die versteckten Tricks',tipP:'<kbd>Space</kbd> springen · <kbd>↓</kbd> rutschen · <kbd>H</kbd> halten = Helm · <kbd>P</kbd> Pause · <kbd>M</kbd> Musik',
   coffee:'Kurz Kaffee holen?',resume:'Weiter',menu:'Menü',again:'Nochmal!',music:'Musik',sound:'Sound',on:'an',off:'aus',lang:'English',nameL:'NAME',passL:'PASSWORT',back:'Zurück',login:'Einloggen',register:'Konto erstellen',loginT:'Einloggen',registerT:'Registrieren',
   swapReg:'Noch kein Konto? Registrieren',swapLog:'Schon registriert? Einloggen',loggedAs:n=>`Du spielst als <b>${n}</b>`,logout:'Ausloggen',acctBtn:'Einloggen / Registrieren',
-  forgot:'Passwort vergessen?',rsT:'Passwort zurücksetzen',rsNew:'Neues Passwort',rsNew2:'Neues Passwort nochmal',rsSend:'Zurücksetzen anfragen',rsAgain:'Neue Anfrage stellen',admInfo:'Nur für den Admin. Bestätige nur, wenn die Person persönlich vor dir steht.',admPin:'Admin-Passphrase',admLoad:'Anfragen zeigen',err:{no_player:'Diesen Spieler gibt es nicht.',mismatch:'Die zwei Passwörter sind nicht gleich.',admin_wrong:'Falsche Passphrase.',admin_locked:'Zu viele Fehlversuche. 15 Minuten gesperrt.',admin_not_set:'Noch keine Admin-Passphrase gesetzt (in Supabase setzen).',not_found:'Diese Anfrage ist nicht mehr offen.',name_taken:'Der Name ist schon vergeben.',bad_login:'Name oder Passwort falsch.',password_short:'Passwort braucht mindestens 4 Zeichen.',name_invalid:'Name: 2–20 Buchstaben, Zahlen, Leerzeichen, . _ -',net:'Keine Verbindung. Nochmal versuchen.',too_fast:'Nicht so schnell.'},
+  fsTxt:'Vollbild',forgot:'Passwort vergessen?',rsT:'Passwort zurücksetzen',rsNew:'Neues Passwort',rsNew2:'Neues Passwort nochmal',rsSend:'Zurücksetzen anfragen',rsAgain:'Neue Anfrage stellen',admInfo:'Nur für den Admin. Bestätige nur, wenn die Person persönlich vor dir steht.',admPin:'Admin-Passphrase',admLoad:'Anfragen zeigen',err:{no_player:'Diesen Spieler gibt es nicht.',mismatch:'Die zwei Passwörter sind nicht gleich.',admin_wrong:'Falsche Passphrase.',admin_locked:'Zu viele Fehlversuche. 15 Minuten gesperrt.',admin_not_set:'Noch keine Admin-Passphrase gesetzt (in Supabase setzen).',not_found:'Diese Anfrage ist nicht mehr offen.',name_taken:'Der Name ist schon vergeben.',bad_login:'Name oder Passwort falsch.',password_short:'Passwort braucht mindestens 4 Zeichen.',name_invalid:'Name: 2–20 Buchstaben, Zahlen, Leerzeichen, . _ -',net:'Keine Verbindung. Nochmal versuchen.',too_fast:'Nicht so schnell.'},
   saved:b=>`In der SLD Top 10 gespeichert ✓ Dein Rekord: ${b}`,saving:'Speichere…',notSaved:'Einloggen, um in die SLD Top 10 zu kommen.',queued:'Keine Verbindung. Dein Ergebnis ist gesichert und wird später hochgeladen.',
   lbEmpty:'Noch keine Punkte. Sei der Erste!',allMaps:'Alle Orte',mv:{pb:'Dein bester Lauf bisher. Behalte den Rhythmus!',close:d=>`So knapp! Nur ${d} Punkte bis zu deinem Rekord.`,today:'Dein bester Lauf heute. Du wirst besser!',avg:n=>`${n}% besser als deine letzten Läufe.`,warm:'Aufwärmen erledigt. Nach ein paar Runden wird fast jeder viel besser.',tricks:n=>`Psst… noch ${n} versteckte${n===1?'r':''} Trick${n===1?'':'s'} zu finden. Die geben Extrapunkte.`,
   tip:{slide:'Tipp: ⬇ kurz vor Traverse oder Banner tippen. Einmal tippen = einmal rutschen, halten = etwas länger.',helm:'Tipp: Wenn das blinkende ! kommt, Helm halten.',genie:'Tipp: Der Genie-Lift braucht einen Doppelsprung: zweimal tippen.',truck:'Tipp: AUF den Truck springen und übers Dach laufen.',mon:'Tipp: Auf den Kopf vom Monster springen gibt Bonuspunkte.',jump:'Tipp: Es wird schneller, also etwas früher springen.'}},trT:'WINTERSAISON-TRICKS ❄',wouldRank:(s,r)=>`${s} Punkte wären Platz ${r} in der SLD-Top-10!`,guestWhy:'Registrier dich, um deine Punkte zu speichern, in die Top 10 zu kommen und gegen Kollegen zu kämpfen.',regNow:'Registrieren (10 Sekunden)',guestLine:'Kostenlos, nur Name und Passwort. Speichert deine Punkte und schaltet Duelle frei.',unlock:(n,r)=>`${n} Arbeitstage in Folge: ${r} freigeschaltet!`,dayN:n=>`Tag ${n} in Folge. Bis morgen!`,nextRw:(d,r)=>`${r} in ${d} Tag${d===1?'':'en'} · Wochenenden zählen nicht`,allRw:'Alle Belohnungen freigeschaltet. Legende.',playToday:n=>`Eine Runde heute macht ${n+1} daraus`,rw:{gold:'Goldene SLD-Buchstaben',helmet:'Goldener Helm',shoes:'Goldene Sneaker',trail:'Funkenspur'},rejected:'Dieses Ergebnis wurde vom Server nicht akzeptiert.',noRun:'Nicht gespeichert: die Runde startete ohne Verbindung.',hSlide:'DUCKEN!',hHelm:'HELM AUF!',hGenie:'DOPPELSPRUNG!',tGenie:'Genie-Lift fährt hoch: zweimal springen oder den Techniker plätten',hTruck:'AUF DEN TRUCK!',tTruck:'Spring auf den SLD-Truck und lauf übers Dach',tSlide:'Drunter durch: ⬇ tippen (oder nach unten wischen / ↓)',tHelm:'Von oben kommt was: ⛑ halten (oder H) für den Helm',lagerShort:'Lager',rivalsL:'DUELL-BILANZ GEGEN ALLE',recentL:'LETZTE DUELLE',noRivals:'Noch keine Duelle.',
@@ -1015,13 +1031,14 @@ function skyExtras(L){
 }
 
 // ---------------------------------------------------------------- December: Christkindlesmarkt lights on the hall
+const _glow={};function glowSprite(c){if(_glow[c])return _glow[c];const cv2=document.createElement('canvas');cv2.width=cv2.height=32;const x=cv2.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return _glow[c]=cv2}
 function xmasLights(bo,em){
   if(!xmasSeason())return;const yT=GY-Math.min((env.loc==='lager'?310:330)*u,GY*.62),SP=210*u,s=bo%SP,cols=['#ff4d4d','#ffd84a','#5fd16b','#5fb4ff','#ff8ae0'];
   for(let x=-s;x<W+SP;x+=SP){const a=x,b=x+SP,sag=26*u,y0=yT+4*u;
     if(!em){ctx.strokeStyle='#1a1c20';ctx.lineWidth=1.3*u;ctx.beginPath();ctx.moveTo(a,y0);ctx.quadraticCurveTo((a+b)/2,y0+sag*2,b,y0);ctx.stroke()}
     for(let i=1;i<9;i++){const f=i/9,bx=a+(b-a)*f,by=y0+sag*2*2*f*(1-f)+3*u,ci=(i+Math.round((x+off*.45)/SP))%5,tw=.6+.4*Math.sin(t*3+i*1.7+x*.01);
       const c=cols[(ci+5)%5];
-      if(em){const g=ctx.createRadialGradient(bx,by,0,bx,by,10*u);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha*=tw;ctx.fillStyle=g;ctx.fillRect(bx-10*u,by-10*u,20*u,20*u);ctx.globalAlpha/=tw}
+      if(em){const gs=glowSprite(c);ctx.globalAlpha*=tw;ctx.drawImage(gs,bx-10*u,by-10*u,20*u,20*u);ctx.globalAlpha/=tw}
       else ell(bx,by,2.6*u,3.4*u,c)}}
 }
 function santaHat(x,y,k){
@@ -2534,7 +2551,7 @@ function startAct(k){
   const F=fight,me=F.me,T=L_();
   if((k==='punch'||k==='kick')&&me.y>2)k='akick';
   if(k==='throw'||k==='super'){if(me.y>2)return false;const c=FM[k].cost;if(me.m<c){if(!F.noMeterT||F.pt-F.noMeterT>1){F.noMeterT=F.pt;fFloat(T.noMeter,wx(me.x),wy(me.y+250),'#9ad1ff',20)}return true}me.m-=c}
-  me.act=k;me.actT=0;me.sent=false;me.ai++;me.blk=false;if(me.y<=0)me.vx=0;
+  me.act=k;me.actT=0;me.sent=false;me.ai++;me.blk=false;if(me.y<=0)me.vx*=(k==='punch'?.6:k==='kick'?.35:0);
   if(k==='super')fBanner('FLIGHTCASE!',.9,'#ff8a3d');
   return true;
 }
@@ -2605,18 +2622,19 @@ function fightUpdate(dt){
   if(me.ko){me.vy-=G*dt;me.y=Math.max(0,me.y+me.vy*dt);if(me.y<=0)me.vy=0;me.x+=me.kbv*dt;me.kbv*=Math.pow(.02,dt)}
   else{
     if(me.stun>0){me.stun-=dt;me.x+=me.kbv*dt;me.kbv*=Math.pow(.01,dt);me.blk=false}
-    else if(me.act){const M=FM[me.act];me.actT+=dt;if(!me.sent&&me.actT>=M.su&&can){me.sent=true;doActive(me.act)}if(me.actT>=M.su+M.ac+M.re)me.act=null}
+    else if(me.act){const M=FM[me.act];me.actT+=dt;if(me.y<=0)me.vx*=Math.pow(.15,dt);if(!me.sent&&me.actT>=M.su&&can){me.sent=true;doActive(me.act)}if(me.actT>=M.su+M.ac+M.re)me.act=null}
     else if(can){
       me.blk=!!K.block&&me.y<=0;
-      if(me.blk)me.vx=0;
+      const dir=((K.right?1:0)-(K.left?1:0))*(F.mir?-1:1);
+      if(me.blk){me.vx=dir*SPD*.42;K.up=false}
       else{
-        const dir=((K.right?1:0)-(K.left?1:0))*(F.mir?-1:1);me.vx=dir*SPD*(me.y>0?.9:1);
-        if(K.up&&me.y<=0){me.vy=880;K.up=false;sfx('jump');burst(wx(me.x),F.GYf,5,['#ffffff'],.4)}
+        me.vx=dir*SPD*(me.y>0?.9:1);
+        if(K.up){K.up=false;if(me.y<=0){me.vy=880;me.j2=1;sfx('jump');burst(wx(me.x),F.GYf,5,['#ffffff'],.4)}else if(me.j2){me.j2=0;me.vy=Math.max(me.vy,0)*.3+760;sfx('jump2');F.rings.push({x:wx(me.x),y:wy(me.y+60),t:0,c:'#ffffff',big:false})}}
         if(F.q){if(startAct(F.q.k))F.q=null}
       }
     }else{me.vx=0;me.blk=false}
-    if(!me.act||me.y>0)me.x+=me.vx*dt;
-    const wasAir=me.y>0;me.vy-=G*dt;me.y+=me.vy*dt;if(me.y<=0){me.y=0;me.vy=0;if(wasAir&&me.act==='akick')me.act=null}
+    me.x+=me.vx*dt;
+    const wasAir=me.y>0;me.vy-=G*dt;me.y+=me.vy*dt;if(me.y<=0){me.y=0;me.vy=0;me.j2=0;if(wasAir&&me.act==='akick')me.act=null}
   }
   if(!me.act&&me.stun<=0&&!me.ko&&Math.abs(F.op.x-me.x)>4)me.f=F.op.x>me.x?1:-1;
   const dx=me.x-F.op.x;if(!me.ko&&!F.op.ko&&Math.abs(dx)<80&&Math.abs(me.y-F.op.y)<160)me.x+=(dx>=0?1:-1)*(80-Math.abs(dx))*Math.min(1,dt*12);
@@ -2763,7 +2781,7 @@ function fightRender(){
 // ---------------------------------------------------------------- input
 function fin(k,down){const F=fight;if(!F)return;
   if(k==='left'||k==='right'||k==='block')F.keys[k]=down;
-  else if(k==='up'){if(down)F.keys.up=true}
+  else if(k==='up'){if(down){F.keys.up=true;clearTimeout(F.upT);F.upT=setTimeout(()=>{if(fight)fight.keys.up=false},180)}}
   else if(down)F.q={k,t:F.pt}}
 for(const b of document.querySelectorAll('#fc [data-i]')){const k=b.dataset.i;
   b.addEventListener('pointerdown',e=>{e.preventDefault();aInit();fin(k,true);b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}});
@@ -2798,7 +2816,7 @@ function syncUI(){
   for(const b of document.querySelectorAll('#heroes .opt'))b.classList.toggle('on',b.dataset.v===cfg.hero);
   for(const b of document.querySelectorAll('#locs .opt'))b.classList.toggle('on',b.dataset.v===cfg.loc);
   const T=L_();$('tmus').textContent=T.music+': '+(cfg.music?T.on:T.off);$('tmus').classList.toggle('off',!cfg.music);
-  $('tsfx').textContent=T.sound+': '+(cfg.sfx?T.on:T.off);$('tlang').textContent=T.lang;applyLang();renderWx();$('tsfx').classList.toggle('off',!cfg.sfx);
+  $('tsfx').textContent=T.sound+': '+(cfg.sfx?T.on:T.off);$('tlang').textContent=T.lang;applyLang();renderWx();if(typeof instShow==='function')instShow();$('tsfx').classList.toggle('off',!cfg.sfx);
   $('mu').classList.toggle('off',!cfg.music);
 }
 function choose(group,key){for(const b of document.querySelectorAll(group+' .opt'))b.addEventListener('click',()=>{aInit();cfg[key]=b.dataset.v;st.set(key,cfg[key]);if(key==='loc')env.loc=cfg.loc==='random'?pick(['messe','lager']):cfg.loc;sfx('click');syncUI()})}
@@ -2811,9 +2829,58 @@ $('go').addEventListener('click',startRun);$('again').addEventListener('click',s
 $('omenu').addEventListener('click',showMenu);$('pmenu').addEventListener('click',showMenu);
 $('resume').addEventListener('click',()=>setPause(false));
 $('pz').addEventListener('click',()=>{setPause(!paused);$('pz').blur()});
-const fsEl=document.documentElement;if(!(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen))$('fs').hidden=true;
-function toggleFS(){try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen).call(fsEl);r&&r.catch&&r.catch(()=>{})}}catch(e){}}
+const fsEl=document.documentElement;
+const isStandalone=()=>!!(navigator.standalone||(matchMedia&&matchMedia('(display-mode: fullscreen)').matches)||(matchMedia&&matchMedia('(display-mode: standalone)').matches));
+const fsAPI=!!((fsEl.requestFullscreen||fsEl.webkitRequestFullscreen)&&(document.fullscreenEnabled||document.webkitFullscreenEnabled));
+const isIOS=/iPhone|iPod/.test(navigator.userAgent)||(/iPad|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1&&!fsAPI);
+const inApp=/; wv\)/.test(navigator.userAgent);
+function fsAvail(){return !inApp&&!isStandalone()&&(fsAPI||isIOS)}
+function fsSync(){const on=!!(document.fullscreenElement||document.webkitFullscreenElement);for(const id of['fs','fsm','ffs']){const b=$(id);if(b){b.hidden=!fsAvail()||(id==='fsm'&&!fsAPI);b.classList.toggle('on',on)}}}
+document.addEventListener('fullscreenchange',()=>{fsSync();setTimeout(resize,100)});document.addEventListener('webkitfullscreenchange',()=>{fsSync();setTimeout(resize,100)});
+function toggleFS(){if(!fsAPI){if(isIOS)showPWA();return}try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen).call(fsEl);r&&r.catch&&r.catch(()=>{})}}catch(e){}}
 $('fs').addEventListener('click',()=>{toggleFS();$('fs').blur()});
+$('fsm').addEventListener('click',()=>{sfx('click');toggleFS()});$('ffs').addEventListener('click',()=>toggleFS());
+
+// ---------------------------------------------------------------- install as an app (home screen / desktop), detects device + browser
+let instEvt=null;
+const UA=navigator.userAgent;
+function platform(){
+  const ios=/iPhone|iPod/.test(UA)||(/iPad/.test(UA))||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+  const android=/Android/.test(UA),win=/Windows/.test(UA),mac=/Macintosh/.test(UA)&&!ios;
+  const br=/EdgA?\//.test(UA)?'edge':/SamsungBrowser/.test(UA)?'samsung':/Firefox|FxiOS/.test(UA)?'firefox':/CriOS/.test(UA)?'chrome-ios':/OPR\//.test(UA)?'opera':/Chrome\//.test(UA)?'chrome':/Safari\//.test(UA)?'safari':'other';
+  return{os:ios?'ios':android?'android':win?'windows':mac?'mac':'other',br};
+}
+function instShow(){const b=$('inst');if(!b)return;const P=platform(),de=cfg.lang==='de';
+  if(inApp||isStandalone()){b.hidden=true;return}
+  b.hidden=false;$('instT').textContent=P.os==='ios'?(de?'Zum Home-Bildschirm hinzufügen':'Add to Home Screen'):P.os==='windows'||P.os==='mac'?(de?'Auf dem PC installieren':'Install on this computer'):(de?'Als App installieren':'Install as app')}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instShow()});
+addEventListener('appinstalled',()=>{instEvt=null;$('inst').hidden=true;$('pwa').hidden=true;toast(cfg.lang==='de'?'Installiert! SLD Jump ist jetzt auf deinem Gerät.':'Installed! SLD Jump is on your device now.',3500)});
+async function doInstall(){sfx('click');
+  if(instEvt){try{instEvt.prompt();const r=await instEvt.userChoice;instEvt=null;if(r&&r.outcome==='accepted')$('inst').hidden=true}catch(e){}return}
+  showInstallHelp()}
+function showInstallHelp(fs){const P=platform(),de=cfg.lang==='de';let t,sub='',st=[];
+  if(P.os==='ios'){t=fs?(de?'Vollbild auf dem iPhone':'Fullscreen on iPhone'):(de?'Zum Home-Bildschirm':'Add to Home Screen');sub=de?'Dann startet SLD Jump wie eine App, im Vollbild, ohne Browser-Leisten.':'Then SLD Jump starts like an app, fullscreen, without browser bars.';
+    st=P.br==='safari'||P.br==='other'?(de?['Unten (oder oben) in Safari auf <b>Teilen</b> tippen <span class="shr">⬆︎</span>','Runterscrollen und <b>„Zum Home-Bildschirm“</b> wählen','Oben rechts <b>„Hinzufügen“</b> tippen','SLD Jump über das neue Icon öffnen']:['Tap <b>Share</b> in Safari <span class="shr">⬆︎</span>','Scroll down and choose <b>“Add to Home Screen”</b>','Tap <b>“Add”</b> in the top right','Open SLD Jump from the new icon'])
+      :(de?['Oben rechts auf <b>Teilen</b> tippen <span class="shr">⬆︎</span>','<b>„Zum Home-Bildschirm“</b> wählen (falls es fehlt: die Seite in Safari öffnen)','SLD Jump über das neue Icon öffnen']:['Tap <b>Share</b> in the top right <span class="shr">⬆︎</span>','Choose <b>“Add to Home Screen”</b> (if it’s missing, open the page in Safari)','Open SLD Jump from the new icon']);
+    st.push(de?'<span class="nb">Dort einmal einloggen (gleicher Name und Passwort).</span>':'<span class="nb">Log in once there (same name and password).</span>')}
+  else if(P.os==='android'){t=de?'Als App installieren':'Install as app';sub=de?'Ein Icon auf dem Startbildschirm, startet im Vollbild.':'An icon on your home screen that starts fullscreen.';
+    st=P.br==='firefox'?(de?['Oben rechts auf <b>⋮</b> tippen','<b>„Installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b> wählen']:['Tap <b>⋮</b> in the top right','Choose <b>“Install”</b> or <b>“Add to Home screen”</b>'])
+      :P.br==='samsung'?(de?['Unten auf <b>☰ Menü</b> tippen','<b>„Seite hinzufügen zu“ → „Startbildschirm“</b> wählen']:['Tap <b>☰ menu</b> at the bottom','Choose <b>“Add page to” → “Home screen”</b>'])
+      :(de?['Oben rechts auf <b>⋮</b> tippen','<b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b> wählen','<b>„Installieren“</b> bestätigen']:['Tap <b>⋮</b> in the top right','Choose <b>“Install app”</b> or <b>“Add to Home screen”</b>','Confirm <b>“Install”</b>'])}
+  else if(P.os==='windows'||P.os==='mac'){t=de?'Auf dem PC installieren':'Install on this computer';sub=de?'Eigenes Fenster, Icon im Startmenü bzw. Dock.':'Its own window, with an icon in the Start menu or Dock.';
+    st=P.br==='edge'?(de?['Oben rechts in der Adressleiste auf das <b>App-Symbol ⊕</b> tippen (oder <b>…</b> → <b>Apps</b> → <b>„SLD Jump installieren“</b>)','<b>„Installieren“</b> klicken']:['Click the <b>app icon ⊕</b> at the right of the address bar (or <b>…</b> → <b>Apps</b> → <b>“Install SLD Jump”</b>)','Click <b>“Install”</b>'])
+      :P.br==='chrome'||P.br==='opera'?(de?['Rechts in der Adressleiste auf das <b>Installieren-Symbol</b> ⊕ klicken (oder <b>⋮</b> → <b>„Streamen, speichern und teilen“</b> → <b>„Seite als App installieren“</b>)','<b>„Installieren“</b> klicken']:['Click the <b>install icon</b> ⊕ at the right of the address bar (or <b>⋮</b> → <b>“Cast, save and share”</b> → <b>“Install page as app”</b>)','Click <b>“Install”</b>'])
+      :P.br==='safari'?(de?['In der Menüleiste <b>Ablage → Zum Dock hinzufügen</b>']:['In the menu bar choose <b>File → Add to Dock</b>'])
+      :(de?['Dieser Browser kann keine Apps installieren. Öffne die Seite in <b>Microsoft Edge</b> oder <b>Google Chrome</b> und tippe dort auf „Als App installieren“.']:['This browser can’t install apps. Open the page in <b>Microsoft Edge</b> or <b>Google Chrome</b> and press “Install as app” there.'])}
+  else{t=de?'Als App installieren':'Install as app';st=de?['Im Browser-Menü <b>„Installieren“</b> oder <b>„Zum Startbildschirm“</b> wählen']:['In your browser menu, choose <b>“Install”</b> or <b>“Add to Home screen”</b>']}
+  $('pwaT').textContent=t;$('pwaS').textContent=sub;$('pwaB').innerHTML=st.map(x=>x.startsWith('<span class="nb">')?'<li class="nb">'+x+'</li>':'<li>'+x+'</li>').join('');$('pwa').hidden=false}
+$('inst').addEventListener('click',doInstall);
+if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+function showPWA(){showInstallHelp(true);return;const de=cfg.lang==='de';$('pwaT').textContent=de?'Vollbild auf dem iPhone':'Fullscreen on iPhone';
+  $('pwaB').innerHTML=de?'<li>Unten in Safari auf <b>Teilen</b> tippen <span class="shr">⬆︎</span></li><li><b>„Zum Home-Bildschirm“</b> wählen</li><li>SLD Jump vom Home-Bildschirm öffnen: läuft dann ohne Browser-Leisten.</li><li class="nb">Dort einmal neu einloggen (gleicher Name, gleiches Passwort).</li>':'<li>Tap <b>Share</b> at the bottom of Safari <span class="shr">⬆︎</span></li><li>Choose <b>“Add to Home Screen”</b></li><li>Open SLD Jump from your home screen: it runs without the browser bars.</li><li class="nb">Log in once more there (same name, same password).</li>';
+  $('pwa').hidden=false}
+$('pwaX').addEventListener('click',()=>{$('pwa').hidden=true});
+fsSync();instShow();
 addEventListener('blur',()=>{if(state==='play')setPause(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(state==='play'||state==='count'))setPause(true)});
 let sy0=null;

@@ -1,4 +1,4 @@
-# SLD Jump v3.3
+# SLD Jump v3.4
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,14 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v3.4
+- **Install as an app (no APK needed):** a menu button detects your device and browser. On Android (Chrome, Edge, Samsung) and Windows/Mac (Edge, Chrome) it opens the browser's own one-tap install, so you get an icon on the home screen or desktop and it starts fullscreen. On iPhone/iPad it shows the exact Safari steps ("Share → Add to Home Screen"). Other browsers get matching steps. Hidden when already installed or inside the Android app.
+- **Works offline once installed:** a small service worker keeps a copy for offline solo play. It always loads the newest version when online, so updates arrive immediately.
+- **Fullscreen everywhere:** a button in the menu, in the game and in the duel. On iPhone (where Safari can't do fullscreen) it explains the home-screen way.
+- **Duel moves:** a real double jump; you can block while walking (slower guard walk); punches and kicks keep part of your momentum instead of stopping you dead.
+- **Performance:** Christmas lights at night use one cached glow instead of ~50 gradients per frame.
+- **Checked:** a bot played solo, the duel and all menus on PC and an emulated iPhone with no errors.
 
 ## What's new in v3.3
 - **iPhone fixes:** the game always fills the real screen, including after turning the phone sideways and back. No more black strip at the bottom, missing fight buttons or stuck zoom.

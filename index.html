@@ -430,7 +430,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v3.11</div>
+  <div class="ver">SLD Jump v3.12</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -731,6 +731,8 @@ function sfx(n){
   try{switch(n){
     case'jump':osc('square',330,660,.12,.08,w,d);nzs(.14,.04,w,1500,4500,d);break;
     case'jump2':osc('square',520,1150,.15,.07,w,d);nzs(.2,.05,w,1200,5000,d);osc('triangle',mf(91),0,.18,.04,w+.05,d);osc('triangle',mf(96),0,.22,.035,w+.1,d);break;
+    case'shutter':for(let i=0;i<9;i++)nzs(.05,.05,w+i*.055,900,2600,d);osc('sine',90,60,.5,.12,w+.45,d);break;
+    case'bonk':osc('square',220,110,.09,.06,w,d);nz(.08,.12,w,'lowpass',600,d);break;
     case'thud':osc('sine',130,38,.22,.5,w,d);nz(.16,.3,w,'lowpass',320,d);break;
     case'wood':osc('triangle',240,170,.08,.2,w,d);nz(.05,.16,w,'bandpass',900,d);break;
     case'metal':osc('square',520,500,.12,.05,w,d);osc('triangle',1310,1290,.25,.05,w,d);nz(.05,.12,w,'bandpass',3200,d);break;
@@ -1831,11 +1833,13 @@ function lagerContainers(x0,TW,top,em){ // container yard: containers 1-2-3, cab
   {const tx=x0+TW*.95,tg=g;ctx.fillStyle='#a9adb2';rr(tx-46*pu,tg-58*pu,92*pu,8*pu,3*pu);ctx.fill();ctx.strokeStyle='#8b9096';ctx.lineWidth=3*pu;ctx.beginPath();ctx.moveTo(tx,tg-52*pu);ctx.lineTo(tx,tg-6*pu);ctx.moveTo(tx-26*pu,tg);ctx.lineTo(tx+26*pu,tg);ctx.stroke();ell(tx-12*pu,tg-61*pu,10*pu,3*pu,'#c8a77a');ell(tx+16*pu,tg-61*pu,7*pu,3*pu,'#cfe3f0')}
 }
 
-// ---------------------------------------------------------------- inside the Lager (every now and then the run goes through the hall)
-const INP=30000,INA=.5,INB=.8; // world units: inside from 50% to 80% of every 30000
-function inSpan(){if(env.loc!=='lager')return null;const wo=off/u;for(const k of[Math.floor(wo/INP)-1,Math.floor(wo/INP)]){const a=(k*INP+INA*INP-wo)*u,b=(k*INP+INB*INP-wo)*u;if(b>-80*u&&a<W+80*u)return[a,b]}return null}
-function inAt(x){const sp=inSpan();return!!sp&&x>sp[0]&&x<sp[1]}
 const hsh=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+// ---------------------------------------------------------------- inside the Lager (every now and then the run goes through the hall)
+const INP=30000,INA=.5,INB=.8,INCEIL=420; // world units: a stretch may go inside from 50% to 80%
+let inSeed=Math.random()*999;
+const inOn=k=>k>0&&hsh(k*13.37+inSeed)<.25;
+function inSpan(){if(env.loc!=='lager')return null;const wo=off/u;for(const k of[Math.floor(wo/INP)-1,Math.floor(wo/INP)]){if(!inOn(k))continue;const a=(k*INP+INA*INP-wo)*u,b=(k*INP+INB*INP-wo)*u;if(b>-80*u&&a<W+80*u)return[a,b]}return null}
+function inAt(x){const sp=inSpan();return!!sp&&x>sp[0]&&x<sp[1]}
 function euroBox(x,y,w,h,lab){ctx.fillStyle='#8e9399';rr(x,y,w,h,2*u);ctx.fill();ctx.fillStyle='#a3a8ae';ctx.fillRect(x+2*u,y+2*u,w-4*u,h*.28);ctx.fillStyle='rgba(0,0,0,.18)';for(let i=1;i<4;i++)ctx.fillRect(x+w*i/4-.6*u,y+h*.3,1.2*u,h*.66);if(lab){ctx.fillStyle='#f4f5f6';ctx.fillRect(x+w*.3,y+h*.42,w*.4,h*.3)}}
 function rackBay(x,base,bw,rh,seed){ // orange beams, blue uprights, gear on the shelves
   const lv=3,sh=rh/lv;
@@ -1851,7 +1855,7 @@ function rackBay(x,base,bw,rh,seed){ // orange beams, blue uprights, gear on the
 function insideBg(em){ // back wall, ceiling, racks, windows, desk corner, cable reels
   const sp=inSpan();if(!sp)return;const a=Math.max(sp[0],-20),b=Math.min(sp[1],W+20);if(b<=a)return;
   ctx.save();ctx.beginPath();ctx.rect(a,-40,b-a,GY+40);ctx.clip();
-  const ceil=GY-330*u,ib=off*.6,TI=760*u,s0=ib%TI,i0=Math.floor(ib/TI);
+  const ceil=GY-INCEIL*u,ib=off*.6,TI=760*u,s0=ib%TI,i0=Math.floor(ib/TI);
   if(em){for(let k=-1;k<3;k++){const x0=k*TI-s0;for(const fx of[.25,.75]){const lx=x0+TI*fx,g=ctx.createRadialGradient(lx,ceil+8*u,0,lx,ceil+8*u,220*u);g.addColorStop(0,'rgba(255,255,245,.55)');g.addColorStop(1,'rgba(255,255,245,0)');ctx.fillStyle=g;ctx.fillRect(lx-220*u,ceil-60*u,440*u,300*u)}}ctx.restore();return}
   ctx.fillStyle='#d6d5d0';ctx.fillRect(a,-40,b-a,ceil+40);ctx.fillStyle='#e6e4de';ctx.fillRect(a,ceil,b-a,GY-ceil);
   ctx.strokeStyle='rgba(0,0,0,.07)';ctx.lineWidth=1.2*u;ctx.beginPath();for(let yy=ceil-40*u;yy>-40;yy-=60*u){ctx.moveTo(a,yy);ctx.lineTo(b,yy)}ctx.stroke();
@@ -1883,6 +1887,11 @@ function insideBg(em){ // back wall, ceiling, racks, windows, desk corner, cable
       ctx.fillStyle='#1f9b4f';ctx.fillRect(x0+TI*.3,ceil+8*u,38*u,16*u);ctx.fillStyle='#fff';ctx.font=`700 ${Math.round(9*u)}px Barlow,Arial`;ctx.textAlign='center';ctx.fillText('🏃→',x0+TI*.3+19*u,ceil+20*u)}
   }
   ctx.textAlign='left';ctx.restore()}
+let inWas=false;
+function insideTick(){ // called every frame while playing
+  if(state!=='play'||!run)return;const now=inAt(PX());
+  if(now!==inWas){inWas=now;if(now){banner(cfg.lang==='de'?'AB INS LAGER!':'INTO THE LAGER!');flash=Math.max(flash,.25);dust(6);sfx('shutter');run.inN=(run.inN||0)+1}
+    else{banner(cfg.lang==='de'?'FRISCHE LUFT!':'FRESH AIR!');sfx('shutter')}}}
 function insideFloor(){
   const sp=inSpan();if(!sp)return;const a=Math.max(sp[0],-20),b=Math.min(sp[1],W+20);if(b<=a)return;
   ctx.save();ctx.beginPath();ctx.rect(a,GY,b-a,H-GY+40);ctx.clip();
@@ -1891,12 +1900,26 @@ function insideFloor(){
   ctx.fillStyle='rgba(214,80,70,.8)';ctx.fillRect(a,GY+(H-GY)*.32,b-a,4*u);ctx.fillStyle='rgba(232,198,60,.8)';const d=90*u,s2=off%(d*2);for(let x=-s2;x<W;x+=d*2)ctx.fillRect(x,GY+(H-GY)*.7,d,4*u);
   ctx.restore()}
 function insideWalls(){ // the hall wall with the open roller door at the way in and the way out
-  const sp=inSpan();if(!sp)return;const ceil=GY-330*u;
-  for(const[x,side]of[[sp[0],1],[sp[1],-1]]){if(x<-120*u||x>W+120*u)continue;const wx_=side>0?x-70*u:x;
-    ctx.fillStyle='#17181b';ctx.fillRect(wx_,ceil-90*u,70*u,GY-ceil+90*u-220*u);ctx.fillStyle='#2c2e33';ctx.fillRect(wx_-6*u,ceil-96*u,82*u,8*u);
-    ctx.fillStyle='#9ea4aa';rr(wx_-4*u,GY-232*u,78*u,18*u,8*u);ctx.fill();ctx.fillStyle='rgba(0,0,0,.2)';for(let i=0;i<3;i++)ctx.fillRect(wx_-4*u,GY-228*u+i*5*u,78*u,1.4*u);
-    for(const px_ of[wx_,wx_+62*u]){ctx.fillStyle='#f2c418';ctx.fillRect(px_,GY-214*u,8*u,214*u);ctx.fillStyle='#111';for(let yy=GY-214*u;yy<GY;yy+=24*u)ctx.fillRect(px_,yy,8*u,12*u)}
-    ctx.fillStyle='#fafafa';ctx.fillRect(wx_+8*u,ceil-70*u,54*u,30*u);sldLogo(wx_+12*u,ceil-50*u,14*u,false)}}
+  const sp=inSpan();if(!sp)return;const ceil=GY-INCEIL*u;
+  const px=PX(),DW=120*u,DH=230*u;
+  for(const[x,side]of[[sp[0],1],[sp[1],-1]]){if(x<-160*u||x>W+160*u)continue;const wx_=side>0?x-DW:x,ox=wx_+12*u,ow=DW-24*u,oy=GY-DH;
+    // how far the shutter is down (0 open .. 1 closed)
+    const cl=side>0?clamp((px-(wx_+DW)-30*u)/(110*u),0,1):clamp((wx_-px-160*u)/(260*u),0,1);
+    // wall + lintel + roll box
+    ctx.fillStyle='#17181b';ctx.fillRect(wx_,ceil-90*u,DW,oy-(ceil-90*u));ctx.fillStyle='#2c2e33';ctx.fillRect(wx_-6*u,ceil-96*u,DW+12*u,8*u);
+    ctx.fillStyle='#fafafa';ctx.fillRect(wx_+DW/2-34*u,ceil-70*u,68*u,30*u);sldLogo(wx_+DW/2-30*u,ceil-50*u,14*u,false);
+    ctx.fillStyle='#9ea4aa';rr(wx_+4*u,oy-20*u,DW-8*u,18*u,8*u);ctx.fill();ctx.fillStyle='rgba(0,0,0,.2)';for(let i=0;i<3;i++)ctx.fillRect(wx_+4*u,oy-16*u+i*5*u,DW-8*u,1.4*u);
+    // light pouring out of the open gate (entry: hall light; exit: daylight)
+    const open=1-cl;if(open>.02){const pul=.85+.15*Math.sin(t*5);
+      const g=ctx.createLinearGradient(ox,0,ox+ow,0);const lc=side>0?'255,244,205':'235,245,255';g.addColorStop(0,`rgba(${lc},${.75*open*pul})`);g.addColorStop(.5,`rgba(${lc},${.95*open*pul})`);g.addColorStop(1,`rgba(${lc},${.75*open*pul})`);ctx.fillStyle=g;ctx.fillRect(ox,oy,ow,DH);
+      const rg=ctx.createRadialGradient(ox+ow/2,GY-DH*.45,0,ox+ow/2,GY-DH*.45,DH*1.1);rg.addColorStop(0,`rgba(${lc},${.45*open*pul})`);rg.addColorStop(1,`rgba(${lc},0)`);ctx.fillStyle=rg;ctx.fillRect(ox-DH*1.1,GY-DH*1.6,ow+DH*2.2,DH*1.6);
+      ctx.save();ctx.globalAlpha=.22*open*pul;ctx.fillStyle=`rgb(${lc})`;const dir=side>0?-1:1;ctx.beginPath();ctx.moveTo(ox,GY);ctx.lineTo(ox+ow,GY);ctx.lineTo(ox+ow/2+dir*DH*1.4,GY+ (H-GY)*.9);ctx.lineTo(ox+ow/2+dir*DH*.5,GY+(H-GY)*.9);ctx.fill();ctx.restore();
+      if(side>0&&open>.5)for(let i=0;i<3;i++){const sx=ox+ow*(.2+.3*i)+Math.sin(t*3+i)*6*u,sy=oy+DH*(.2+.25*((t*.6+i*.33)%1));ell(sx,sy,2.2*u,2.2*u,`rgba(255,255,255,${.8*open})`)}}
+    // the shutter itself
+    if(cl>0){const sh=DH*cl;ctx.fillStyle='#a9aeb4';ctx.fillRect(ox,oy,ow,sh);ctx.fillStyle='rgba(0,0,0,.22)';for(let yy=oy+5*u;yy<oy+sh;yy+=7*u)ctx.fillRect(ox,yy,ow,1.6*u);ctx.fillStyle='#6b7077';ctx.fillRect(ox,oy+sh-5*u,ow,5*u);ctx.fillStyle='#2b2d33';ctx.fillRect(ox+ow/2-8*u,oy+sh-4*u,16*u,3*u)}
+    // posts with hazard stripes
+    for(const px_ of[wx_,wx_+DW-12*u]){ctx.fillStyle='#f2c418';ctx.fillRect(px_,oy,12*u,DH);ctx.fillStyle='#111';for(let yy=oy;yy<GY;yy+=24*u)ctx.fillRect(px_,yy,12*u,12*u)}
+    ctx.fillStyle=cl<.05?'#2ecc71':'#e74c3c';ell(wx_+DW-6*u,oy-28*u,5*u,5*u,ctx.fillStyle)}}
 function lager(o,em){
   const top=GY-Math.min(310*u,GY*.62),TW=1180*u,s=o%TW,body=TW*.84,upH=(GY-top)*.5,can=top+upH,bays=7,bw=body/bays;
   lagerTrain(top,em);
@@ -2001,17 +2024,19 @@ function press(){if(state!=='play'||paused)return;
   p.buf=.14}
 function releaseJ(){p.hold=false}
 function playerUpdate(dt){
-  if(p.buf>0){if(p.ground){doJump(1);p.buf=0}else if(p.jumps<2){doJump(p.jumps===0?1:2);p.buf=0}else p.buf-=dt}
+  const inH=inAt(PX());
+  if(p.buf>0){if(p.ground){doJump(1);p.buf=0}else if(p.jumps<2&&!(inH&&p.jumps>=1)){doJump(p.jumps===0?1:2);p.buf=0}else{if(inH&&p.jumps>=1&&!p.ceilSaid){p.ceilSaid=1;addFloat(cfg.lang==='de'?'Decke!':'Ceiling!',PX()+30*u,GY-p.y-200*K(),'#ffd23a',22)}p.buf-=dt}}
   const fl=floorAt();
   if(p.ground&&p.y>fl+1){p.ground=false;p.jumps=0;p.coyote=.11;p.vy=0}
   if(!p.ground&&p.coyote>0){p.coyote-=dt;if(p.coyote<=0&&p.jumps===0)p.jumps=1}
   if(!p.ground){
     let g=(p.hold&&p.vy>0)?2100*u:3000*u;if(p.down)g=7000*u;else if(p.hold&&Math.abs(p.vy)<150*u)g*=.6;
     p.vy-=g*dt;if(!p.down&&p.vy<-2000*u)p.vy=-2000*u;p.fallV=p.vy;p.y+=p.vy*dt;
+    if(inH){const top=INCEIL*u-160*K();if(p.y>top&&p.vy>0){p.y=top;p.vy=-60*u;p.squash=.6;sfx('bonk');shake=Math.max(shake,.12)}}
     if(p.y<=fl&&p.vy<=0){if(run){if(p.down)run.diveLand=run.playT;run.airStomps=0;if(!floorE||floorE.t!=='truck')run.truckAir=0;
         if(floorE&&floorE.t!=='truck'){const e=floorE;e.landed=1;if(run.lastPlat!==e){run.lastPlat=e;run.stats.plat=(run.stats.plat||0)+1;run.platChain=(run.platChain||0)+1;if(run.platChain===3)trick('parkour')}
           const seen=st.get('hints',{});if(!seen.plat&&!run.duel){seen.plat=1;st.set('hints',seen);toast(cfg.lang==='de'?'Paletten, Kartons und Cases: oben drauf landen ist sicher. Nur nicht dagegen laufen!':'Pallets, boxes and cases: landing on top is safe. Just don’t run into them!',4200)}}
-        else{run.platChain=0;run.lastPlat=null}}p.y=fl;p.vy=0;p.ground=true;p.jumps=0;p.spinT=0;landFx();
+        else{run.platChain=0;run.lastPlat=null}}p.y=fl;p.vy=0;p.ground=true;p.jumps=0;p.spinT=0;p.ceilSaid=0;landFx();
       if(fl>0&&run&&!run.truckBonus&&floorE&&floorE.t==='truck'){run.truckBonus=1;run.stats.truck=(run.stats.truck||0)+1;addPts(25,PX(),GY-p.y-240*K(),cfg.lang==='de'?'Truck-Surfer':'Truck surfer')}}
   }
   if(p.ground&&fl===0&&p.y>0)p.y=0;
@@ -2029,7 +2054,7 @@ function playerUpdate(dt){
   if(p.helmKey&&p.helmE>0){if(!p.helm){sfx('helm');p.helmT0=run?run.playT:0}p.helm=true;p.helmE=Math.max(0,p.helmE-dt*.45)}else{p.helm=false;p.helmE=Math.min(1,p.helmE+dt*.3)}
   const hb=$('helmb');if(hb){hb.style.setProperty('--e',Math.round(p.helmE*100)+'%');hb.classList.toggle('on',p.helm);hb.classList.toggle('low',p.helmE<.15)}
 }
-function director(dx){
+function director(dx){insideTick();
   run.next-=dx;
   if(run.lock){const m=run.lock;if(m.dead||m.fed||m.rm||m.x<PX()-80*u)run.lock=null;else return}
   if(run.next>0)return;
@@ -2038,6 +2063,8 @@ function director(dx){
   const minGap=spd*.72+80*u,x0=W+30*u,kinds=LOCOBS[env.loc];
   const opts=[['ob',M.wOb],['ob2',d>.2?M.wOb2*(1+ot*2):0],['mon',run.segs>=M.monSeg?M.wMon:0],['coins',M.wCoin],['doner',M.wDoner*(run.lunch?1.8:1)],['over',run.segs>=3&&!run.duel?2.2:0],['drop',run.segs>=6&&!run.duel?1.6:0],['mover',run.segs>=8&&!run.duel?1.3:0],['combo',run.segs>=14&&!run.duel?1.2*(1+ot*2):0],['genie',run.segs>=10&&!run.duel?1.3:0],['truck',run.segs>=5&&!run.duel?1.2:0]];
   let tot=opts.reduce((a,o)=>a+o[1],0),r=rng()*tot,ch='ob';for(const o of opts){r-=o[1];if(r<=0){ch=o[0];break}}
+  const insp=inSpan(),ins=!!insp&&x0+600*u>insp[0]&&x0-200*u<insp[1]; // spawning in (or near) the hall: keep everything single-jumpable
+  if(ins&&(ch==='truck'||ch==='genie'))ch='ob';
   const extra=RR(60,460)*u*(1.15-d*.55)*M.gap*(1-ot*.75);
   if(ch==='truck'){const e={t:'truck',x:x0,w:TRK.w*u,h:TRK.boxH*u};ents.push(e);hint('truck');
     for(let i=0;i<5;i++)ents.push({t:'coin',x:x0+(TRK.cab+40+i*44)*u,h:(TRK.boxH+38)*u});
@@ -2062,13 +2089,13 @@ function director(dx){
     let kind=RP(kinds);if(d<.15&&(kind==='box2'||kind==='pallet3'||kind==='chair'||kind==='fogger'||kind==='ltstand'))kind=RP(['cone','box','pallet'].filter(k=>kinds.includes(k)));
     const a=makeOb(kind,x0);ents.push(a);let end=a.x+a.w;
     if(rng()<.35)ents.push({t:'coin',x:a.x+a.w/2,h:a.h+70*u});
-    if(ch==='ob2'){const b=makeOb(RP(kinds.filter(k=>k!=='box2'&&k!=='pallet3')),end+spd*.78+70*u);ents.push(b);end=b.x+b.w}
+    if(ch==='ob2'){const b=makeOb(RP(kinds.filter(k=>k!=='box2'&&k!=='pallet3')),end+spd*(ins?1:.78)+70*u);ents.push(b);end=b.x+b.w}
     run.next=end-x0+minGap+extra;
   }else if(ch==='mon'){
     const fr=rng()<(run.lunch?.5:M.friend),push=!fr&&rng()<.4;
     if(push){const c={t:'case',x:x0,w:96*u,h:70*u,vx:0};ents.push(c);const m={t:'mon',v:'push',x:c.x+c.w+26*u,throwT:9,n:2,push:c,f:RP(others(run.hero))};ents.push(m);run.lock=m}
     else{const m={t:'mon',v:fr?'friend':'throw',x:x0+30*u,throwT:RR(.3,.7),n:0,f:RP(others(run.hero))};
-      if(!fr){const rv=rng();m.mv=d<.12?(rv<.6?'':'waddle'):rv<.3?'':rv<.55?'waddle':rv<.8?'hop':'charge';if(m.mv==='hop'){m.n=2;m.hp=rng()*1.2}else if(m.mv)m.n=1}
+      if(!fr){const rv=rng();m.mv=d<.12?(rv<.6?'':'waddle'):rv<.3?'':rv<.55?'waddle':rv<.8?'hop':'charge';if(ins&&m.mv==='hop')m.mv='waddle';if(m.mv==='hop'){m.n=2;m.hp=rng()*1.2}else if(m.mv)m.n=1}
       ents.push(m);run.lock=m}
     run.next=minGap;
   }else if(ch==='coins'){
@@ -2453,7 +2480,7 @@ function joinLobby(){
   ch.subscribe(st=>{if(st==='SUBSCRIBED')track()});
 }
 function leaveLobby(){if(lobby){try{lobby.untrack&&lobby.untrack();lobby.unsubscribe()}catch(e){}lobby=null;online={};renderOnline()}}
-const APP_V='3.11',DUEL_V=3;
+const APP_V='3.12',DUEL_V=3;
 function track(){if(lobby&&acct)try{lobby.track({name:acct.name,hero:cfg.hero,rating:acct.rating||1000,st:myStatus,dv:DUEL_V,v:APP_V})}catch(e){}}
 function setStatus(x){if(myStatus!==x){myStatus=x;track()}}
 function others_(){return Object.values(online).filter(o=>!me(o.name)).sort((a,b)=>(a.st==='menu'?0:1)-(b.st==='menu'?0:1)||b.rating-a.rating)}
@@ -3167,6 +3194,7 @@ function showMenu(){fromMenu=true;if(typeof updPending!=='undefined'&&updPending
   syncUI();renderMissions();loadTop();renderWx();
 }
 function startRun(){
+  inSeed=Math.random()*999;inWas=false;
   if(updPending&&location.protocol!=='file:'&&!run?.duel){state='menu';applyUpdate();if(updSafe())return}
   aInit();newRun();state='count';paused=false;if(!run.duel&&(introLoc!==env.loc||!$('menu').hidden||fromMenu)){run.introT=1;run.introE=0;introLoc=env.loc}fromMenu=false;
   for(const id of['over','pause','menu','auth','top'])$(id).hidden=true;$('hud').hidden=false;

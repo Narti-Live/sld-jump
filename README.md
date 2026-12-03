@@ -14,6 +14,11 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.12
+- **The hall is a surprise now:** only some stretches of the Lager map go inside (roughly 1 in 4, new dice every run).
+- **Gate animation:** from outside the roller gate stands open and glows; once you run through, "AB INS LAGER!" pops up and the shutter rattles down behind you. On the way out the exit gate rolls up as you get close ("FRISCHE LUFT!"). A green/red lamp shows the gate state.
+- **Ceiling rules:** no double jump inside ("Decke!"), and you bonk if you hit the ceiling. Everything spawned inside can be cleared with a single jump or slide: no trucks or genies, hopping monsters waddle instead, and double obstacles get more room. Single jumps are exactly as high as outside.
+
 ## What's new in v3.11
 - **Inside the Lager:** on the Lager map the run now goes through the hall every now and then (about 30% of the distance). You run in through an open roller door and out again. Inside: concrete ceiling with tube lights and pipes, orange/blue racks full of flight cases, Euroboxes and speakers, the "VIDEO · LICHT · KABEL" signs, frosted windows with the rust-red columns, the desk corner with whiteboard and cable reels, and tape lines on the floor.
 - Same difficulty: obstacles keep their exact size and hitbox, only the look changes inside (cone → fire extinguisher, box → Eurobox, pallet → platform cart). Indoor death lines to match. No rain or snow inside, and the lights stay on at night.

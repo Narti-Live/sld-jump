@@ -14,6 +14,10 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.13
+- **Duel invite alarm:** when someone challenges you, a loud two-tone "Tatütata" siren rings (even if game sounds are off) until you accept, decline, or the 20 s run out. Phones vibrate (Android), the tab title flashes "⚔ Duell! Name", and the invite card pulses red.
+- If the tab is in the background and notifications are allowed (asked once when opening the duel lobby), a system notification pops up too.
+
 ## What's new in v3.12
 - **The hall is a surprise now:** only some stretches of the Lager map go inside (roughly 1 in 4, new dice every run).
 - **Gate animation:** from outside the roller gate stands open and glows; once you run through, "AB INS LAGER!" pops up and the shutter rattles down behind you. On the way out the exit gate rolls up as you get close ("FRISCHE LUFT!"). A green/red lamp shows the gate state.

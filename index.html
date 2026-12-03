@@ -270,6 +270,7 @@ label.fl{width:auto;height:auto;vertical-align:baseline}
 }
 @media(pointer:coarse) and (orientation:portrait){.fbtn .fp{width:78px!important;height:78px!important}.fbtn .fk{width:64px!important;height:64px!important}.fbtn .fb{width:56px!important;height:56px!important}.fjoy{height:min(40%,300px)}}
 #updPill{position:fixed;left:50%;transform:translateX(-50%);top:max(54px,calc(env(safe-area-inset-top) + 48px));z-index:7;background:rgba(20,22,27,.85);color:#ffd23a;font:700 12px Barlow,sans-serif;padding:5px 12px;border-radius:99px;pointer-events:none;white-space:nowrap}
+#invite.ringing{animation:ring .5s ease-in-out infinite alternate}@keyframes ring{from{box-shadow:0 0 0 0 rgba(255,80,60,.0)}to{box-shadow:0 0 0 10px rgba(255,80,60,.55)}}
 #pwa{z-index:8}
 .oldv{font:700 11px Barlow,sans-serif;color:#ff9a6b;white-space:nowrap}
 .inst{appearance:none;display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;padding:8px 14px 6px;border:1px dashed #4a505a;border-radius:10px;background:rgba(61,139,255,.08);color:#cfe0ff;font:400 17px "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;cursor:pointer}
@@ -430,7 +431,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v3.12</div>
+  <div class="ver">SLD Jump v3.13</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -2476,11 +2477,11 @@ function joinLobby(){
   ch.on('presence',{event:'sync'},()=>{online={};const S=ch.presenceState();for(const k in S){const a=S[k];const m=a&&a[a.length-1];if(m&&m.name)online[m.name.toLowerCase()]=m}renderOnline()});
   ch.on('broadcast',{event:'inv'},({payload})=>onInvite(payload));
   ch.on('broadcast',{event:'ans'},({payload})=>onAnswer(payload));
-  ch.on('broadcast',{event:'cxl'},({payload})=>{if(incoming&&payload&&incoming.mid===payload.mid){incoming=null;$('invite').hidden=true}});
+  ch.on('broadcast',{event:'cxl'},({payload})=>{if(incoming&&payload&&incoming.mid===payload.mid){incoming=null;clearInterval(invTimer);alarmStop();$('invite').hidden=true}});
   ch.subscribe(st=>{if(st==='SUBSCRIBED')track()});
 }
 function leaveLobby(){if(lobby){try{lobby.untrack&&lobby.untrack();lobby.unsubscribe()}catch(e){}lobby=null;online={};renderOnline()}}
-const APP_V='3.12',DUEL_V=3;
+const APP_V='3.13',DUEL_V=3;
 function track(){if(lobby&&acct)try{lobby.track({name:acct.name,hero:cfg.hero,rating:acct.rating||1000,st:myStatus,dv:DUEL_V,v:APP_V})}catch(e){}}
 function setStatus(x){if(myStatus!==x){myStatus=x;track()}}
 function others_(){return Object.values(online).filter(o=>!me(o.name)).sort((a,b)=>(a.st==='menu'?0:1)-(b.st==='menu'?0:1)||b.rating-a.rating)}
@@ -2492,7 +2493,7 @@ function renderOnline(){
   }
   if(!$('news').hidden)renderNewsOnline();
 }
-function showLobby(){
+function showLobby(){askNotify();
   const T=L_();if(!acct){toast(T.needLogin);showAuth('login');return}
   for(const id of['menu','over','top','news','profile','duelres','auth'])$(id).hidden=true;$('lobby').hidden=false;
   $('lbMe').innerHTML=`<span>${T.loggedAs(esc(acct.name))} ${badge(acct.rating||1000)}</span>`;
@@ -2514,22 +2515,35 @@ async function challenge(name){
   }catch(e){toast(T.err[e.message]||T.err.net)}
 }
 function cancelInvite(){if(pendingInv){bsend(lobby,'cxl',{mid:pendingInv.mid});pendingInv=null}setWait('');renderOnline()}
+
+// ---------------------------------------------------------------- duel invite alarm: loud "Tatütata" (plays even with sounds off), vibration, tab title, system notification
+let alarmT=null,alarmN=null,titleT=null;const TITLE0=document.title;
+function alarmTone(w){const c=A.c;if(!c)return;const g=c.createGain();g.connect(c.destination);
+  for(let i=0;i<4;i++){const f=i%2?698:932,t0=w+i*.36;for(const[type,mul,vol]of[['square',1,.11],['sawtooth',2,.04]]){const o=c.createOscillator(),lp=c.createBiquadFilter();o.type=type;o.frequency.value=f*mul;lp.type='lowpass';lp.frequency.value=3200;
+    const og=c.createGain();og.gain.setValueAtTime(0,t0);og.gain.linearRampToValueAtTime(vol,t0+.02);og.gain.setValueAtTime(vol,t0+.32);og.gain.linearRampToValueAtTime(0,t0+.35);o.connect(lp);lp.connect(og);og.connect(g);o.start(t0);o.stop(t0+.36)}}}
+function alarmStart(from){alarmStop();aInit();try{A.c&&A.c.resume&&A.c.resume()}catch(e){}
+  const ring=()=>{try{if(A.c)alarmTone(A.c.currentTime+.02)}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,120,300,120,300])}catch(e){}};ring();alarmT=setInterval(ring,1900);
+  const msg=(cfg.lang==='de'?'⚔ Duell! ':'⚔ Duel! ')+from;let on=0;titleT=setInterval(()=>{document.title=(on^=1)?msg:TITLE0},700);
+  try{if(document.hidden&&'Notification' in window&&Notification.permission==='granted'){alarmN=new Notification('SLD Jump',{body:cfg.lang==='de'?`${from} fordert dich zum Duell heraus!`:`${from} challenges you to a duel!`,tag:'sld-duel',renotify:true,requireInteraction:true,icon:'icon-192.png'});alarmN.onclick=()=>{try{window.focus()}catch(e){}alarmN.close()}}}catch(e){}
+  $('invite').classList.add('ringing')}
+function alarmStop(){clearInterval(alarmT);alarmT=null;clearInterval(titleT);titleT=null;document.title=TITLE0;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}try{alarmN&&alarmN.close()}catch(e){}alarmN=null;$('invite').classList.remove('ringing')}
+function askNotify(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
 function onInvite(q){
   if(!acct||!q||!me(q.to))return;
   if(q.dv!==DUEL_V){bsend(lobby,'ans',{mid:q.mid,to:q.from,from:acct.name,ok:false,busy:true});toast(cfg.lang==='de'?`${q.from} will ein Duell, hat aber eine alte Version. Sag ihm/ihr: Seite neu laden bzw. App updaten.`:`${q.from} wants a duel but is on an old version. Tell them to reload or update.`,5000);return}
   if(state==='play'||state==='count'||duel||incoming){bsend(lobby,'ans',{mid:q.mid,to:q.from,from:acct.name,ok:false,busy:true,dv:DUEL_V});return}
   incoming=q;const T=L_();$('invT').textContent=T.challenges(q.from);$('invR').innerHTML=`<img class="invimg" src="${faceSrc(q.hero)}" alt="" style="width:64px;height:84px;object-fit:cover;border-radius:50%"><div>${badge(q.rating)}</div>`;
-  $('invite').hidden=false;aInit();sfx('level');
+  $('invite').hidden=false;aInit();alarmStart(q.from);
   const t0=Date.now();clearInterval(invTimer);invTimer=setInterval(()=>{const f=1-(Date.now()-t0)/20000;$('invBar').style.width=Math.max(0,f*100)+'%';if(f<=0){clearInterval(invTimer);if(incoming===q)declineInvite()}},100);
 }
 async function acceptInvite(){
-  const q=incoming;if(!q)return;incoming=null;clearInterval(invTimer);$('invite').hidden=true;aInit();
+  const q=incoming;if(!q)return;incoming=null;clearInterval(invTimer);alarmStop();$('invite').hidden=true;aInit();
   if(state==='over'||state==='won'){}
   try{await rpc('sld_match_accept',{p_token:acct.token,p_match:q.mid})}catch(e){toast(L_().err[e.message]||L_().err.net);return}
   bsend(lobby,'ans',{mid:q.mid,to:q.from,from:acct.name,ok:true,hero:cfg.hero,rating:acct.rating||1000,o:outfitGot()?1:0,dv:DUEL_V});
   startDuel(q.mid,{name:q.from,hero:q.hero,rating:q.rating,o:q.o});
 }
-function declineInvite(){const q=incoming;incoming=null;clearInterval(invTimer);$('invite').hidden=true;if(q)bsend(lobby,'ans',{mid:q.mid,to:q.from,from:acct.name,ok:false})}
+function declineInvite(){const q=incoming;incoming=null;clearInterval(invTimer);alarmStop();$('invite').hidden=true;if(q)bsend(lobby,'ans',{mid:q.mid,to:q.from,from:acct.name,ok:false})}
 $('invYes').addEventListener('click',acceptInvite);$('invNo').addEventListener('click',declineInvite);
 function onAnswer(q){
   if(!q||!me(q.to)||!pendingInv||pendingInv.mid!==q.mid)return;

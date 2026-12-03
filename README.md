@@ -14,6 +14,9 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.15
+- **Coin arcs need a jump now:** the arched coin rows used to hang low enough to collect by just running (head height). They now start above head height and arc up to roughly a normal jump's height, on both maps. Flat coin rows on the ground stay as they were.
+
 ## What's new in v3.14
 - **Keller (Lager map):** sometimes a friendly monster holds a **golden key**. Grab it, and a bit later the old freight lift shows up. The player walks in, the doors close, a short ride down (EG ▸ K), and you come out in the **basement**: dark, rough concrete, wooden mezzanine with boxes, blue cases, Samsung towers, "MAC VIPER" cases, "Bitte immer das Licht im Keller ausmachen", flickering tube lights, cobwebs, dangling spiders and black silhouettes that stand in the back… and sometimes are gone. You see with your head lamp. Falling things are spiders down here. Like the hall: low ceiling, no double jump, everything clearable with one jump or a slide. After a while the stairs lead up to the light and you step out of the door under the outdoor staircase in the yard (+250 "Kellerkind"). Only the Keller is scary; the rest stays as it was.
 - **Surprise flight case:** rolling cases on wheels need one jump, but the ones that rattle can open and a monster jumps out ("BUH!"), so you need a double jump. Never in the hall or Keller.

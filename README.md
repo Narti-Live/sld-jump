@@ -14,6 +14,9 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.17
+- **Hochstapler takes longer per stage:** about 3–4× more height per stage (Keller 0–500 m, Lager to 1400 m, Hof to 2500 m, Messe to 3800 m, sky to 5400 m, then space). The difficulty ramps up more slowly to match.
+
 ## What's new in v3.16
 - **New mode: ⬆ Hochstapler (High Stacker).** A separate climbing game (button in the menu), inspired by Doodle Jump. The lift in the Keller is broken, so you bounce your way up: Keller (dark, spiders, silhouettes) → Lager hall → yard with the office tower → Messe with truss and lights → above Nuremberg → space. You jump automatically when you land. Steer by tilting the phone or tapping left/right (keyboard: ← → / A D). The screen wraps around at the sides.
   - Platforms: flight cases, wooden planks in the Keller, truss in the Messe, clouds in the sky. Moving pallets on a Hubwagen. Samsung boxes break when you land on them. Subwoofers on top are springs.

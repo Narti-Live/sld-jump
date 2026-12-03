@@ -1,4 +1,4 @@
-# SLD Jump v3.1
+# SLD Jump v3.2
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,10 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v3.2
+- **Forgot password? Only with the admin, in person.** On the login screen, "Forgot password?" lets a player enter their name and a new password. They get a 4-digit code, and the new password stays inactive. They show the code to Justinas in person, and only after he approves does the new password work (and the account is logged out on all devices). Nobody can reset someone else's account on their own.
+- **Admin screen (hidden):** tap the version label in the menu 5 times, or open the site with `#admin` at the end of the address. Enter the admin passphrase to see open requests (name, code, how long ago) with ✓ approve and ✕ reject. 5 wrong passphrases lock it for 15 minutes. Requests expire after 24 hours.
 
 ## What's new in v3.1
 - **Opening intro:** when you start from the menu (or the map changes), the screen is a closed flight case stenciled SLD | JUMP, with the map name on gaffer tape across the seam. The latches click, the doors swing open and tear the tape in half, the hall lights flicker on, then the 3-2-1 countdown starts. Quick retries on the same map skip it.
@@ -121,4 +125,8 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - Full setup: [`supabase-setup.sql`](supabase-setup.sql). Updates: [`supabase-update-2.sql`](supabase-update-2.sql) (duels), [`supabase-update-3.sql`](supabase-update-3.sql) (anti-cheat).
 - **Keep-alive + backup:** the workflow in `.github/workflows/keepalive-backup.yml` runs every day. It wakes the database so Supabase never pauses it. If the `BACKUP_PASSWORD` secret is set, it also saves an encrypted copy of everything to the `backups` branch and keeps the last 90 days.
 - **Reading a backup:** `openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in sld-backup-DATE.json.enc -out backup.json`, using your backup password.
-- **Resetting a password:** `update players set pass_hash = extensions.crypt('newpass', extensions.gen_salt('bf')) where lower(name) = lower('Berk');`
+- **Password resets (run [`supabase-update-4.sql`](supabase-update-4.sql) once):**
+  - Set your admin passphrase once in the SQL editor: `select sld_set_admin_pin('your own long secret passphrase');` (at least 10 characters; run it again to change it).
+  - Approve in the game: tap the version label 5 times (or add `#admin` to the address) → passphrase → ✓.
+  - Or approve in the SQL editor: `select sld_reset_approve('Berk', '4821');`
+  - Emergency (no request): `update players set pass_hash = extensions.crypt('newpass', extensions.gen_salt('bf')) where lower(name) = lower('Berk');`

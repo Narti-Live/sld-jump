@@ -249,6 +249,10 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
   .mode{min-height:44px;padding:5px 10px}.loc{min-height:40px;padding:6px 4px}
   .opts{margin-top:6px}.tog{min-height:32px;padding:6px 12px}
 }
+#reset .rcode{font:400 76px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.25em;color:var(--hi);background:#0e0f12;border-radius:10px;padding:12px 0 6px 18px;margin:10px 0;box-shadow:inset 0 0 0 2px #2b2f37}
+#rstat.ok{color:#3ddc84;font-weight:800}
+#admList li{grid-template-columns:1fr auto auto}#admList .ch.ok{background:#22a06b}#admList code{font:400 22px "Bebas Neue",sans-serif;letter-spacing:.12em;color:var(--hi)}
+label.fl{width:auto;height:auto;vertical-align:baseline}
 #tb i.lv{font-style:normal;color:#ffcf33;font-size:11px;letter-spacing:1px;margin-left:4px}
 
 /* ================= v2.11 crew theme: flight case, gaffer tape, backstage passes ================= */
@@ -400,7 +404,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v3.1</div>
+  <div class="ver">SLD Jump v3.2</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -411,7 +415,41 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
     <p class="err" id="aerr" role="alert"></p>
     <button class="btn" type="submit" id="asub"></button>
   </form>
-  <div class="links"><button class="lnk" id="aswap"></button><button class="lnk" id="aback" data-k="back"></button></div>
+  <div class="links"><button class="lnk" id="aswap"></button><button class="lnk" id="aforgot" data-k="forgot"></button><button class="lnk" id="aback" data-k="back"></button></div>
+</div>
+
+<div class="card" id="reset" hidden>
+  <h1 data-k="rsT"></h1>
+  <div id="rsForm">
+    <p class="note" id="rsInfo"></p>
+    <form id="rsF" novalidate>
+      <label class="fl"><span data-k="nameL"></span><input id="rname" autocomplete="username" maxlength="20" autocapitalize="words" spellcheck="false"></label>
+      <label class="fl"><span data-k="rsNew"></span><input id="rpass" type="password" autocomplete="new-password" maxlength="60"></label>
+      <label class="fl"><span data-k="rsNew2"></span><input id="rpass2" type="password" autocomplete="new-password" maxlength="60"></label>
+      <p class="err" id="rerr" role="alert"></p>
+      <button class="btn" type="submit" id="rsub" data-k="rsSend"></button>
+    </form>
+  </div>
+  <div id="rsWait" hidden>
+    <p id="rsGo"></p>
+    <div class="rcode" id="rcode"></div>
+    <p class="note" id="rstat" role="status"></p>
+    <div class="btns"><button class="btn" id="rlogin" data-k="login" hidden></button></div>
+    <div class="links"><button class="lnk" id="rnew" data-k="rsAgain"></button></div>
+  </div>
+  <div class="links"><button class="lnk" id="rback" data-k="back"></button></div>
+</div>
+
+<div class="card" id="admin" hidden>
+  <h1>Admin</h1>
+  <p class="note" data-k="admInfo"></p>
+  <form id="admF" novalidate>
+    <label class="fl"><span data-k="admPin"></span><input id="apin" type="password" autocomplete="off" maxlength="80"></label>
+    <p class="err" id="admErr" role="alert"></p>
+    <button class="btn" type="submit" data-k="admLoad"></button>
+  </form>
+  <ul class="plist" id="admList"></ul>
+  <div class="links"><button class="lnk" id="admBack" data-k="back"></button></div>
 </div>
 
 <div class="card" id="top" hidden>
@@ -523,7 +561,7 @@ const TX={
   tipT:'Tap = jump (twice = flip) · ⬇ = slide · hold ⛑ = helmet · find the hidden tricks',tipP:'<kbd>Space</kbd> jump · <kbd>↓</kbd> slide · hold <kbd>H</kbd> helmet · <kbd>P</kbd> pause · <kbd>M</kbd> music',
   coffee:'Coffee break?',resume:'Resume',menu:'Menu',again:'Again!',music:'Music',sound:'Sound',on:'on',off:'off',lang:'Deutsch',nameL:'NAME',passL:'PASSWORD',back:'Back',login:'Log in',register:'Create account',loginT:'Log in',registerT:'Register',
   swapReg:'No account yet? Register',swapLog:'Already registered? Log in',loggedAs:n=>`Playing as <b>${n}</b>`,logout:'Log out',acctBtn:'Log in / Register',
-  err:{name_taken:'That name is already taken.',bad_login:'Wrong name or password.',password_short:'Password needs at least 4 characters.',name_invalid:'Name: 2–20 letters, numbers, space, . _ -',net:'No connection. Try again.',too_fast:'Slow down a little.'},
+  forgot:'Forgot password?',rsT:'Password reset',rsNew:'New password',rsNew2:'New password again',rsSend:'Request reset',rsAgain:'Make a new request',admInfo:'Only for the admin. Approve a reset only when the person is standing in front of you.',admPin:'Admin passphrase',admLoad:'Show requests',err:{no_player:'There is no player with that name.',mismatch:'The two passwords don’t match.',admin_wrong:'Wrong passphrase.',admin_locked:'Too many wrong tries. Locked for 15 minutes.',admin_not_set:'No admin passphrase set yet (set it in Supabase).',not_found:'That request is no longer open.',name_taken:'That name is already taken.',bad_login:'Wrong name or password.',password_short:'Password needs at least 4 characters.',name_invalid:'Name: 2–20 letters, numbers, space, . _ -',net:'No connection. Try again.',too_fast:'Slow down a little.'},
   saved:b=>`Saved to the SLD Top 10 ✓ Your best: ${b}`,saving:'Saving…',notSaved:'Log in to get on the SLD Top 10.',queued:'No connection. Your score is saved and will be uploaded later.',
   lbEmpty:'No scores yet. Be the first!',allMaps:'All maps',mv:{pb:'Your best run ever. Keep that rhythm!',close:d=>`So close! Only ${d} points to your best.`,today:'Your best run today. You are getting better!',avg:n=>`${n}% better than your recent runs.`,warm:'Warm-up done. Most people get much better after a few runs.',tricks:n=>`Psst… ${n} hidden trick${n===1?'':'s'} still to find. They give extra points.`,
   tip:{slide:'Tip: tap ⬇ just before a truss or banner. One tap = one slide, holding makes it a bit longer.',helm:'Tip: when you see the blinking !, hold the helmet.',genie:'Tip: the Genie lift needs a double jump: tap twice.',truck:'Tip: jump ONTO the truck and run across the roof.',mon:'Tip: land on a monster’s head for bonus points.',jump:'Tip: it gets faster, so jump a little earlier.'}},trT:'WINTER SEASON TRICKS ❄',wouldRank:(s,r)=>`${s} points would be #${r} in the SLD Top 10!`,guestWhy:'Register to save your scores, get on the Top 10 and fight your colleagues.',regNow:'Register (10 seconds)',guestLine:'Free, just a name and a password. Saves your scores and unlocks duels.',unlock:(n,r)=>`${n} workdays in a row: ${r} unlocked!`,dayN:n=>`Day ${n} in a row. See you tomorrow!`,nextRw:(d,r)=>`${r} in ${d} more day${d===1?'':'s'} · weekends don’t count`,allRw:'All rewards unlocked. Legend.',playToday:n=>`One round today makes it ${n+1}`,rw:{gold:'Gold SLD letters',helmet:'Golden helmet',shoes:'Gold sneakers',trail:'Spark trail'},rejected:'This score was not accepted by the server.',noRun:'Not saved: the run started without a connection.',hSlide:'DUCKEN!',hHelm:'HELM AUF!',hGenie:'DOPPELSPRUNG!',tGenie:'Genie lift going up: jump twice to get over it, or stomp the technician',hTruck:'AUF DEN TRUCK!',tTruck:'Jump onto the SLD truck and run across the roof',tSlide:'Duck under it: tap ⬇ (or swipe down / ↓)',tHelm:'Something is falling: hold ⛑ (or H) to wear your helmet',lagerShort:'Lager',rivalsL:'DUEL RECORD AGAINST EVERYONE',recentL:'RECENT DUELS',noRivals:'No duels yet.',
@@ -548,7 +586,7 @@ const TX={
   tipT:'Tippen = springen (2× = Salto) · ⬇ = rutschen · ⛑ halten = Helm · finde die versteckten Tricks',tipP:'<kbd>Space</kbd> springen · <kbd>↓</kbd> rutschen · <kbd>H</kbd> halten = Helm · <kbd>P</kbd> Pause · <kbd>M</kbd> Musik',
   coffee:'Kurz Kaffee holen?',resume:'Weiter',menu:'Menü',again:'Nochmal!',music:'Musik',sound:'Sound',on:'an',off:'aus',lang:'English',nameL:'NAME',passL:'PASSWORT',back:'Zurück',login:'Einloggen',register:'Konto erstellen',loginT:'Einloggen',registerT:'Registrieren',
   swapReg:'Noch kein Konto? Registrieren',swapLog:'Schon registriert? Einloggen',loggedAs:n=>`Du spielst als <b>${n}</b>`,logout:'Ausloggen',acctBtn:'Einloggen / Registrieren',
-  err:{name_taken:'Der Name ist schon vergeben.',bad_login:'Name oder Passwort falsch.',password_short:'Passwort braucht mindestens 4 Zeichen.',name_invalid:'Name: 2–20 Buchstaben, Zahlen, Leerzeichen, . _ -',net:'Keine Verbindung. Nochmal versuchen.',too_fast:'Nicht so schnell.'},
+  forgot:'Passwort vergessen?',rsT:'Passwort zurücksetzen',rsNew:'Neues Passwort',rsNew2:'Neues Passwort nochmal',rsSend:'Zurücksetzen anfragen',rsAgain:'Neue Anfrage stellen',admInfo:'Nur für den Admin. Bestätige nur, wenn die Person persönlich vor dir steht.',admPin:'Admin-Passphrase',admLoad:'Anfragen zeigen',err:{no_player:'Diesen Spieler gibt es nicht.',mismatch:'Die zwei Passwörter sind nicht gleich.',admin_wrong:'Falsche Passphrase.',admin_locked:'Zu viele Fehlversuche. 15 Minuten gesperrt.',admin_not_set:'Noch keine Admin-Passphrase gesetzt (in Supabase setzen).',not_found:'Diese Anfrage ist nicht mehr offen.',name_taken:'Der Name ist schon vergeben.',bad_login:'Name oder Passwort falsch.',password_short:'Passwort braucht mindestens 4 Zeichen.',name_invalid:'Name: 2–20 Buchstaben, Zahlen, Leerzeichen, . _ -',net:'Keine Verbindung. Nochmal versuchen.',too_fast:'Nicht so schnell.'},
   saved:b=>`In der SLD Top 10 gespeichert ✓ Dein Rekord: ${b}`,saving:'Speichere…',notSaved:'Einloggen, um in die SLD Top 10 zu kommen.',queued:'Keine Verbindung. Dein Ergebnis ist gesichert und wird später hochgeladen.',
   lbEmpty:'Noch keine Punkte. Sei der Erste!',allMaps:'Alle Orte',mv:{pb:'Dein bester Lauf bisher. Behalte den Rhythmus!',close:d=>`So knapp! Nur ${d} Punkte bis zu deinem Rekord.`,today:'Dein bester Lauf heute. Du wirst besser!',avg:n=>`${n}% besser als deine letzten Läufe.`,warm:'Aufwärmen erledigt. Nach ein paar Runden wird fast jeder viel besser.',tricks:n=>`Psst… noch ${n} versteckte${n===1?'r':''} Trick${n===1?'':'s'} zu finden. Die geben Extrapunkte.`,
   tip:{slide:'Tipp: ⬇ kurz vor Traverse oder Banner tippen. Einmal tippen = einmal rutschen, halten = etwas länger.',helm:'Tipp: Wenn das blinkende ! kommt, Helm halten.',genie:'Tipp: Der Genie-Lift braucht einen Doppelsprung: zweimal tippen.',truck:'Tipp: AUF den Truck springen und übers Dach laufen.',mon:'Tipp: Auf den Kopf vom Monster springen gibt Bonuspunkte.',jump:'Tipp: Es wird schneller, also etwas früher springen.'}},trT:'WINTERSAISON-TRICKS ❄',wouldRank:(s,r)=>`${s} Punkte wären Platz ${r} in der SLD-Top-10!`,guestWhy:'Registrier dich, um deine Punkte zu speichern, in die Top 10 zu kommen und gegen Kollegen zu kämpfen.',regNow:'Registrieren (10 Sekunden)',guestLine:'Kostenlos, nur Name und Passwort. Speichert deine Punkte und schaltet Duelle frei.',unlock:(n,r)=>`${n} Arbeitstage in Folge: ${r} freigeschaltet!`,dayN:n=>`Tag ${n} in Folge. Bis morgen!`,nextRw:(d,r)=>`${r} in ${d} Tag${d===1?'':'en'} · Wochenenden zählen nicht`,allRw:'Alle Belohnungen freigeschaltet. Legende.',playToday:n=>`Eine Runde heute macht ${n+1} daraus`,rw:{gold:'Goldene SLD-Buchstaben',helmet:'Goldener Helm',shoes:'Goldene Sneaker',trail:'Funkenspur'},rejected:'Dieses Ergebnis wurde vom Server nicht akzeptiert.',noRun:'Nicht gespeichert: die Runde startete ohne Verbindung.',hSlide:'DUCKEN!',hHelm:'HELM AUF!',hGenie:'DOPPELSPRUNG!',tGenie:'Genie-Lift fährt hoch: zweimal springen oder den Techniker plätten',hTruck:'AUF DEN TRUCK!',tTruck:'Spring auf den SLD-Truck und lauf übers Dach',tSlide:'Drunter durch: ⬇ tippen (oder nach unten wischen / ↓)',tHelm:'Von oben kommt was: ⛑ halten (oder H) für den Helm',lagerShort:'Lager',rivalsL:'DUELL-BILANZ GEGEN ALLE',recentL:'LETZTE DUELLE',noRivals:'Noch keine Duelle.',
@@ -1939,7 +1977,7 @@ function showAuth(mode){
   authMode=mode;const T=L_();$('menu').hidden=true;$('auth').hidden=false;
   $('authT').textContent=mode==='login'?T.loginT:T.registerT;$('asub').textContent=mode==='login'?T.login:T.register;
   $('aswap').textContent=mode==='login'?T.swapReg:T.swapLog;$('apass').autocomplete=mode==='login'?'current-password':'new-password';
-  $('aerr').textContent='';setTimeout(()=>$('aname').focus(),50);
+  $('aerr').textContent='';$('aforgot').hidden=mode!=='login';setTimeout(()=>$('aname').focus(),50);
 }
 $('aswap').addEventListener('click',()=>showAuth(authMode==='login'?'register':'login'));
 $('aback').addEventListener('click',()=>{$('auth').hidden=true;showMenu()});
@@ -1955,6 +1993,53 @@ $('authF').addEventListener('submit',async e=>{
   }catch(err){$('aerr').textContent=T.err[err.message]||T.err.net}
   finally{$('asub').disabled=false}
 });
+
+// ======================================================================= password reset: only with the admin's OK, in person
+const ADMIN_NAME='Justinas';
+let rsTimer=null,admPin='',admTimer=null;
+function showReset(){const de=cfg.lang==='de';for(const id of['menu','auth'])$(id).hidden=true;$('reset').hidden=false;
+  $('rsInfo').textContent=de?`Neues Passwort eintragen. Es gilt erst, wenn ${ADMIN_NAME} dich persönlich bestätigt hat. So kann niemand fremde Konten übernehmen.`:`Enter a new password. It only works after ${ADMIN_NAME} has confirmed you in person, so nobody can take over someone else's account.`;
+  const pd=st.get('resetReq',null);if(pd&&Date.now()-pd.at<864e5)rsWait(pd);else{$('rsForm').hidden=false;$('rsWait').hidden=true;$('rname').value=$('aname').value||'';$('rerr').textContent='';$('rpass').value=$('rpass2').value=''}}
+function rsWait(pd){const de=cfg.lang==='de';$('rsForm').hidden=true;$('rsWait').hidden=false;$('rcode').textContent=pd.code;$('rlogin').hidden=true;$('rstat').className='note';
+  $('rsGo').textContent=de?`Geh persönlich zu ${ADMIN_NAME} und zeig ihm diesen Code. Erst wenn er bestätigt, dass du wirklich ${pd.name} bist, gilt dein neues Passwort.`:`Go to ${ADMIN_NAME} in person and show him this code. Your new password only works after he confirms you really are ${pd.name}.`;
+  $('rstat').textContent=de?'Wartet auf Bestätigung …':'Waiting for approval …';rsPoll(pd)}
+async function rsPoll(pd){clearTimeout(rsTimer);if($('reset').hidden)return;const de=cfg.lang==='de';
+  try{const v=await rpc('sld_reset_status',{p_name:pd.name,p_code:pd.code});
+    if(v==='approved'){st.set('resetReq',null);$('rstat').textContent=de?'✓ Bestätigt! Du kannst dich jetzt mit deinem neuen Passwort einloggen.':'✓ Approved! Log in with your new password now.';$('rstat').className='note ok';$('rlogin').hidden=false;sfx('level');return}
+    if(v!=='pending'){st.set('resetReq',null);$('rstat').textContent=de?'Diese Anfrage gilt nicht mehr. Stell bei Bedarf eine neue.':'This request is no longer valid. Make a new one if you need to.';return}
+  }catch(e){$('rstat').textContent=L_().err.net}
+  rsTimer=setTimeout(()=>rsPoll(pd),5000)}
+$('aforgot').addEventListener('click',()=>{sfx('click');showReset()});
+$('rback').addEventListener('click',()=>{clearTimeout(rsTimer);$('reset').hidden=true;showAuth('login')});
+$('rnew').addEventListener('click',()=>{st.set('resetReq',null);clearTimeout(rsTimer);showReset()});
+$('rlogin').addEventListener('click',()=>{const pd=$('rcode').dataset.n;$('reset').hidden=true;showAuth('login')});
+$('rsF').addEventListener('submit',async e=>{
+  e.preventDefault();const T=L_(),name=$('rname').value.trim(),p1=$('rpass').value,p2=$('rpass2').value;
+  if(!/^[A-Za-z0-9ÄÖÜäöüß _.\-]{2,20}$/.test(name)){$('rerr').textContent=T.err.name_invalid;return}
+  if(p1.length<4){$('rerr').textContent=T.err.password_short;return}
+  if(p1!==p2){$('rerr').textContent=T.err.mismatch;return}
+  $('rsub').disabled=true;$('rerr').textContent='';
+  try{const r=await rpc('sld_reset_request',{p_name:name,p_pass:p1});const pd={name:r.name,code:r.code,at:Date.now()};st.set('resetReq',pd);$('rpass').value=$('rpass2').value='';$('aname').value=r.name;sfx('click');rsWait(pd)}
+  catch(err){$('rerr').textContent=T.err[err.message]||T.err.net}finally{$('rsub').disabled=false}
+});
+// hidden admin screen: tap the version label 5 times (or open the page with #admin)
+function showAdmin(){for(const id of['menu','auth','reset','over','top','news'])$(id).hidden=true;$('admin').hidden=false;$('admErr').textContent='';$('admList').innerHTML='';if(admPin)admLoad();else setTimeout(()=>$('apin').focus(),50)}
+async function admLoad(){clearTimeout(admTimer);if($('admin').hidden)return;const T=L_(),de=cfg.lang==='de';
+  try{const r=await rpc('sld_admin_resets',{p_pin:admPin});if(r.error){admPin='';$('admErr').textContent=T.err[r.error]||r.error;$('admList').innerHTML='';return}
+    $('admErr').textContent='';$('apin').value='';
+    $('admList').innerHTML=r.list.length?r.list.map(x=>{const m=Math.max(0,Math.round((Date.now()-new Date(x.at))/60000));return`<li><span><b>${esc(x.name)}</b><small>${de?'Code':'code'} <code>${esc(x.code)}</code> · ${de?`vor ${m} min`:`${m} min ago`}</small></span><button class="ch ok" data-a="1" data-i="${x.id}" data-n="${esc(x.name)}" data-c="${esc(x.code)}">✓</button><button class="ch" data-a="0" data-i="${x.id}" data-n="${esc(x.name)}" data-c="${esc(x.code)}">✕</button></li>`}).join(''):`<li class="empty">${de?'Keine offenen Anfragen.':'No open requests.'}</li>`;
+  }catch(e){$('admErr').textContent=T.err[e.message]||T.err.net;if(e.message==='admin_locked'||e.message==='admin_not_set')admPin='';return}
+  admTimer=setTimeout(admLoad,6000)}
+$('admF').addEventListener('submit',e=>{e.preventDefault();admPin=$('apin').value;if(admPin.length<10){$('admErr').textContent=L_().err.admin_wrong;admPin='';return}admLoad()});
+$('admList').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const de=cfg.lang==='de',ok=b.dataset.a==='1',n=b.dataset.n,c=b.dataset.c;
+  if(ok&&!confirm(de?`Steht wirklich ${n} persönlich vor dir und zeigt den Code ${c}?`:`Is ${n} really standing in front of you, showing code ${c}?`))return;
+  if(!ok&&!confirm(de?`Anfrage von ${n} ablehnen?`:`Reject the request from ${n}?`))return;
+  try{const r=await rpc('sld_admin_decide',{p_pin:admPin,p_id:+b.dataset.i,p_ok:ok});if(r.error){$('admErr').textContent=L_().err[r.error]||r.error;if(r.error==='admin_wrong')admPin=''}else{toast(ok?(de?`✓ ${n}: neues Passwort aktiv.`:`✓ ${n}: new password is active.`):(de?`Anfrage von ${n} abgelehnt.`:`Request from ${n} rejected.`),3000);sfx(ok?'level':'click')}}
+  catch(err){$('admErr').textContent=L_().err[err.message]||L_().err.net}
+  admLoad()});
+$('admBack').addEventListener('click',()=>{clearTimeout(admTimer);admPin='';$('admin').hidden=true;showMenu()});
+{let taps=0,tt=0;document.addEventListener('click',e=>{if(!e.target.closest('#menu .ver'))return;const n=performance.now();taps=n-tt<700?taps+1:1;tt=n;if(taps>=5){taps=0;showAdmin()}})}
+if(location.hash==='#admin')setTimeout(showAdmin,300);
 let topTab='solo';
 async function showTop(from,tab){
   if(tab)topTab=tab;const T=L_();for(const id of['menu','over','auth','news','lobby','profile','duelres'])$(id).hidden=true;$('top').hidden=false;if(from)$('top').dataset.from=from;

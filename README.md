@@ -14,6 +14,13 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.11
+- **Inside the Lager:** on the Lager map the run now goes through the hall every now and then (about 30% of the distance). You run in through an open roller door and out again. Inside: concrete ceiling with tube lights and pipes, orange/blue racks full of flight cases, Euroboxes and speakers, the "VIDEO · LICHT · KABEL" signs, frosted windows with the rust-red columns, the desk corner with whiteboard and cable reels, and tape lines on the floor.
+- Same difficulty: obstacles keep their exact size and hitbox, only the look changes inside (cone → fire extinguisher, box → Eurobox, pallet → platform cart). Indoor death lines to match. No rain or snow inside, and the lights stay on at night.
+
+### Ideas for later
+- Office building interior (lobby with the stairs, floor sign EG–4: Empfang/Werkstatt, Einkauf/Buchhaltung, Geschäftsführung, Projektmanagement, Programmierung) as a possible future map or section.
+
 ## What's new in v3.10
 - **Lager map, rebuilt from the new yard photos.** Scenery now cycles through 5 zones: warehouse → office tower (black 5-floor building at Schnieglinger Str. 166 with white windows, entrance ramp, mailboxes, bins, black SUV) → back yard (stairs, beer bench, pallets) → container yard (containers 1/2/3 with cable drums, skip, parked SLD truck, GB garages, smokers' table) → blue hall with the vans.
 - A red/white regional train passes on the railway behind the yard now and then.

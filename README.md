@@ -14,6 +14,15 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.16
+- **New mode: ⬆ Hochstapler (High Stacker).** A separate climbing game (button in the menu), inspired by Doodle Jump. The lift in the Keller is broken, so you bounce your way up: Keller (dark, spiders, silhouettes) → Lager hall → yard with the office tower → Messe with truss and lights → above Nuremberg → space. You jump automatically when you land. Steer by tilting the phone or tapping left/right (keyboard: ← → / A D). The screen wraps around at the sides.
+  - Platforms: flight cases, wooden planks in the Keller, truss in the Messe, clouds in the sky. Moving pallets on a Hubwagen. Samsung boxes break when you land on them. Subwoofers on top are springs.
+  - Pick-ups: SLD coins, the Döner rocket, and a drone taxi that lifts you. Monsters and spiders: jump on them from above or avoid them.
+  - Score = height + coins + monsters. A yellow "REKORD" line marks your best height. High Stacker records are saved on your device only, so the runner Top 10 stays fair.
+- **Both maps are equally hard now:** the Lager uses the same obstacle size classes as the Messe (only the look differs) and the same spacing, also inside the hall.
+- **Keller:** a Lager run now sometimes (about 30%) **starts in the basement** and you find the stairs out. The golden-key monster is gone.
+- **Lager is the default map** if you haven't picked one.
+
 ## What's new in v3.15
 - **Coin arcs need a jump now:** the arched coin rows used to hang low enough to collect by just running (head height). They now start above head height and arc up to roughly a normal jump's height, on both maps. Flat coin rows on the ground stay as they were.
 

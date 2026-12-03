@@ -273,6 +273,12 @@ label.fl{width:auto;height:auto;vertical-align:baseline}
 #invite.ringing{animation:ring .5s ease-in-out infinite alternate}@keyframes ring{from{box-shadow:0 0 0 0 rgba(255,80,60,.0)}to{box-shadow:0 0 0 10px rgba(255,80,60,.55)}}
 #lobby .ch.co{background:#2f8ff0;margin-right:6px}#lobby .ch.co:disabled{background:#3a3f48}.coopl{font:700 14px Barlow,sans-serif;color:#2f8ff0;margin:4px 0 0;text-align:center}
 .climbb{background:linear-gradient(180deg,#5fb4ff,#2f6fd0);box-shadow:0 6px 0 #1d4a94,0 12px 20px rgba(0,0,0,.4);margin-left:6px;display:inline-flex;flex-direction:column;align-items:center;line-height:1}.climbb small{display:block;font:700 11px Barlow,sans-serif;letter-spacing:0;opacity:.9;margin-top:3px;text-transform:none}
+/* menu: three equal action buttons, LET'S GO is the main one */
+#menu>#go,#menu>#duelb,#menu>#climbb{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,360px);min-height:76px;margin:10px auto 0;padding:10px 16px 8px;box-sizing:border-box;font-size:30px;line-height:1}
+#menu>#duelb[hidden]{display:none}
+#menu>#go{margin-top:14px;background:linear-gradient(180deg,#ffe066,#f5b800);color:#14161a;text-shadow:none;box-shadow:0 6px 0 #a87a00,0 0 0 3px rgba(255,210,58,.35),0 14px 26px rgba(245,184,0,.35)}
+#menu>#climbb{background:linear-gradient(180deg,#9b7bff,#6243d6);box-shadow:0 6px 0 #3f2a99,0 12px 20px rgba(0,0,0,.4)}
+#menu>#climbb small{font-size:11px;margin-top:4px}
 #pwa{z-index:8}
 .oldv{font:700 11px Barlow,sans-serif;color:#ff9a6b;white-space:nowrap}
 .inst{appearance:none;display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;padding:8px 14px 6px;border:1px dashed #4a505a;border-radius:10px;background:rgba(61,139,255,.08);color:#cfe0ff;font:400 17px "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;cursor:pointer}
@@ -434,7 +440,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v3.17</div>
+  <div class="ver">SLD Jump v3.18</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -2821,7 +2827,7 @@ function joinLobby(){
   ch.subscribe(st=>{if(st==='SUBSCRIBED')track()});
 }
 function leaveLobby(){if(lobby){try{lobby.untrack&&lobby.untrack();lobby.unsubscribe()}catch(e){}lobby=null;online={};renderOnline()}}
-const APP_V='3.17',DUEL_V=4;
+const APP_V='3.18',DUEL_V=4;
 function track(){if(lobby&&acct)try{lobby.track({name:acct.name,hero:cfg.hero,rating:acct.rating||1000,st:myStatus,dv:DUEL_V,v:APP_V})}catch(e){}}
 function setStatus(x){if(myStatus!==x){myStatus=x;track()}}
 function others_(){return Object.values(online).filter(o=>!me(o.name)).sort((a,b)=>(a.st==='menu'?0:1)-(b.st==='menu'?0:1)||b.rating-a.rating)}

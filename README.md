@@ -14,6 +14,9 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.18
+- **Menu buttons:** LET'S GO, DUEL and HOCHSTAPLER are now the same size. LET'S GO is the main button (SLD yellow, gently pulsing), Duel stays orange, Hochstapler is purple.
+
 ## What's new in v3.17
 - **Hochstapler takes longer per stage:** about 3–4× more height per stage (Keller 0–500 m, Lager to 1400 m, Hof to 2500 m, Messe to 3800 m, sky to 5400 m, then space). The difficulty ramps up more slowly to match.
 

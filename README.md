@@ -14,6 +14,11 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.10
+- **Lager map, rebuilt from the new yard photos.** Scenery now cycles through 5 zones: warehouse → office tower (black 5-floor building at Schnieglinger Str. 166 with white windows, entrance ramp, mailboxes, bins, black SUV) → back yard (stairs, beer bench, pallets) → container yard (containers 1/2/3 with cable drums, skip, parked SLD truck, GB garages, smokers' table) → blue hall with the vans.
+- A red/white regional train passes on the railway behind the yard now and then.
+- Winter trees, a church spire behind the fence, lit office windows at night.
+
 ## What's new in v3.9
 - **Safe auto-update:** when a new version is out, players see a small "Update ready · installs after this round" note. The reload only happens on the menu, or right before the next run when tapping Start/Again, never during a run, duel, pause or the score screen. After reloading, a "✓ Updated to vX" note confirms it.
 

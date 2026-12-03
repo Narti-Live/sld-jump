@@ -1,4 +1,4 @@
-# SLD Jump v3.0
+# SLD Jump v3.1
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,9 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v3.1
+- **Opening intro:** when you start from the menu (or the map changes), the screen is a closed flight case stenciled SLD | JUMP, with the map name on gaffer tape across the seam. The latches click, the doors swing open and tear the tape in half, the hall lights flicker on, then the 3-2-1 countdown starts. Quick retries on the same map skip it.
 
 ## What's new in v3.0
 - **New look, made for the crew:** menus are dark flight-case panels with metal corners. The logo is a white gaffer-tape label. You pick your runner from backstage passes (the chosen one gets ALL ACCESS) and the location from road-case labels. Buttons are chunky hardware buttons, toggles look like mixing-desk buttons with LEDs, and mission bars have hazard stripes.

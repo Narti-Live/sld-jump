@@ -400,7 +400,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v3.0</div>
+  <div class="ver">SLD Jump v3.1</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -1184,6 +1184,43 @@ function fxDraw(){for(const r of fxr){r.t+=1/60;const f=r.t/.35;ctx.strokeStyle=
 function flyDraw(){if(!flyers.length)return;const T=scoreTarget();for(const f of flyers){const q=Math.min(1,(t-f.t0)/.55),e=q*q*(3-2*q),cx=f.x+(T.x-f.x)*.15,cy=Math.min(f.y,T.y)-110*u,x=(1-e)*(1-e)*f.x+2*(1-e)*e*cx+e*e*T.x,y=(1-e)*(1-e)*f.y+2*(1-e)*e*cy+e*e*T.y;
     ctx.save();ctx.translate(x,y);ctx.scale(1-q*.45,1-q*.45);ell(0,0,10*u,10*u,'#c88a12');ell(0,-1*u,8.6*u,8.6*u,'#ffcf33');ctx.restore()}
   for(let i=flyers.length-1;i>=0;i--)if(t-flyers[i].t0>=.55){flyers.splice(i,1);bumpScore()}}
+
+// ---------------------------------------------------------------- intro: the flight case opens and the world appears
+const INTRO_D=1.4;let introLoc='',fromMenu=true;
+const eOutBack=x=>{const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function introUpd(dt){run.introE=(run.introE||0)+dt;const e=run.introE;
+  if(e>.12&&!run.iS1){run.iS1=1;sfx('click');setTimeout(()=>sfx('click'),90)}
+  if(e>.42&&!run.iS2){run.iS2=1;sfx('case');sfx('whoosh');shake=Math.max(shake,.12)}
+  if(e>1.05&&!run.iS3){run.iS3=1;sfx('thud');shake=Math.max(shake,.1)}
+  if(e>=INTRO_D){run.introT=0}}
+function caseDoor(sd,w,h){
+  const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#202227');g.addColorStop(1,'#141519');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='rgba(255,255,255,.03)';ctx.lineWidth=3;ctx.beginPath();for(let x=-h;x<w;x+=16){ctx.moveTo(x,0);ctx.lineTo(x+h,h)}ctx.stroke();
+  const ie=sd<0?w-16*u:0,mg=ctx.createLinearGradient(ie,0,ie+16*u,0);mg.addColorStop(0,'#8d949e');mg.addColorStop(.5,'#e2e6eb');mg.addColorStop(1,'#7c838d');
+  ctx.fillStyle=mg;ctx.fillRect(ie,0,16*u,h);ctx.fillStyle='#b9bfc7';ctx.fillRect(0,0,w,10*u);ctx.fillRect(0,h-10*u,w,10*u);
+  for(let y=40*u;y<h-30*u;y+=64*u)ell(ie+8*u,y,3*u,3*u,'#5d646d');
+  // hazard stripe
+  ctx.save();ctx.beginPath();ctx.rect(0,h-46*u,w,24*u);ctx.clip();ctx.fillStyle='#ffd23a';ctx.fillRect(0,h-46*u,w,24*u);ctx.fillStyle='#16181c';for(let x=-40*u;x<w+40*u;x+=28*u){ctx.beginPath();ctx.moveTo(x,h-22*u);ctx.lineTo(x+14*u,h-22*u);ctx.lineTo(x+38*u,h-46*u);ctx.lineTo(x+24*u,h-46*u);ctx.fill()}ctx.restore();
+  // stencil
+  ctx.save();ctx.font=`400 ${Math.round(Math.min(w*.42,150*u))}px "Bebas Neue",Impact,sans-serif`;ctx.textBaseline='middle';ctx.textAlign=sd<0?'right':'left';ctx.fillStyle='rgba(235,238,242,.16)';
+  ctx.fillText(sd<0?'SLD':'JUMP',sd<0?w-40*u:40*u,h*.5+Math.min(w*.42,150*u)*.75+60*u);ctx.restore();
+  // latch
+  const lx=sd<0?w-16*u-34*u:16*u,ly=h*.5-150*u;ctx.fillStyle='#9aa1ab';rr(lx,ly,34*u,58*u,6*u);ctx.fill();ctx.fillStyle='#5d646d';rr(lx+8*u,ly+10*u,18*u,38*u,4*u);ctx.fill();ell(lx+17*u,ly+29*u,4*u,4*u,'#cfd4da');
+  ctx.fillStyle='#9aa1ab';const ly2=h*.5+150*u-58*u;rr(lx,ly2,34*u,58*u,6*u);ctx.fill();ctx.fillStyle='#5d646d';rr(lx+8*u,ly2+10*u,18*u,38*u,4*u);ctx.fill();
+}
+function drawIntro(){
+  if(!run||!(run.introT>0))return;const e=run.introE||0,half=W/2,op=e<.42?0:eOutBack((x=>x*x*(3-2*x))(clamp((e-.42)/.78,0,1))),dx=op*(half+70*u),lit=clamp((e-.6)/.55,0,1);
+  const fl=e>.75&&e<1.02&&Math.floor(e*30)%3===0;
+  ctx.fillStyle=`rgba(4,6,12,${fl?.55:.8*(1-lit)})`;ctx.fillRect(0,0,W,H);
+  const de=cfg.lang==='de',name=env.loc==='lager'?(de?'SLD LAGER':'SLD WAREHOUSE'):'MESSE NÜRNBERG',fs=Math.min(64*u,W*.09);
+  ctx.font=`400 ${Math.round(fs)}px "Bebas Neue",Impact,sans-serif`;const tw=ctx.measureText(name).width+50*u,th=fs*1.15,shk=e<.42?Math.sin(e*60)*(e>.12?2*u:0):0;
+  for(const sd of[-1,1]){ctx.save();const x0=sd<0?-dx:half+dx;ctx.translate(x0+shk*sd,0);ctx.beginPath();ctx.rect(0,0,half,H);ctx.clip();caseDoor(sd,half,H);
+    // gaffer tape label across the seam (tears apart)
+    const lx=sd<0?half-tw/2:-tw/2,ly=H*.5-th/2;ctx.save();ctx.translate(sd<0?half:0,H*.5);ctx.rotate(-.025+sd*op*.06);ctx.translate(-(sd<0?half:0),-H*.5);
+    ctx.fillStyle='#efeee9';ctx.beginPath();ctx.moveTo(lx,ly+3*u);ctx.lineTo(lx+tw*.3,ly);ctx.lineTo(lx+tw,ly+2*u);ctx.lineTo(lx+tw-2*u,ly+th);ctx.lineTo(lx+tw*.6,ly+th-3*u);ctx.lineTo(lx+2*u,ly+th);ctx.fill();
+    ctx.fillStyle='#16181c';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(name,lx+tw/2,ly+th/2+3*u);ctx.restore();
+    ctx.restore()}
+}
 // ---------------------------------------------------------------- hazard outline (draw hazards offscreen, add a thin dark rim)
 let OUTLINE=true,OC=null,OT=null,olSlow=0,olLast=0;
 function olBegin(){
@@ -2651,7 +2688,7 @@ function fightKey(e,down){const k=FKEYS[e.code];if(e.code==='KeyF'&&down){toggle
 $('fquit').addEventListener('click',()=>{const F=fight;if(!F||F.ended)return;if(F.pt-F.quitT<3){fightFinish(false)}else{F.quitT=F.pt;toast(L_().giveUp,3000)}});
 
 // ======================================================================= flow / UI
-function showMenu(){
+function showMenu(){fromMenu=true;
   state='menu';paused=false;run=null;ents=[];floats=[];
   env.loc=cfg.loc==='random'?'messe':cfg.loc;
   for(const id of['over','pause','hud','auth','top','news','lobby','profile','duelres','dh'])$(id).hidden=true;$('menu').hidden=false;setStatus('menu');renderDuelBtn();cv.classList.remove('playing');
@@ -2660,7 +2697,7 @@ function showMenu(){
   syncUI();renderMissions();loadTop();renderWx();
 }
 function startRun(){
-  aInit();newRun();state='count';paused=false;
+  aInit();newRun();state='count';paused=false;if(!run.duel&&(introLoc!==env.loc||!$('menu').hidden||fromMenu)){run.introT=1;run.introE=0;introLoc=env.loc}fromMenu=false;
   for(const id of['over','pause','menu','auth','top'])$(id).hidden=true;$('hud').hidden=false;
   for(const id of['news','lobby','profile','invite','duelres'])$(id).hidden=true;
   $('tm').hidden=!run.M.timer;$('lv').hidden=!run.M.lives;$('bs').textContent=bests[run.mode]||0;
@@ -2725,7 +2762,7 @@ function update(dt){
   let spd=0;if(parts.length>380)parts.splice(0,parts.length-380);
   if(state==='menu'){spd=170*u;p.y=0;p.ground=true}
   else if(state==='won'){}
-  else if(state==='count'){if(run.duel)duelTick(dt);run.countT-=dt;const c=Math.ceil(run.countT/.8);if(c!==run.lastCount&&c>0){run.lastCount=c;sfx('tick')}if(run.countT<=0){state='play';sfx('go')}}
+  else if(state==='count'){if(run.duel)duelTick(dt);if(run.introT>0)introUpd(dt);else{run.countT-=dt;const c=Math.ceil(run.countT/.8);if(c!==run.lastCount&&c>0){run.lastCount=c;sfx('tick')}if(run.countT<=0){state='play';sfx('go')}}}
   else if(state==='play'){
     const M=run.M;run.playT+=dt;
     spd=(M.base+(M.max-M.base)*(1-Math.exp(-run.playT/M.ramp)))*u;if(run.power>0)spd*=1.12;if(run.stun>0)spd*=.55;run.speed=spd;
@@ -2812,7 +2849,7 @@ function render(){
   ctx.restore();
   // overlays
   if(run){
-    if(state==='count'){const c=Math.ceil(run.countT/.8),fr=(run.countT/.8)%1;txt(c>0?String(c):'LOS!',W/2,H*.36,(90+40*fr)*u,'#ffe14d','#14161a')}
+    if(state==='count'&&!(run.introT>0)){const c=Math.ceil(run.countT/.8),fr=(run.countT/.8)%1;txt(c>0?String(c):'LOS!',W/2,H*.36,(90+40*fr)*u,'#ffe14d','#14161a')}
     if(state==='play'&&run.playT<1.2)txt('LOS!',W/2,H*.36,(130-run.playT*40)*u,`rgba(255,225,77,${1-run.playT/1.2})`,`rgba(20,22,27,${1-run.playT/1.2})`);
     const b=run.banners[0];if(b&&state==='play'){b.t-=1/60;const a=Math.min(1,b.t*2),sc=1+Math.max(0,b.t-1.6)*2;ctx.save();ctx.globalAlpha=a;txt(b.s,W/2,H*.28,40*u*sc,'#ffe14d','#14161a',-.05);ctx.restore();if(b.t<=0)run.banners.shift()}
     if(run.power>0&&state==='play'){const bw=170*u,bx=W/2-bw/2,by=Math.max(64,H*.12);ctx.fillStyle='rgba(20,22,27,.8)';rr(bx-4,by-4,bw+8,22*u+8,12*u);ctx.fill();ctx.fillStyle=run.power<1.5&&Math.floor(t*8)%2?'#fff3b0':'#ffcf33';rr(bx,by,bw*clamp(run.power/6,0,1),22*u,10*u);ctx.fill();txt('DÖNER-POWER',W/2,by+11*u,14*u,'#14161a',null)}
@@ -2823,7 +2860,7 @@ function render(){
     }
   }
   if(run&&run.duel&&duel&&duel.myEmo&&duel.myEmo.t>0){duel.myEmo.t-=1/60;bubble(EMO[duel.myEmo.i],PX()+30*u,GY-p.y-260*K(),u*.75,1)}
-  flyDraw();
+  flyDraw();drawIntro();
   if(flash>0){ctx.fillStyle=`rgba(255,255,255,${flash*.6})`;ctx.fillRect(0,0,W,H)}
 }
 

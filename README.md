@@ -1,4 +1,4 @@
-# SLD Jump v2.9
+# SLD Jump v2.10
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,10 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v2.10
+- **Harder daily missions** (they add up over the whole day): e.g. eat 20–30 döner, 20–30 flips, 2,000–6,000 points in one run, 3–8 km, 15–40 stomps.
+- **More variety:** 19 mission types, 3 picked each day: coins, döner, stomps, distance, flips, runs, score, score at the Lager or the Messe, slide under trusses, land on platforms, helmet blocks, Döner-Power smashes, tricks, Genie stomps, truck runs, seconds without a hit, minutes played and duel wins.
 
 ## What's new in v2.9
 - **New event-tech obstacles:** subwoofer (you can land on it), monitor wedge, lighting stand with colored PARs, and a moving head with a sweeping beam. The light beams glow more at night.

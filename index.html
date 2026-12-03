@@ -290,7 +290,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v2.9</div>
+  <div class="ver">SLD Jump v2.10</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -1439,10 +1439,10 @@ function playerUpdate(dt){
     let g=(p.hold&&p.vy>0)?2100*u:3000*u;if(p.down)g=7000*u;else if(p.hold&&Math.abs(p.vy)<150*u)g*=.6;
     p.vy-=g*dt;if(!p.down&&p.vy<-2000*u)p.vy=-2000*u;p.y+=p.vy*dt;
     if(p.y<=fl&&p.vy<=0){if(run){if(p.down)run.diveLand=run.playT;run.airStomps=0;if(!floorE||floorE.t!=='truck')run.truckAir=0;
-        if(floorE&&floorE.t!=='truck'){const e=floorE;e.landed=1;if(run.lastPlat!==e){run.lastPlat=e;run.platChain=(run.platChain||0)+1;if(run.platChain===3)trick('parkour')}
+        if(floorE&&floorE.t!=='truck'){const e=floorE;e.landed=1;if(run.lastPlat!==e){run.lastPlat=e;run.stats.plat=(run.stats.plat||0)+1;run.platChain=(run.platChain||0)+1;if(run.platChain===3)trick('parkour')}
           const seen=st.get('hints',{});if(!seen.plat&&!run.duel){seen.plat=1;st.set('hints',seen);toast(cfg.lang==='de'?'Paletten, Kartons und Cases: oben drauf landen ist sicher. Nur nicht dagegen laufen!':'Pallets, boxes and cases: landing on top is safe. Just don’t run into them!',4200)}}
         else{run.platChain=0;run.lastPlat=null}}p.y=fl;p.vy=0;p.ground=true;p.jumps=0;p.spinT=0;p.squash=1;dust(5);sfx('land');
-      if(fl>0&&run&&!run.truckBonus&&floorE&&floorE.t==='truck'){run.truckBonus=1;addPts(25,PX(),GY-p.y-240*K(),cfg.lang==='de'?'Truck-Surfer':'Truck surfer')}}
+      if(fl>0&&run&&!run.truckBonus&&floorE&&floorE.t==='truck'){run.truckBonus=1;run.stats.truck=(run.stats.truck||0)+1;addPts(25,PX(),GY-p.y-240*K(),cfg.lang==='de'?'Truck-Surfer':'Truck surfer')}}
   }
   if(p.ground&&fl===0&&p.y>0)p.y=0;
   p.squash=Math.max(0,p.squash-dt*6);p.stretch=Math.max(0,(p.stretch||0)-dt*5);
@@ -1543,7 +1543,7 @@ function collide(){
         if(over){if(e.reach==null)e.reach=run.playT;if(!p.slide)e.noSlide=1}
         else{if(p.ground&&floorE===e)e.landed=1;const cl=p.y-e.h;if(cl>0&&cl<16*u)e.close=1;if(p.spinT&&cl>0)e.flip=1;if(cl>0&&run.truckAir)e.tj=1}}
       else if(!e.done&&e.x+e.w<pb[0]){e.done=1;
-        if(over){if(!e.noSlide&&p.slide&&e.reach!=null&&p.slideT0>e.reach-.22)trick('pslide');if(WX.k==='snow'&&WX.real&&!run.snowA){run.snowA=1;trick('snowslide')}}
+        if(over){if(!e.noSlide)run.stats.under=(run.stats.under||0)+1;if(!e.noSlide&&p.slide&&e.reach!=null&&p.slideT0>e.reach-.22)trick('pslide');if(WX.k==='snow'&&WX.real&&!run.snowA){run.snowA=1;trick('snowslide')}}
         else if(!e.landed){if(e.tj)trick('tjump');else if(e.flip)trick('flip');else if(e.close)trick('near')}}
     }
     if(e.t==='ob'){if(!(PLAT[e.k]&&p.y>=e.h-15*u)&&OBS[e.k].hb(e).some(r=>overlap(pb,r)))touchBad(e,e.k)}
@@ -1555,7 +1555,7 @@ function collide(){
     else if(e.t==='truck'){const c=e.x+TRK.cab*u,parts2=[[e.x+4*u,c,TRK.cabH*u],[c,e.x+e.w-4*u,TRK.boxH*u]];
       for(const[a,b2,tp]of parts2){if(pb[2]>a&&pb[0]<b2&&p.y<tp-16*u&&pb[1]<GY-6*u){touchBad(e,'truck');break}}}
     else if(e.t==='genie'){const py=GY-e.plat,ek=u*.55,enemy=[e.x-24*u,py-22*u-130*ek,e.x+24*u,py-22*u],rig=[[e.x-12*u,py,e.x+12*u,GY],[e.x-50*u,py-24*u,e.x+50*u,py+7*u],[e.x-46*u,GY-26*u,e.x+46*u,GY]];
-      if(!e.dead&&overlap(pb,enemy)){if(p.vy<0&&pb[3]<enemy[1]+26*u){e.dead=1;run.stats.stomp++;addPts(40,e.x,enemy[1],'Genie-Stomp');run.airStomps=(run.airStomps||0)+1;if(run.airStomps===2)trick('dstomp',e.x,enemy[1]);p.vy=860*u;p.jumps=1;p.ground=false;sfx('stomp');puff(e.x,enemy[1],12,1)}else touchBad(e,'genie')}
+      if(!e.dead&&overlap(pb,enemy)){if(p.vy<0&&pb[3]<enemy[1]+26*u){e.dead=1;run.stats.stomp++;run.stats.gstomp=(run.stats.gstomp||0)+1;addPts(40,e.x,enemy[1],'Genie-Stomp');run.airStomps=(run.airStomps||0)+1;if(run.airStomps===2)trick('dstomp',e.x,enemy[1]);p.vy=860*u;p.jumps=1;p.ground=false;sfx('stomp');puff(e.x,enemy[1],12,1)}else touchBad(e,'genie')}
       else if(rig.some(r=>overlap(pb,r)))touchBad(e,'genie')}
     else if(e.t==='coin'||e.t==='doner'){const ey=GY-e.h,rr2=(e.t==='doner'?32:22)*u;if(e.x+rr2>pb[0]&&e.x-rr2<pb[2]&&ey+rr2>pb[1]&&ey-rr2<pb[3])collect(e)}
     else if(e.t==='mon'&&!e.dead&&!e.fed){
@@ -1598,7 +1598,7 @@ function helmBlock(e){
 function touchBad(e,cause){
   if(run.power>0){smash(e,e.t==='mon'?25:15);return}
   if(run.inv>0)return;
-  smash(e,0);run.combo=0;run.mult=1;run.lastHit=run.playT;sfx('hit');shake=.4;flash=.35;
+  smash(e,0);run.combo=0;run.mult=1;run.cleanBest=Math.max(run.cleanBest||0,run.playT-(run.lastHit||0));run.lastHit=run.playT;sfx('hit');shake=.4;flash=.35;
   {const src=e.src||(e.t==='mon'?e:null);if(src&&!src.dead){src.laugh=1.4;emote(src,'haha',1.4)}}
   if(run.duel&&e.atk&&duel){duel.ht++;dsend('hit',{})}
   if(run.M.timer){run.timeLeft=Math.max(0,run.timeLeft-5);run.stun=.8;run.inv=1.2;addFloat('-5 s',PX(),GY-p.y-230*K(),'#ff6b6b',26);return}
@@ -2031,26 +2031,36 @@ function fmtTime(sec){sec=+sec||0;const h=Math.floor(sec/3600),m=Math.round((sec
 
 // ======================================================================= v2.0: missions, streak, record chase, little animations
 const MIS=[
-  {id:'coin',sum:1,g:[30,50,80],en:n=>`Collect ${n} coins`,de:n=>`Sammle ${n} Münzen`,v:r=>r.stats.coin},
-  {id:'doner',sum:1,g:[2,3,5],en:n=>`Eat ${n} döner`,de:n=>`Iss ${n} Döner`,v:r=>r.stats.doner},
-  {id:'stomp',sum:1,g:[3,5,8],en:n=>`Stomp ${n} monsters`,de:n=>`Plätte ${n} Monster`,v:r=>r.stats.stomp},
-  {id:'meters',sum:1,g:[600,1000,1600],en:n=>`Run ${n} m in total`,de:n=>`Lauf insgesamt ${n} m`,v:r=>Math.floor(r.meters)},
-  {id:'flip',sum:1,g:[10,20,30],en:n=>`Do ${n} double-jump flips`,de:n=>`Mach ${n} Saltos`,v:r=>r.stats.flip||0},
-  {id:'runs',sum:1,g:[3,5,8],en:n=>`Play ${n} runs`,de:n=>`Spiel ${n} Runden`,v:r=>1},
-  {id:'score',sum:0,g:[300,600,1000],en:n=>`Score ${n} points in one run`,de:n=>`Hol ${n} Punkte in einer Runde`,v:r=>r.duel?0:r.score},
-  {id:'lager',sum:0,g:[300,600,900],en:n=>`Score ${n} at the SLD Lager`,de:n=>`Hol ${n} Punkte im SLD Lager`,v:r=>!r.duel&&env.loc==='lager'?r.score:0},
-  {id:'messe',sum:0,g:[300,600,900],en:n=>`Score ${n} at Messe Nürnberg`,de:n=>`Hol ${n} Punkte auf der Messe`,v:r=>!r.duel&&env.loc==='messe'?r.score:0},
-  {id:'duelw',sum:1,g:[1,1,1],en:n=>`Win ${n} duel${n>1?'s':''}`,de:n=>`Gewinn ${n} Duell${n>1?'e':''}`,v:(r,won)=>won?1:0,online:1}];
+  {id:'coin',sum:1,g:[200,300,450],en:n=>`Collect ${n} coins today`,de:n=>`Sammle heute ${n} Münzen`,v:r=>r.stats.coin},
+  {id:'doner',sum:1,g:[20,25,30],en:n=>`Eat ${n} döner today`,de:n=>`Iss heute ${n} Döner`,v:r=>r.stats.doner},
+  {id:'stomp',sum:1,g:[15,25,40],en:n=>`Stomp ${n} monsters today`,de:n=>`Plätte heute ${n} Monster`,v:r=>r.stats.stomp},
+  {id:'meters',sum:1,g:[3000,5000,8000],en:n=>`Run ${n} m today`,de:n=>`Lauf heute ${n} m`,v:r=>Math.floor(r.meters)},
+  {id:'flip',sum:1,g:[20,25,30],en:n=>`Do ${n} double-jump flips today`,de:n=>`Mach heute ${n} Saltos`,v:r=>r.stats.flip||0},
+  {id:'runs',sum:1,g:[6,9,12],en:n=>`Play ${n} runs today`,de:n=>`Spiel heute ${n} Runden`,v:r=>r.duel?0:1},
+  {id:'score',sum:0,g:[2000,4000,6000],en:n=>`Score ${n} points in one run`,de:n=>`Hol ${n} Punkte in einer Runde`,v:r=>r.duel?0:r.score},
+  {id:'lager',sum:0,g:[2000,3000,4500],en:n=>`Score ${n} in one run at the SLD Lager`,de:n=>`Hol ${n} Punkte in einer Runde im SLD Lager`,v:r=>!r.duel&&env.loc==='lager'?r.score:0},
+  {id:'messe',sum:0,g:[2000,3000,4500],en:n=>`Score ${n} in one run at Messe Nürnberg`,de:n=>`Hol ${n} Punkte in einer Runde auf der Messe`,v:r=>!r.duel&&env.loc==='messe'?r.score:0},
+  {id:'under',sum:1,g:[15,25,40],en:n=>`Slide under ${n} trusses or banners today`,de:n=>`Rutsch heute unter ${n} Traversen oder Bannern durch`,v:r=>r.stats.under||0},
+  {id:'plat',sum:1,g:[20,35,50],en:n=>`Land on ${n} pallets, boxes or cases today`,de:n=>`Lande heute auf ${n} Paletten, Kartons oder Cases`,v:r=>r.stats.plat||0},
+  {id:'helm',sum:1,g:[8,12,20],en:n=>`Block ${n} falling things with the helmet today`,de:n=>`Wehr heute ${n} fallende Dinge mit dem Helm ab`,v:r=>r.stats.helm||0},
+  {id:'smash',sum:1,g:[20,35,50],en:n=>`Smash ${n} things with Döner-Power today`,de:n=>`Zertrümmer heute ${n} Dinge mit Döner-Power`,v:r=>r.stats.smash||0},
+  {id:'tricks',sum:1,g:[20,35,50],en:n=>`Pull off ${n} tricks today`,de:n=>`Zeig heute ${n} Tricks`,v:r=>r.stats.tricks||0},
+  {id:'genie',sum:1,g:[4,6,10],en:n=>`Stomp ${n} Genie technicians today`,de:n=>`Plätte heute ${n} Genie-Techniker`,v:r=>r.stats.gstomp||0},
+  {id:'truck',sum:1,g:[4,6,10],en:n=>`Run across ${n} SLD trucks today`,de:n=>`Lauf heute über ${n} SLD-Trucks`,v:r=>r.stats.truck||0},
+  {id:'clean',sum:0,g:[60,90,120],en:n=>`Run ${n} s in a row without getting hit`,de:n=>`Lauf ${n} s am Stück, ohne getroffen zu werden`,v:r=>r.duel?0:Math.floor(Math.max(r.cleanBest||0,(r.playT||0)-(r.lastHit||0)))},
+  {id:'time',sum:1,g:[15,20,30],en:n=>`Play ${n} minutes today`,de:n=>`Spiel heute ${n} Minuten`,v:r=>r.duel?0:Math.floor((r.playT||0)/60*10)/10},
+  {id:'duelw',sum:1,g:[1,2,3],en:n=>`Win ${n} duel${n>1?'s':''} today`,de:n=>`Gewinn heute ${n} Duell${n>1?'e':''}`,v:(r,won)=>won?1:0,online:1}];
 const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function daily(){
-  const k=dayKey();let D=st.get('daily',null);
+  const k=dayKey();let D=st.get('daily2',null);
   if(!D||D.date!==k){const r=mulberry(hashSeed('sld'+k));const pool=MIS.filter(m=>!m.online||(ONLINE&&acct));const ids=[];
-    while(ids.length<3&&pool.length){const m=pool.splice(Math.floor(r()*pool.length),1)[0];if(m.id==='lager'&&ids.some(x=>x.id==='messe')||m.id==='messe'&&ids.some(x=>x.id==='lager'))continue;ids.push({id:m.id,goal:m.g[Math.floor(r()*3)]})}
-    D={date:k,ids,prog:{},done:{}};st.set('daily',D)}
+    while(ids.length<3&&pool.length){const m=pool.splice(Math.floor(r()*pool.length),1)[0];const G1={score:1,lager:1,messe:1};if(G1[m.id]&&ids.some(x=>G1[x.id]))continue;ids.push({id:m.id,goal:m.g[Math.floor(r()*3)]})}
+    D={date:k,ids,prog:{},done:{}};st.set('daily2',D)}
   return D;
 }
 const misDef=id=>MIS.find(m=>m.id===id);
 const misText=(m,g)=>(cfg.lang==='de'?m.de:m.en)(g);
+const misNum=v=>Number.isInteger(v)?v:v.toFixed(1);
 function projected(D,x,r,won){const m=misDef(x.id),v=m.v(r,won)||0;return m.sum?(D.prog[x.id]||0)+v:Math.max(D.prog[x.id]||0,v)}
 function liveGoals(dt){
   if(!run||state!=='play')return;run.misT-=dt;if(run.misT>0)return;run.misT=.4;
@@ -2066,7 +2076,7 @@ function liveGoals(dt){
 function commitMissions(won){
   if(!run)return[];if(!run.duel&&!run.oftC){run.oftC=1;outfitAdd(run.score)}const D=daily(),out=[];
   for(const x of D.ids){if(D.done[x.id])continue;const v=projected(D,x,run,won);D.prog[x.id]=v;if(v>=x.goal){D.done[x.id]=1;out.push(misText(misDef(x.id),x.goal))}}
-  st.set('daily',D);
+  st.set('daily2',D);
   const S=st.get('streak',{last:'',n:0}),k=dayKey(),y=new Date();y.setDate(y.getDate()-1);
   if(S.last!==k){S.n=S.last===dayKey(y)?S.n+1:1;S.last=k;st.set('streak',S)}
   return out;
@@ -2083,7 +2093,7 @@ function renderMissions(){renderTricks();
   const D=daily(),T=L_(),S=st.get('streak',{last:'',n:0}),y=new Date();y.setDate(y.getDate()-1);
   const n=S.last===dayKey()||S.last===dayKey(y)?S.n:0;
   $('mis').innerHTML=`<div class="mh"><span>${esc(T.misT)}</span>${!acct&&n>=1?`<span class="fire">${FLAME} ${esc(T.streakD(n))}</span>`:''}</div><ul>`+D.ids.map(x=>{const m=misDef(x.id),v=Math.min(x.goal,D.prog[x.id]||0),ok=!!D.done[x.id];
-    return `<li class="${ok?'ok':''}"><span>${ok?'✓ ':''}${esc(misText(m,x.goal))}</span><span>${ok?'':v+'/'+x.goal}</span><i><b style="width:${Math.round(100*v/x.goal)}%"></b></i></li>`}).join('')+'</ul>'+outfitLine();
+    return `<li class="${ok?'ok':''}"><span>${ok?'✓ ':''}${esc(misText(m,x.goal))}</span><span>${ok?'':misNum(v)+'/'+x.goal}</span><i><b style="width:${Math.round(100*v/x.goal)}%"></b></i></li>`}).join('')+'</ul>'+outfitLine();
 }
 let topCache=[];
 async function loadTop(){if(!ONLINE)return;try{topCache=await rpc('sld_top',{p_limit:10})}catch(e){}}

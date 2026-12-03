@@ -6,13 +6,20 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 
 ## How it works
 - Make an account with just a **name and password** (no email). Your scores are saved online, and the best SLD players appear in the **Top 10**.
-- Choose who runs: **Brille**, **Berk**, **Justinas** or **David**. The others become the monsters.
+- Choose who runs: **Faruk**, **Berk**, **Justinas** or **David**. The others become the monsters.
 - Choose where you run: Messe Nürnberg, SLD Lager, or random.
 - You have 3 lives, and it keeps getting faster.
 - The sky follows the **real Nürnberg clock and weather**: daylight, sunset and night, plus rain, drizzle, fog, snow and thunderstorms.
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v3.14
+- **Keller (Lager map):** sometimes a friendly monster holds a **golden key**. Grab it, and a bit later the old freight lift shows up. The player walks in, the doors close, a short ride down (EG ▸ K), and you come out in the **basement**: dark, rough concrete, wooden mezzanine with boxes, blue cases, Samsung towers, "MAC VIPER" cases, "Bitte immer das Licht im Keller ausmachen", flickering tube lights, cobwebs, dangling spiders and black silhouettes that stand in the back… and sometimes are gone. You see with your head lamp. Falling things are spiders down here. Like the hall: low ceiling, no double jump, everything clearable with one jump or a slide. After a while the stairs lead up to the light and you step out of the door under the outdoor staircase in the yard (+250 "Kellerkind"). Only the Keller is scary; the rest stays as it was.
+- **Surprise flight case:** rolling cases on wheels need one jump, but the ones that rattle can open and a monster jumps out ("BUH!"), so you need a double jump. Never in the hall or Keller.
+- **Rename:** Brille is now **Faruk**.
+- **Play together:** in the duel lobby there is now a 🤝 button next to ⚔. It invites a colleague to a normal run together: same map, same mode, same level. You see your partner running as a see-through runner with their name. If one is out, the other keeps going. At the end both see the team score.
+- Duel/co-op protocol version bumped (old tabs see "alte Version" and need a reload, which happens automatically in the menu).
 
 ## What's new in v3.13
 - **Duel invite alarm:** when someone challenges you, a loud two-tone "Tatütata" siren rings (even if game sounds are off) until you accept, decline, or the 20 s run out. Phones vibrate (Android), the tab title flashes "⚔ Duell! Name", and the invite card pulses red.
@@ -62,7 +69,7 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - **The duel is a show now:**
   - **Speech bubbles:** taunts before each round ("Feierabend für dich!"), "Aua! / Nicht ins Gesicht! / Meine Frisur!" when hit, bragging on 3-hit combos, "Nix da!" after blocks, "Ich brauch nen Döner…" at low health, "Mmh, Döner!" when eating, and winner/loser lines after each round ("Döner geht auf dich!" / "Revanche!").
   - **Crowd:** a crowd behind a barrier cheers, jumps and raises arms on hits, holds up phone lights at night, and goes wild on a K.O. ("ooh" on big hits, cheering on K.O.). In portrait a front crowd fills the bottom of the screen.
-  - **Victory dances, one per runner:** Brille flexes, Berk spins, Justinas does jumping jacks, David dabs. The loser sulks.
+  - **Victory dances, one per runner:** Faruk flexes, Berk spins, Justinas does jumping jacks, David dabs. The loser sulks.
   - **Bored?** Stand still for 4 seconds and your fighter checks their watch or yawns: "Ist schon Feierabend?"
   - **Drama:** faces squash on hits, the screen darkens for the FLIGHTCASE super, and the edges pulse red when you're low on health.
 

@@ -1,4 +1,4 @@
-# SLD Jump v3.6
+# SLD Jump v3.7
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,11 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v3.7
+- **Auto-update:** the game checks `version.json` on start, every 5 minutes and when you come back to the tab. A newer version reloads itself, but only in the menu, never during a run or a duel. The Android APK shows a "new version" note instead.
+- **Duels only between the same version:** players on an old version show as "alte Version" in the duel list and can't be challenged. If an old version invites you, it's declined with a message to reload. No more half-working duels.
+- **For releases:** bump `APP_V` in index.html and `version.json` together.
 
 ## What's new in v3.6
 - **The real SLD truck:** drawn from the photo. A white cab-over truck with a roof spoiler, the "sld / mediatec" logo with the blue and red ellipses, "CREATING NEXT MEDIA SYSTEMS", www.sld-mediatec.de, all eight services with red icons, the job sticker with QR code, a silver side skirt and dual rear wheels.

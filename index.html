@@ -254,6 +254,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 #admList li{grid-template-columns:1fr auto auto}#admList .ch.ok{background:#22a06b}#admList code{font:400 22px "Bebas Neue",sans-serif;letter-spacing:.12em;color:var(--hi)}
 label.fl{width:auto;height:auto;vertical-align:baseline}
 #pwa{z-index:8}
+.oldv{font:700 11px Barlow,sans-serif;color:#ff9a6b;white-space:nowrap}
 .inst{appearance:none;display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;padding:8px 14px 6px;border:1px dashed #4a505a;border-radius:10px;background:rgba(61,139,255,.08);color:#cfe0ff;font:400 17px "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;cursor:pointer}
 .inst:hover{background:rgba(61,139,255,.16)}.inst .ii{font-size:18px}.pwal{text-align:left;margin:6px 0 10px;padding-left:22px;font-weight:700;color:#dfe3e8;line-height:1.5}.pwal li{margin:6px 0}.pwal .nb{color:var(--mut);font-size:13px;list-style:none;margin-left:-22px}
 .pwal .shr{display:inline-block;background:#2a2e36;border-radius:6px;padding:0 6px;color:#7fb3ff}
@@ -412,7 +413,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v3.6</div>
+  <div class="ver">SLD Jump v3.7</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -2169,6 +2170,25 @@ $('admList').addEventListener('click',async e=>{const b=e.target.closest('button
 $('admBack').addEventListener('click',()=>{clearTimeout(admTimer);admPin='';$('admin').hidden=true;showMenu()});
 {let taps=0,tt=0;document.addEventListener('click',e=>{if(!e.target.closest('#menu .ver'))return;const n=performance.now();taps=n-tt<700?taps+1:1;tt=n;if(taps>=5){taps=0;showAdmin()}})}
 if(location.hash==='#admin')setTimeout(showAdmin,300);
+
+// ---------------------------------------------------------------- auto update (so nobody plays an old version)
+const WEB_URL='https://narti-live.github.io/sld-jump/';
+const vNum=v=>String(v||'0').split('.').map(Number).reduce((a,x,i)=>a+x*Math.pow(1000,2-i),0);
+let updPending=null;
+async function checkUpdate(){
+  try{const base=location.protocol==='file:'?WEB_URL:'';const r=await fetch(base+'version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+    if(vNum(j.v)>vNum(APP_V)){updPending=j.v;applyUpdate()}}catch(e){}
+}
+function applyUpdate(){
+  if(!updPending)return;if(state==='play'||state==='count'||fight||duel)return; // never interrupt a run or a duel
+  if(location.protocol==='file:'){toast(cfg.lang==='de'?'Neue Version da! Am besten über die Website installieren (Menü → Als App installieren).':'New version available! Best: install it from the website (menu → Install as app).',5000);updPending=null;return}
+  let tried='';try{tried=sessionStorage.getItem('sldUpd')||''}catch(e){}
+  if(tried===updPending){toast(cfg.lang==='de'?'Neue Version da: bitte die Seite neu laden.':'New version available: please reload the page.',4000);updPending=null;return}
+  try{sessionStorage.setItem('sldUpd',updPending)}catch(e){}
+  toast(cfg.lang==='de'?'Update wird geladen…':'Loading the update…',2000);
+  setTimeout(()=>{if(location.protocol==='file:')location.replace(WEB_URL+'?app=1&v='+updPending);else location.replace(location.pathname+'?v='+updPending+location.hash)},700);
+}
+setTimeout(checkUpdate,2500);setInterval(checkUpdate,5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 let topTab='solo';
 async function showTop(from,tab){
   if(tab)topTab=tab;const T=L_();for(const id of['menu','over','auth','news','lobby','profile','duelres'])$(id).hidden=true;$('top').hidden=false;if(from)$('top').dataset.from=from;
@@ -2245,14 +2265,15 @@ function joinLobby(){
   ch.subscribe(st=>{if(st==='SUBSCRIBED')track()});
 }
 function leaveLobby(){if(lobby){try{lobby.untrack&&lobby.untrack();lobby.unsubscribe()}catch(e){}lobby=null;online={};renderOnline()}}
-function track(){if(lobby&&acct)try{lobby.track({name:acct.name,hero:cfg.hero,rating:acct.rating||1000,st:myStatus})}catch(e){}}
+const APP_V='3.7',DUEL_V=3;
+function track(){if(lobby&&acct)try{lobby.track({name:acct.name,hero:cfg.hero,rating:acct.rating||1000,st:myStatus,dv:DUEL_V,v:APP_V})}catch(e){}}
 function setStatus(x){if(myStatus!==x){myStatus=x;track()}}
 function others_(){return Object.values(online).filter(o=>!me(o.name)).sort((a,b)=>(a.st==='menu'?0:1)-(b.st==='menu'?0:1)||b.rating-a.rating)}
 function renderDuelBtn(){const b=$('duelb');b.hidden=!ONLINE;b.textContent=L_().duelBtn(acct?others_().length:0)}
 function renderOnline(){
   renderDuelBtn();const T=L_(),list=others_();
   if(!$('lobby').hidden){
-    $('plist').innerHTML=list.length?list.map(o=>`<li><img src="${avatarFor(o.name,o)}" alt=""><span><b data-p="${esc(o.name)}">${esc(o.name)}</b>${badge(o.rating)} <small>${esc(T['st_'+o.st]||'')}</small></span><button class="ch" data-c="${esc(o.name)}" ${o.st!=='menu'||pendingInv?'disabled':''}>⚔</button></li>`).join(''):`<li class="empty">${esc(T.nobody)}</li>`;
+    $('plist').innerHTML=list.length?list.map(o=>`<li><img src="${avatarFor(o.name,o)}" alt=""><span><b data-p="${esc(o.name)}">${esc(o.name)}</b>${badge(o.rating)} <small>${esc(T['st_'+o.st]||'')}</small></span>${o.dv===DUEL_V?`<button class="ch" data-c="${esc(o.name)}" ${o.st!=='menu'||pendingInv?'disabled':''}>⚔</button>`:`<small class="oldv">${cfg.lang==='de'?'alte Version':'old version'}</small>`}</li>`).join(''):`<li class="empty">${esc(T.nobody)}</li>`;
   }
   if(!$('news').hidden)renderNewsOnline();
 }
@@ -2269,17 +2290,19 @@ $('waitX').addEventListener('click',cancelInvite);
 function setWait(msg){$('wait').hidden=!msg;$('waitT').textContent=msg||'';$('waitX').hidden=!pendingInv}
 async function challenge(name){
   const T=L_();if(!acct){showAuth('login');return}if(!lobby)joinLobby();
+  {const o=Object.values(online).find(x=>x.name===name);if(o&&o.dv!==DUEL_V){toast(cfg.lang==='de'?`${name} hat eine alte Version. Erst neu laden bzw. updaten, dann klappt das Duell.`:`${name} is on an old version. They need to reload/update first.`,4200);return}}
   for(const id of['profile','duelres','menu','top','news'])$(id).hidden=true;$('lobby').hidden=false;
   try{const mid=await rpc('sld_match_create',{p_token:acct.token,p_opp:name});
     pendingInv={mid,to:name};renderOnline();
-    bsend(lobby,'inv',{mid,from:acct.name,to:name,hero:cfg.hero,rating:acct.rating||1000,o:outfitGot()?1:0});setWait(T.waiting(name));sfx('click');
+    bsend(lobby,'inv',{mid,from:acct.name,to:name,hero:cfg.hero,rating:acct.rating||1000,o:outfitGot()?1:0,dv:DUEL_V});setWait(T.waiting(name));sfx('click');
     setTimeout(()=>{if(pendingInv&&pendingInv.mid===mid){pendingInv=null;setWait(T.noAnswer);renderOnline()}},25000);
   }catch(e){toast(T.err[e.message]||T.err.net)}
 }
 function cancelInvite(){if(pendingInv){bsend(lobby,'cxl',{mid:pendingInv.mid});pendingInv=null}setWait('');renderOnline()}
 function onInvite(q){
   if(!acct||!q||!me(q.to))return;
-  if(state==='play'||state==='count'||duel||incoming){bsend(lobby,'ans',{mid:q.mid,to:q.from,from:acct.name,ok:false,busy:true});return}
+  if(q.dv!==DUEL_V){bsend(lobby,'ans',{mid:q.mid,to:q.from,from:acct.name,ok:false,busy:true});toast(cfg.lang==='de'?`${q.from} will ein Duell, hat aber eine alte Version. Sag ihm/ihr: Seite neu laden bzw. App updaten.`:`${q.from} wants a duel but is on an old version. Tell them to reload or update.`,5000);return}
+  if(state==='play'||state==='count'||duel||incoming){bsend(lobby,'ans',{mid:q.mid,to:q.from,from:acct.name,ok:false,busy:true,dv:DUEL_V});return}
   incoming=q;const T=L_();$('invT').textContent=T.challenges(q.from);$('invR').innerHTML=`<img class="invimg" src="${faceSrc(q.hero)}" alt="" style="width:64px;height:84px;object-fit:cover;border-radius:50%"><div>${badge(q.rating)}</div>`;
   $('invite').hidden=false;aInit();sfx('level');
   const t0=Date.now();clearInterval(invTimer);invTimer=setInterval(()=>{const f=1-(Date.now()-t0)/20000;$('invBar').style.width=Math.max(0,f*100)+'%';if(f<=0){clearInterval(invTimer);if(incoming===q)declineInvite()}},100);
@@ -2288,7 +2311,7 @@ async function acceptInvite(){
   const q=incoming;if(!q)return;incoming=null;clearInterval(invTimer);$('invite').hidden=true;aInit();
   if(state==='over'||state==='won'){}
   try{await rpc('sld_match_accept',{p_token:acct.token,p_match:q.mid})}catch(e){toast(L_().err[e.message]||L_().err.net);return}
-  bsend(lobby,'ans',{mid:q.mid,to:q.from,from:acct.name,ok:true,hero:cfg.hero,rating:acct.rating||1000,o:outfitGot()?1:0});
+  bsend(lobby,'ans',{mid:q.mid,to:q.from,from:acct.name,ok:true,hero:cfg.hero,rating:acct.rating||1000,o:outfitGot()?1:0,dv:DUEL_V});
   startDuel(q.mid,{name:q.from,hero:q.hero,rating:q.rating,o:q.o});
 }
 function declineInvite(){const q=incoming;incoming=null;clearInterval(invTimer);$('invite').hidden=true;if(q)bsend(lobby,'ans',{mid:q.mid,to:q.from,from:acct.name,ok:false})}
@@ -2296,6 +2319,7 @@ $('invYes').addEventListener('click',acceptInvite);$('invNo').addEventListener('
 function onAnswer(q){
   if(!q||!me(q.to)||!pendingInv||pendingInv.mid!==q.mid)return;
   pendingInv=null;const T=L_();
+  if(q.ok&&q.dv!==DUEL_V){setWait(cfg.lang==='de'?`${q.from} hat eine alte Version. Erst updaten!`:`${q.from} is on an old version. Update first!`);renderOnline();return}
   if(q.ok)startDuel(q.mid,{name:q.from,hero:q.hero,rating:q.rating,o:q.o});else{setWait(q.busy?T.busy(q.from):T.declined(q.from));renderOnline()}
 }
 function hashSeed(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
@@ -2923,7 +2947,7 @@ function fightKey(e,down){const k=FKEYS[e.code];if(e.code==='KeyF'&&down){toggle
 $('fquit').addEventListener('click',()=>{const F=fight;if(!F||F.ended)return;if(F.pt-F.quitT<3){fightFinish(false)}else{F.quitT=F.pt;toast(L_().giveUp,3000)}});
 
 // ======================================================================= flow / UI
-function showMenu(){fromMenu=true;
+function showMenu(){fromMenu=true;if(typeof updPending!=='undefined'&&updPending)setTimeout(applyUpdate,600);
   state='menu';paused=false;run=null;ents=[];floats=[];
   env.loc=cfg.loc==='random'?'messe':cfg.loc;
   for(const id of['over','pause','hud','auth','top','news','lobby','profile','duelres','dh'])$(id).hidden=true;$('menu').hidden=false;setStatus('menu');renderDuelBtn();cv.classList.remove('playing');

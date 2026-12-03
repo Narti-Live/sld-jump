@@ -245,6 +245,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
   .mode{min-height:44px;padding:5px 10px}.loc{min-height:40px;padding:6px 4px}
   .opts{margin-top:6px}.tog{min-height:32px;padding:6px 12px}
 }
+#tb i.lv{font-style:normal;color:#ffcf33;font-size:11px;letter-spacing:1px;margin-left:4px}
 </style>
 </head>
 <body>
@@ -288,7 +289,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v2.6</div>
+  <div class="ver">SLD Jump v2.7</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -408,15 +409,15 @@ let totDoner=st.get('totDoner',0);
 const TX={
  en:{score:'SCORE',best:'BEST',sub:'After-work escape through Messe and warehouse',who:'WHO RUNS?',where:'LOCATION',modeL:'MODE',monsNote:'The others become the monsters.',lager:'SLD Warehouse',random:'Random',
   m_classic:'Endless',d_classic:'3 lives · keeps getting faster',m_rush:'Döner Rush',d_rush:'60 seconds · grab everything',m_hard:'Hardcore',d_hard:'1 life · full speed · points ×2',go:"Let's go!",
-  tipT:'Tap = jump (twice = flip) · hold ⬇ = slide · hold ⛑ = helmet · find the hidden tricks',tipP:'<kbd>Space</kbd> jump · hold <kbd>↓</kbd> slide · hold <kbd>H</kbd> helmet · <kbd>P</kbd> pause · <kbd>M</kbd> music',
+  tipT:'Tap = jump (twice = flip) · ⬇ = slide · hold ⛑ = helmet · find the hidden tricks',tipP:'<kbd>Space</kbd> jump · <kbd>↓</kbd> slide · hold <kbd>H</kbd> helmet · <kbd>P</kbd> pause · <kbd>M</kbd> music',
   coffee:'Coffee break?',resume:'Resume',menu:'Menu',again:'Again!',music:'Music',sound:'Sound',on:'on',off:'off',lang:'Deutsch',nameL:'NAME',passL:'PASSWORD',back:'Back',login:'Log in',register:'Create account',loginT:'Log in',registerT:'Register',
   swapReg:'No account yet? Register',swapLog:'Already registered? Log in',loggedAs:n=>`Playing as <b>${n}</b>`,logout:'Log out',acctBtn:'Log in / Register',
   err:{name_taken:'That name is already taken.',bad_login:'Wrong name or password.',password_short:'Password needs at least 4 characters.',name_invalid:'Name: 2–20 letters, numbers, space, . _ -',net:'No connection. Try again.',too_fast:'Slow down a little.'},
   saved:b=>`Saved to the SLD Top 10 ✓ Your best: ${b}`,saving:'Saving…',notSaved:'Log in to get on the SLD Top 10.',queued:'No connection. Your score is saved and will be uploaded later.',
   lbEmpty:'No scores yet. Be the first!',allMaps:'All maps',mv:{pb:'Your best run ever. Keep that rhythm!',close:d=>`So close! Only ${d} points to your best.`,today:'Your best run today. You are getting better!',avg:n=>`${n}% better than your recent runs.`,warm:'Warm-up done. Most people get much better after a few runs.',tricks:n=>`Psst… ${n} hidden trick${n===1?'':'s'} still to find. They give extra points.`,
-  tip:{slide:'Tip: hold ⬇ early and you glide under trusses and banners.',helm:'Tip: when you see the blinking !, hold the helmet.',genie:'Tip: the Genie lift needs a double jump: tap twice.',truck:'Tip: jump ONTO the truck and run across the roof.',mon:'Tip: land on a monster’s head for bonus points.',jump:'Tip: it gets faster, so jump a little earlier.'}},trT:'TRICKS FOUND',wouldRank:(s,r)=>`${s} points would be #${r} in the SLD Top 10!`,guestWhy:'Register to save your scores, get on the Top 10 and fight your colleagues.',regNow:'Register (10 seconds)',guestLine:'Free, just a name and a password. Saves your scores and unlocks duels.',unlock:(n,r)=>`${n} workdays in a row: ${r} unlocked!`,dayN:n=>`Day ${n} in a row. See you tomorrow!`,nextRw:(d,r)=>`${r} in ${d} more day${d===1?'':'s'} · weekends don’t count`,allRw:'All rewards unlocked. Legend.',playToday:n=>`One round today makes it ${n+1}`,rw:{gold:'Gold SLD letters',helmet:'Golden helmet',shoes:'Gold sneakers',trail:'Spark trail'},rejected:'This score was not accepted by the server.',noRun:'Not saved: the run started without a connection.',hSlide:'DUCKEN!',hHelm:'HELM AUF!',hGenie:'DOPPELSPRUNG!',tGenie:'Genie lift going up: jump twice to get over it, or stomp the technician',hTruck:'AUF DEN TRUCK!',tTruck:'Jump onto the SLD truck and run across the roof',tSlide:'Duck under it: hold ⬇ (or swipe down / ↓)',tHelm:'Something is falling: hold ⛑ (or H) to wear your helmet',lagerShort:'Lager',rivalsL:'DUEL RECORD AGAINST EVERYONE',recentL:'RECENT DUELS',noRivals:'No duels yet.',
+  tip:{slide:'Tip: tap ⬇ just before a truss or banner. One tap = one slide, holding makes it a bit longer.',helm:'Tip: when you see the blinking !, hold the helmet.',genie:'Tip: the Genie lift needs a double jump: tap twice.',truck:'Tip: jump ONTO the truck and run across the roof.',mon:'Tip: land on a monster’s head for bonus points.',jump:'Tip: it gets faster, so jump a little earlier.'}},trT:'WINTER SEASON TRICKS ❄',wouldRank:(s,r)=>`${s} points would be #${r} in the SLD Top 10!`,guestWhy:'Register to save your scores, get on the Top 10 and fight your colleagues.',regNow:'Register (10 seconds)',guestLine:'Free, just a name and a password. Saves your scores and unlocks duels.',unlock:(n,r)=>`${n} workdays in a row: ${r} unlocked!`,dayN:n=>`Day ${n} in a row. See you tomorrow!`,nextRw:(d,r)=>`${r} in ${d} more day${d===1?'':'s'} · weekends don’t count`,allRw:'All rewards unlocked. Legend.',playToday:n=>`One round today makes it ${n+1}`,rw:{gold:'Gold SLD letters',helmet:'Golden helmet',shoes:'Gold sneakers',trail:'Spark trail'},rejected:'This score was not accepted by the server.',noRun:'Not saved: the run started without a connection.',hSlide:'DUCKEN!',hHelm:'HELM AUF!',hGenie:'DOPPELSPRUNG!',tGenie:'Genie lift going up: jump twice to get over it, or stomp the technician',hTruck:'AUF DEN TRUCK!',tTruck:'Jump onto the SLD truck and run across the roof',tSlide:'Duck under it: tap ⬇ (or swipe down / ↓)',tHelm:'Something is falling: hold ⛑ (or H) to wear your helmet',lagerShort:'Lager',rivalsL:'DUEL RECORD AGAINST EVERYONE',recentL:'RECENT DUELS',noRivals:'No duels yet.',
   nemesis:n=>`Nemesis: ${n}`,favVictim:n=>`Favourite opponent: ${n}`,needUpdate:'The database needs the v2.0 update.',
-  misT:'TODAY’S MISSIONS',streakD:n=>`${n} day${n===1?'':'s'} in a row`,misDone:'Mission done:',misAll:'All missions done! New ones tomorrow.',
+  misT:'TODAY’S MISSIONS',streakD:n=>`${n} day${n===1?'':'s'} in a row`,misDone:'Mission done:',misAll:'All missions done! You wear the gold chain until tomorrow.',
   chase:(k,n,d)=>`You're #${k} · ${d} point${d===1?'':'s'} to beat ${n}`,chaseTop:'You are #1. Everyone is chasing you.',overtook:n=>`Overtook ${n}!`,next:(n,s)=>`▶ ${n} ${s}`,newPB:'NEUER REKORD!',duel:'Duel',duelTab:'Duel ranking',play:'Play',onlineNow:'ONLINE NOW',cancel:'Cancel',challenge:'Challenge',accept:'Accept!',decline:'Decline',rematch:'Rematch',
   how:'Live 1-vs-1 fight, best of 3 rounds. Move, jump, <b>punch</b>, <b>kick</b> and <b>block</b>. Your power bar fills as you fight: throw a <b>TV</b> or send a rolling <b>flight case</b>. Grab the döner for health. Every fighter is equally strong. Winners earn points.',
   fsx:['Hits','Hits taken','Blocked','Rounds'],rotate:'Tip: turn your phone sideways for the best fight.',giveUp:'Tap ✕ again to give up.',you:'you',roundFor:n=>`Runde: ${n}`,draw:'Unentschieden!',noMeter:'Not enough power',
@@ -433,15 +434,15 @@ const TX={
   time:d=>[`Time's up! ${d} döner devoured.`,'The clock was faster than you.']},
  de:{score:'PUNKTE',best:'REKORD',sub:'Feierabend-Flucht durch Messe und Lager',who:'WER LÄUFT?',where:'ORT',modeL:'MODUS',monsNote:'Die anderen werden zu Monstern.',lager:'SLD Lager',random:'Zufall',
   m_classic:'Endlos',d_classic:'3 Leben · wird immer schneller',m_rush:'Döner-Rush',d_rush:'60 Sekunden · alles einsammeln',m_hard:'Hardcore',d_hard:'1 Leben · Vollgas · Punkte ×2',go:"Los geht's!",
-  tipT:'Tippen = springen (2× = Salto) · ⬇ halten = rutschen · ⛑ halten = Helm · finde die versteckten Tricks',tipP:'<kbd>Space</kbd> springen · <kbd>↓</kbd> halten = rutschen · <kbd>H</kbd> halten = Helm · <kbd>P</kbd> Pause · <kbd>M</kbd> Musik',
+  tipT:'Tippen = springen (2× = Salto) · ⬇ = rutschen · ⛑ halten = Helm · finde die versteckten Tricks',tipP:'<kbd>Space</kbd> springen · <kbd>↓</kbd> rutschen · <kbd>H</kbd> halten = Helm · <kbd>P</kbd> Pause · <kbd>M</kbd> Musik',
   coffee:'Kurz Kaffee holen?',resume:'Weiter',menu:'Menü',again:'Nochmal!',music:'Musik',sound:'Sound',on:'an',off:'aus',lang:'English',nameL:'NAME',passL:'PASSWORT',back:'Zurück',login:'Einloggen',register:'Konto erstellen',loginT:'Einloggen',registerT:'Registrieren',
   swapReg:'Noch kein Konto? Registrieren',swapLog:'Schon registriert? Einloggen',loggedAs:n=>`Du spielst als <b>${n}</b>`,logout:'Ausloggen',acctBtn:'Einloggen / Registrieren',
   err:{name_taken:'Der Name ist schon vergeben.',bad_login:'Name oder Passwort falsch.',password_short:'Passwort braucht mindestens 4 Zeichen.',name_invalid:'Name: 2–20 Buchstaben, Zahlen, Leerzeichen, . _ -',net:'Keine Verbindung. Nochmal versuchen.',too_fast:'Nicht so schnell.'},
   saved:b=>`In der SLD Top 10 gespeichert ✓ Dein Rekord: ${b}`,saving:'Speichere…',notSaved:'Einloggen, um in die SLD Top 10 zu kommen.',queued:'Keine Verbindung. Dein Ergebnis ist gesichert und wird später hochgeladen.',
   lbEmpty:'Noch keine Punkte. Sei der Erste!',allMaps:'Alle Orte',mv:{pb:'Dein bester Lauf bisher. Behalte den Rhythmus!',close:d=>`So knapp! Nur ${d} Punkte bis zu deinem Rekord.`,today:'Dein bester Lauf heute. Du wirst besser!',avg:n=>`${n}% besser als deine letzten Läufe.`,warm:'Aufwärmen erledigt. Nach ein paar Runden wird fast jeder viel besser.',tricks:n=>`Psst… noch ${n} versteckte${n===1?'r':''} Trick${n===1?'':'s'} zu finden. Die geben Extrapunkte.`,
-  tip:{slide:'Tipp: ⬇ früh halten, dann rutschst du unter Traversen und Bannern durch.',helm:'Tipp: Wenn das blinkende ! kommt, Helm halten.',genie:'Tipp: Der Genie-Lift braucht einen Doppelsprung: zweimal tippen.',truck:'Tipp: AUF den Truck springen und übers Dach laufen.',mon:'Tipp: Auf den Kopf vom Monster springen gibt Bonuspunkte.',jump:'Tipp: Es wird schneller, also etwas früher springen.'}},trT:'GEFUNDENE TRICKS',wouldRank:(s,r)=>`${s} Punkte wären Platz ${r} in der SLD-Top-10!`,guestWhy:'Registrier dich, um deine Punkte zu speichern, in die Top 10 zu kommen und gegen Kollegen zu kämpfen.',regNow:'Registrieren (10 Sekunden)',guestLine:'Kostenlos, nur Name und Passwort. Speichert deine Punkte und schaltet Duelle frei.',unlock:(n,r)=>`${n} Arbeitstage in Folge: ${r} freigeschaltet!`,dayN:n=>`Tag ${n} in Folge. Bis morgen!`,nextRw:(d,r)=>`${r} in ${d} Tag${d===1?'':'en'} · Wochenenden zählen nicht`,allRw:'Alle Belohnungen freigeschaltet. Legende.',playToday:n=>`Eine Runde heute macht ${n+1} daraus`,rw:{gold:'Goldene SLD-Buchstaben',helmet:'Goldener Helm',shoes:'Goldene Sneaker',trail:'Funkenspur'},rejected:'Dieses Ergebnis wurde vom Server nicht akzeptiert.',noRun:'Nicht gespeichert: die Runde startete ohne Verbindung.',hSlide:'DUCKEN!',hHelm:'HELM AUF!',hGenie:'DOPPELSPRUNG!',tGenie:'Genie-Lift fährt hoch: zweimal springen oder den Techniker plätten',hTruck:'AUF DEN TRUCK!',tTruck:'Spring auf den SLD-Truck und lauf übers Dach',tSlide:'Drunter durch: ⬇ halten (oder nach unten wischen / ↓)',tHelm:'Von oben kommt was: ⛑ halten (oder H) für den Helm',lagerShort:'Lager',rivalsL:'DUELL-BILANZ GEGEN ALLE',recentL:'LETZTE DUELLE',noRivals:'Noch keine Duelle.',
+  tip:{slide:'Tipp: ⬇ kurz vor Traverse oder Banner tippen. Einmal tippen = einmal rutschen, halten = etwas länger.',helm:'Tipp: Wenn das blinkende ! kommt, Helm halten.',genie:'Tipp: Der Genie-Lift braucht einen Doppelsprung: zweimal tippen.',truck:'Tipp: AUF den Truck springen und übers Dach laufen.',mon:'Tipp: Auf den Kopf vom Monster springen gibt Bonuspunkte.',jump:'Tipp: Es wird schneller, also etwas früher springen.'}},trT:'WINTERSAISON-TRICKS ❄',wouldRank:(s,r)=>`${s} Punkte wären Platz ${r} in der SLD-Top-10!`,guestWhy:'Registrier dich, um deine Punkte zu speichern, in die Top 10 zu kommen und gegen Kollegen zu kämpfen.',regNow:'Registrieren (10 Sekunden)',guestLine:'Kostenlos, nur Name und Passwort. Speichert deine Punkte und schaltet Duelle frei.',unlock:(n,r)=>`${n} Arbeitstage in Folge: ${r} freigeschaltet!`,dayN:n=>`Tag ${n} in Folge. Bis morgen!`,nextRw:(d,r)=>`${r} in ${d} Tag${d===1?'':'en'} · Wochenenden zählen nicht`,allRw:'Alle Belohnungen freigeschaltet. Legende.',playToday:n=>`Eine Runde heute macht ${n+1} daraus`,rw:{gold:'Goldene SLD-Buchstaben',helmet:'Goldener Helm',shoes:'Goldene Sneaker',trail:'Funkenspur'},rejected:'Dieses Ergebnis wurde vom Server nicht akzeptiert.',noRun:'Nicht gespeichert: die Runde startete ohne Verbindung.',hSlide:'DUCKEN!',hHelm:'HELM AUF!',hGenie:'DOPPELSPRUNG!',tGenie:'Genie-Lift fährt hoch: zweimal springen oder den Techniker plätten',hTruck:'AUF DEN TRUCK!',tTruck:'Spring auf den SLD-Truck und lauf übers Dach',tSlide:'Drunter durch: ⬇ tippen (oder nach unten wischen / ↓)',tHelm:'Von oben kommt was: ⛑ halten (oder H) für den Helm',lagerShort:'Lager',rivalsL:'DUELL-BILANZ GEGEN ALLE',recentL:'LETZTE DUELLE',noRivals:'Noch keine Duelle.',
   nemesis:n=>`Angstgegner: ${n}`,favVictim:n=>`Lieblingsgegner: ${n}`,needUpdate:'Die Datenbank braucht das v2.0-Update.',
-  misT:'HEUTIGE MISSIONEN',streakD:n=>`${n} Tag${n===1?'':'e'} in Folge`,misDone:'Mission geschafft:',misAll:'Alle Missionen geschafft! Morgen gibt’s neue.',
+  misT:'HEUTIGE MISSIONEN',streakD:n=>`${n} Tag${n===1?'':'e'} in Folge`,misDone:'Mission geschafft:',misAll:'Alle Missionen geschafft! Bis morgen trägst du die Goldkette.',
   chase:(k,n,d)=>`Du bist #${k} · noch ${d} Punkt${d===1?'':'e'} bis ${n}`,chaseTop:'Du bist #1. Alle jagen dich.',overtook:n=>`${n} überholt!`,next:(n,s)=>`▶ ${n} ${s}`,newPB:'NEUER REKORD!',duel:'Duell',duelTab:'Duell-Ranking',play:'Spielen',onlineNow:'JETZT ONLINE',cancel:'Abbrechen',challenge:'Herausfordern',accept:'Annehmen!',decline:'Ablehnen',rematch:'Revanche',
   how:'Live 1-gegen-1-Kampf, 2 Gewinnrunden. Laufen, springen, <b>schlagen</b>, <b>treten</b> und <b>blocken</b>. Deine Power-Leiste füllt sich im Kampf: wirf einen <b>Fernseher</b> oder schick ein rollendes <b>Flightcase</b>. Der Döner gibt Leben. Alle Kämpfer sind gleich stark. Sieger bekommen Punkte.',
   fsx:['Treffer','Abbekommen','Geblockt','Runden'],rotate:'Tipp: Handy quer halten für den besten Kampf.',giveUp:'Nochmal ✕ tippen zum Aufgeben.',you:'du',roundFor:n=>`Runde: ${n}`,draw:'Unentschieden!',noMeter:'Zu wenig Power',
@@ -502,9 +503,9 @@ function newRun(){
   run={M,mode:D?'duel':cfg.mode,duel:D,segs:0,hero:cfg.hero,lives:M.lives,score:0,pts:0,dist:0,meters:0,playT:0,timeLeft:M.timer,speed:0,
     next:W*.55+500*u,lock:null,lvl:0,banners:[],combo:0,comboT:0,mult:1,inv:0,power:0,stun:0,countT:2.4,lastCount:4,
     stats:{doner:0,coin:0,stomp:0,smash:0,flip:0},target:run0Target(),pbAnn:false,misAnn:{},misT:0,chaseIdx:-1,deadT:0,deadX:0,word:'',prevL:1};
-  Object.assign(p,{y:0,vy:0,jumps:0,hold:false,spinT:0,squash:0,ground:true,buf:0,down:false,slide:false,helm:false,helmE:1,helmKey:false,slideKey:false});
+  Object.assign(p,{y:0,vy:0,jumps:0,hold:false,spinT:0,squash:0,ground:true,buf:0,down:false,slide:false,helm:false,helmE:1,helmKey:false,slideKey:false,stretch:0,coyote:0,slideT:0,slideReq:0,dnPrev:false,tired:0,exh:false,hurtT:0,cheerT:0,eatT:0});EMQ.length=0;floorE=null;
   ents=[];parts=[];floats=[];shake=0;flash=0;
-  wxParts();fgs=[];fgT=R(3,7);run.lunch=!D&&isLunch(bNow());run.prevL=light(env.tod);
+  wxParts();fgs=[];fgT=R(3,7);run.lunch=!D&&isLunch(bNow());run.gold=!D&&allMissionsDone();run.prevL=light(env.tod);
 }
 
 // ======================================================================= audio
@@ -704,11 +705,12 @@ function wxUpdate(dt,spd){
   for(const r of rain){r.y+=rv*r.v*dt;r.x-=(rv*sl*r.v+run_*.25)*dt;
     if(r.y>GY+R(0,H-GY)){if(splash.length<40&&Math.random()<.5)splash.push({x:r.x,y:r.y,l:.25});r.y=R(-60,-10);r.x=R(0,W*1.25)}if(r.x<-20)r.x+=W*1.25}
   for(const s of splash){s.l-=dt;s.x-=run_*dt}splash=splash.filter(s=>s.l>0);
-  if(WX.k==='storm'){WX.boltT-=dt;if(WX.boltT<=0){WX.boltT=R(6,13);WX.bolt=1;WX.boltX=R(.15,.85)*W;WX.boltS=Math.random()*1e9|0;setTimeout(()=>sfx('thunder'),R(350,1300))}}
-  WX.bolt=Math.max(0,WX.bolt-dt*2.4);
+  if(WX.k==='storm'){WX.boltT-=dt;if(WX.boltT<=0){WX.boltT=R(6,13);WX.bolt=1;WX.boltX=R(.15,.85)*W;WX.boltS=Math.random()*1e9|0;WX.boltAt=performance.now();setTimeout(()=>sfx('thunder'),R(350,1300))}}
+  WX.bolt=Math.max(0,WX.bolt-dt*2.4);if(WX.real&&WX.k==='storm'&&state==='play'&&run&&!run.blitzA&&p.helm&&performance.now()-(WX.boltAt||-9e9)<350){run.blitzA=1;trick('blitz')}
   if(WX.real&&WX.temp!=null&&WX.temp<=3&&(state==='play'||state==='menu'||state==='count')){WX.breathT-=dt;if(WX.breathT<=0){WX.breathT=R(.9,1.5);const k=K();
     for(let i=0;i<3;i++)parts.push({x:PX()+R(30,40)*k,y:GY-p.y-135*k+R(-3,3)*u,vx:R(30,70)*u,vy:R(-30,-8)*u,l:.7,m:.7,r:R(3,5)*u,gr:R(12,22)*u,smoke:1,c:'rgba(255,255,255,.55)'})}}
-  fgUpdate(dt,spd);
+  fgUpdate(dt,spd);emoUpdate(dt);
+  if(state==='play'&&p.tired>.6&&Math.random()<dt*.9)emote('hero','sweat',.9);
 }
 function wxDraw(){
   if(rain.length){const sl=.1+Math.min(WX.wind,40)/110+(state==='play'?.18:0),dz=WX.k==='drizzle';ctx.strokeStyle=dz?'rgba(205,218,235,.45)':'rgba(195,210,232,.55)';ctx.lineWidth=(dz?1:1.4)*u;ctx.beginPath();
@@ -840,6 +842,114 @@ function fgDraw(L){
   }
 }
 
+// ======================================================================= v2.7: emotes, face expressions, debris, platforms, stamina
+const EMQ=[];
+function emote(who,k,d=1.1){if(!who)return;for(const m of EMQ)if(m.who===who&&m.k===k){m.t=Math.min(m.t,.2);m.d=Math.max(m.d,d);return}if(EMQ.length>14)EMQ.shift();EMQ.push({who,k,t:0,d})}
+function emoUpdate(dt){for(const m of EMQ)m.t+=dt;for(let i=EMQ.length-1;i>=0;i--){const m=EMQ[i];if(m.t>=m.d||(m.who!=='hero'&&m.who.rm))EMQ.splice(i,1)}}
+function emoAnchor(w){
+  if(w==='hero'){const k=K();return[PX()+(state==='over'&&run?run.deadX:0)+30*k,GY-p.y-262*k]}
+  if(w.t==='mon'){const k=MK();return[w.x+46*k,GY-(w.hy||0)-238*k]}
+  if(w.t==='genie')return[w.x+34*u,GY-w.plat-22*u-140*u];
+  return null;
+}
+function star5(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr_=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr_,y+Math.sin(a)*rr_)}ctx.fill()}
+function heart(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x,y+r*.9);ctx.bezierCurveTo(x-r*1.4,y-r*.1,x-r*.7,y-r*1.1,x,y-r*.35);ctx.bezierCurveTo(x+r*.7,y-r*1.1,x+r*1.4,y-r*.1,x,y+r*.9);ctx.fill()}
+function emoDraw(){
+  for(const m of EMQ){const a=emoAnchor(m.who);if(!a)continue;const tt=m.t,pop=tt<.1?tt/.1*1.25:tt<.2?1.25-(tt-.1)*2.5:1,al=clamp((m.d-tt)/.25,0,1);
+    ctx.save();ctx.globalAlpha=al;ctx.translate(a[0],a[1]);ctx.scale(u*pop,u*pop);
+    switch(m.k){
+      case'excl':txt('!',0,0,42,'#ffcf1a','#14161a',Math.sin(t*30)*.1);break;
+      case'q':txt('?',0,0,38,'#8fd8ff','#14161a',Math.sin(t*6)*.2);break;
+      case'haha':txt('HAHA!',0,Math.sin(t*24)*2,22,'#fff','#14161a',Math.sin(t*14)*.14);break;
+      case'pah':txt('Puh…',0,0,20,'#cfe8ff','#14161a');break;
+      case'sweat':{const y=tt*14;for(const[dx,s]of[[0,1],[14,.65]]){ctx.save();ctx.translate(dx,y*(s>.9?1:.6));ctx.scale(s,s);ctx.fillStyle='#7fd0ff';ctx.beginPath();ctx.moveTo(0,-14);ctx.quadraticCurveTo(11,4,0,9);ctx.quadraticCurveTo(-11,4,0,-14);ctx.fill();ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.ellipse(-3,1,2.2,3.6,-.4,0,7);ctx.fill();ctx.restore()}break}
+      case'anger':{const s=1+Math.sin(t*16)*.12;ctx.scale(s,s);ctx.strokeStyle='#ff3434';ctx.lineWidth=4.5;ctx.lineCap='round';for(let i=0;i<4;i++){ctx.save();ctx.rotate(i*Math.PI/2+.4);ctx.beginPath();ctx.moveTo(4,-13);ctx.quadraticCurveTo(4,-4,13,-4);ctx.stroke();ctx.restore()}break}
+      case'stars':for(let i=0;i<3;i++){const an=t*7+i*2.094;star5(Math.cos(an)*30-30,Math.sin(an)*9+22,7,i===1?'#fff6b0':'#ffe14d')}break;
+      case'heart':heart(0,-tt*22,11,'#ff4d6d');heart(16,-tt*30+10,7,'#ff7a93');break;
+      case'sparkle':for(let i=0;i<3;i++){const an=i*2.1+tt*3,r=10+tt*30;ctx.save();ctx.translate(Math.cos(an)*r-20,Math.sin(an)*r+10);ctx.rotate(tt*4);ctx.fillStyle=i%2?'#fff':'#ffe14d';ctx.beginPath();for(let j=0;j<8;j++){const b=j*Math.PI/4,q=j%2?2:8;ctx.lineTo(Math.cos(b)*q,Math.sin(b)*q)}ctx.fill();ctx.restore()}break;
+      case'note':txt('♪',Math.sin(tt*8)*5,-tt*16,26,'#fff','#14161a');break;
+    }
+    ctx.restore()}
+}
+// expressions drawn on top of the photo faces (eye position per face)
+const EYE={A:[.47,.2,.663],B:[.5,.2,.561],C:[.52,.22,.755],D:[.44,.22,.674]};
+function faceFx(f,cx,bottom,h,o){
+  if(!o)return;const E=EYE[f]||EYE.A,w=h*E[2],ey=bottom-h+h*E[0],dx=w*E[1];
+  if(o.blush)for(const sd of[-1,1])ell(cx+sd*dx*1.2,ey+h*.17,w*.12,h*.05,'rgba(255,80,105,.4)');
+  if(o.xeyes){ctx.lineCap='round';for(const sd of[-1,1]){const x=cx+sd*dx,r=w*.1;ell(x,ey,r*1.3,r*1.3,'rgba(255,255,255,.92)');ctx.strokeStyle='#1a1a1a';ctx.lineWidth=h*.045;ctx.beginPath();ctx.moveTo(x-r*.8,ey-r*.8);ctx.lineTo(x+r*.8,ey+r*.8);ctx.moveTo(x+r*.8,ey-r*.8);ctx.lineTo(x-r*.8,ey+r*.8);ctx.stroke()}ctx.lineCap='butt'}
+  if(o.glasses){ctx.fillStyle='#0d0e12';for(const sd of[-1,1]){rr(cx+sd*dx-w*.16,ey-h*.07,w*.32,h*.14,h*.05);ctx.fill()}ctx.fillRect(cx-dx+w*.12,ey-h*.05,(dx-w*.12)*2,h*.03);
+    ctx.fillRect(cx-dx-w*.2,ey-h*.05,w*.06,h*.025);ctx.fillRect(cx+dx+w*.14,ey-h*.05,w*.06,h*.025);ctx.fillStyle='rgba(255,255,255,.55)';for(const sd of[-1,1]){ctx.save();ctx.translate(cx+sd*dx-w*.07,ey-h*.03);ctx.rotate(-.5);ctx.fillRect(0,0,w*.05,h*.075);ctx.restore()}}
+  if(o.brows){ctx.strokeStyle='#22150c';ctx.lineWidth=h*.042;ctx.lineCap='round';const by=ey-h*.12,s=o.brows==='angry'?1:-1;
+    for(const sd of[-1,1]){ctx.beginPath();ctx.moveTo(cx+sd*(dx+w*.13),by-s*h*.035);ctx.lineTo(cx+sd*(dx-w*.1),by+s*h*.04);ctx.stroke()}ctx.lineCap='butt'}
+}
+function heroFx(){
+  const fx={sq:p.squash||0,st:p.stretch||0,gold:goldNow()};
+  if(state==='over'){fx.xeyes=1;return fx}
+  if(state==='won'){fx.cheer=1;fx.blush=1;return fx}
+  if(state!=='play')return fx;
+  if(run&&run.power>0){fx.glasses=1;if(!p.slide){fx.ride=1;fx.lean=.12}}
+  if(p.hurtT>0){fx.brows='worried';fx.flail=1;fx.lean=-.25*Math.min(1,p.hurtT/.3);fx.tilt=Math.sin(t*40)*.07}
+  else if(p.cheerT>0)fx.cheer=1;
+  if(p.eatT>0)fx.blush=1;
+  if(p.exh){fx.lean=(fx.lean||0)+.16;fx.brows=fx.brows||'worried';fx.slow=1}
+  if(!p.ground&&p.vy<-650*u&&!p.spinT)fx.fall=1;
+  if(p.ground&&run&&run.speed>700*u&&!fx.lean)fx.lean=.05;
+  return fx;
+}
+// flying wreckage when something gets smashed
+function addDeb(e){if(!(e.t==='ob'||e.t==='mover'||e.t==='case')||!(e.h>0))return;ents.push({t:'deb',o:Object.assign({},e),x:e.x,lift:0,vx:R(140,280)*u,vy:R(520,760)*u,rot:0,vr:R(5,9)*(Math.random()<.5?-1:1),l:1.4})}
+function updDeb(e,dt,dx){e.l-=dt;e.x+=e.vx*dt-dx;e.o.x=e.x;e.vy-=2600*u*dt;e.lift+=e.vy*dt;e.rot+=e.vr*dt;
+  if(e.lift<0){e.lift=0;if(e.vy<-260*u){e.vy*=-.32;e.vr*=.5;e.vx*=.55}else{e.vy=0;e.vr*=.8;e.vx*=.9}}if(e.l<=0||e.x<-320*u)e.rm=1}
+function drawDeb(d){const o=d.o,w=o.w||60*u,h=o.h,cx=o.x+w/2,cy=GY-h/2;ctx.save();ctx.globalAlpha=clamp(d.l/.35,0,1);ctx.translate(cx,cy-d.lift);ctx.rotate(d.rot);ctx.translate(-cx,-cy);
+  if(o.t==='case')caseBox(o.x,GY-o.h,o.w,o.h-14*u,true);else if(OBS[o.k])OBS[o.k].draw(o);ctx.restore()}
+// stand-on-able things
+const PLAT={pallet:1,box:1,stack:1,fogger:1};
+const platTop=e=>e.t==='case'?e.h:(e.t==='ob'&&PLAT[e.k])?e.h:null;
+let floorE=null;
+// stamina: jumping / sliding when nothing is coming makes you tired
+function needNow(){if(!run)return true;const px=PX(),ah=px+run.speed*1.05+150*u;
+  for(const e of ents){if(e.rm||e.t==='deb'||e.dead||e.fed)continue;const ew=e.w||60*u;if(e.x+ew>px-40*u&&e.x<ah)return true}return false}
+function useAct(kind){
+  if(!run||run.duel||state!=='play'||needNow())return;
+  p.tired=(p.tired||0)+(kind==='slide'?.28:kind==='jump2'?.18:.24);
+  if(p.tired>=1&&!p.exh){p.exh=true;emote('hero','pah',1.4);setTimeout(()=>emote('hero','sweat',1.4),300);addFloat(cfg.lang==='de'?'Außer Atem!':'Out of breath!',PX()+30*u,GY-p.y-250*K(),'#9fd4ff',24);
+    const seen=st.get('hints',{});if(!seen.tired){seen.tired=1;st.set('hints',seen);setTimeout(()=>{if(state==='play')toast(cfg.lang==='de'?'Ohne Grund springen und rutschen macht müde: niedrigere Sprünge. Kurz normal laufen, dann bist du wieder fit.':'Jumping and sliding for nothing makes you tired: lower jumps. Run normally for a moment to recover.',4500)},600)}}
+}
+// monster movement styles
+function monMove(e,dt){
+  const k=MK(),dist=e.x-PX();
+  if(e.sq>0)e.sq=Math.max(0,e.sq-dt*5);
+  if(e.mv==='waddle'){e.x-=70*u*dt}
+  else if(e.mv==='hop'){e.hp=(e.hp||0)+dt;const cyc=1.2,air=.62,ph=e.hp%cyc,f=ph/air,was=e.hy||0;e.hy=ph<air?4*95*k*f*(1-f):0;
+    if(was>0&&e.hy===0){e.sq=1;if(e.x<W&&e.x>-40*u){shake=Math.max(shake,.06);for(let i=0;i<6;i++)parts.push({x:e.x+R(-40,40)*k,y:GY-R(0,6)*u,vx:R(-90,90)*u,vy:-R(20,90)*u,l:.4,m:.4,r:R(3,6)*u,c:'rgba(210,200,180,.8)',smoke:1,gr:16*u})}}}
+  else if(e.mv==='charge'){
+    if(!e.cs&&dist<run.speed*.75+210*u&&dist>60*u){e.cs=1;e.ct=.45;emote(e,'anger',.9);sfx('creak')}
+    else if(e.cs===1){e.ct-=dt;if(e.ct<=0){e.cs=2;sfx('shove')}}
+    else if(e.cs===2){e.x-=360*u*dt;if(Math.random()<.6)parts.push({x:e.x+30*k,y:GY-R(2,10)*u,vx:R(40,120)*u,vy:-R(10,60)*u,l:.35,m:.35,r:R(3,6)*u,c:'rgba(210,200,180,.75)',smoke:1,gr:14*u})}}
+}
+
+
+// ---------------------------------------------------------------- Hubwagen ride (Döner-Power) + gold chain (all missions done)
+function hubwagen(){
+  ctx.fillStyle='#8e6a12';rr(-74,-10,118,7,2);ctx.fill();
+  ctx.fillStyle='#f2b01e';rr(-78,-17,122,11,3);ctx.fill();ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(-74,-14,112,2);
+  ell(-70,-3,4,4,'#1b1c1f');ell(-46,-3,4,4,'#1b1c1f');
+  ctx.fillStyle='#f2b01e';ctx.beginPath();ctx.moveTo(40,-16);ctx.lineTo(70,-16);ctx.lineTo(76,-3);ctx.lineTo(42,-3);ctx.fill();
+  ctx.font='400 8px "Lilita One",Impact,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#1f5fbf';ctx.fillText('SLD',57,-9);
+  ctx.fillStyle='#2f3238';ctx.fillRect(56,-52,11,38);ctx.fillStyle='#9aa0a8';ctx.fillRect(58,-50,3,34);
+  ctx.strokeStyle='#26282d';ctx.lineCap='round';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(61,-50);ctx.lineTo(54,-100);ctx.stroke();
+  ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(46,-103);ctx.lineTo(64,-99);ctx.stroke();ctx.lineCap='butt';
+  const r=t*24;ctx.save();ctx.translate(60,-8);ctx.rotate(r);ell(0,0,9,9,'#1b1c1f');ctx.fillStyle='#9aa0a8';ctx.fillRect(-1.5,-7,3,14);ell(0,0,3,3,'#c9ced6');ctx.restore();
+}
+function goldChain(){
+  const n=14;for(let i=0;i<=n;i++){const a=Math.PI*(1-i/n),x=Math.cos(a)*21,y=-129+Math.sin(a)*25;ctx.save();ctx.translate(x,y);ctx.rotate(-a+Math.PI/2+(i%2?1.2:0));ell(0,0,3.8,2.4,i%2?'#d9a400':'#ffd84a');ctx.restore()}
+  ell(0,-95,10.5,10.5,'#a87800');ell(0,-95,9,9,'#ffd23a');ell(-3,-98,3,2,'rgba(255,255,255,.6)');
+  ctx.font='400 7.5px "Lilita One",Impact,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#7a5200';ctx.fillText('SLD',0,-94.5);
+  const ph=(t*1.1)%2.2;if(ph<.25){ctx.save();ctx.translate(8,-102);ctx.rotate(ph*4);ctx.fillStyle='#fff';ctx.beginPath();for(let j=0;j<8;j++){const b=j*Math.PI/4,q=j%2?1.2:5*(1-ph*3);ctx.lineTo(Math.cos(b)*q,Math.sin(b)*q)}ctx.fill();ctx.restore()}
+}
+let _gold={at:-9,v:false};
+function goldNow(){if(run&&state!=='menu')return!!run.gold;const n=performance.now();if(n-_gold.at>2000){_gold={at:n,v:allMissionsDone()}}return _gold.v}
+
 // ---------------------------------------------------------------- hazard outline (draw hazards offscreen, add a thin dark rim)
 let OUTLINE=true,OC=null,OT=null,olSlow=0,olLast=0;
 function olBegin(){
@@ -870,18 +980,23 @@ function txt(s,x,y,size,fill,stroke,rot=0){ctx.save();ctx.translate(x,y);ctx.rot
   if(stroke){ctx.lineWidth=size*.18;ctx.lineJoin='round';ctx.strokeStyle=stroke;ctx.strokeText(s,0,0)}ctx.fillStyle=fill;ctx.fillText(s,0,0);ctx.restore()}
 
 // ---------------------------------------------------------------- hero
-function drawHero(x,y,k,mode,spin,hid,helm,cos){cos=cos||0;
-  const tt=t,s=Math.sin(tt*15);const sl=mode==='slide';if(sl)mode='air';
-  const l1=mode==='run'?Math.max(0,s)*18:mode==='air'?16:0,l2=mode==='run'?Math.max(0,-s)*18:mode==='air'?5:0;
+function drawHero(x,y,k,mode,spin,hid,helm,cos,fx){cos=cos||0;fx=fx||{};
+  const tt=t,s=Math.sin(tt*(fx.slow?11:15)),fs=Math.sin(tt*22);const sl=mode==='slide';if(sl)mode='air';
+  const l1=mode==='run'?Math.max(0,s)*18:mode==='air'?(fx.fall?8+fs*8:16):0,l2=mode==='run'?Math.max(0,-s)*18:mode==='air'?(fx.fall?8-fs*8:5):0;
   const bob=mode==='idle'?Math.sin(tt*3)*1.5:mode==='run'?-Math.abs(s)*3:0;
   const TOP={A:'#1c1e23',B:'#2a2a2f',C:'#56593f',D:'#151619'}[hid],TOP2={A:'#15171b',B:'#1d1d21',C:'#45482f',D:'#0c0d0f'}[hid],PANTS={A:'#2e4a72',B:'#2b2e36',C:'#24262c',D:'#3a3d45'}[hid],SKIN='#e3b090';
-  ctx.save();ctx.translate(x,y);
+  ctx.save();ctx.translate(x,y);if(fx.lean)ctx.rotate(fx.lean);
   if(spin){ctx.translate(0,-95*k);ctx.rotate(spin);ctx.translate(0,95*k)}
   if(sl){ctx.translate(18*k,-6*k);ctx.rotate(-1.18)}
-  ctx.scale(k,k*(1-p.squash*.12));
+  ctx.scale(k*(1+(fx.sq||0)*.06-(fx.st||0)*.05),k*(1-(fx.sq||0)*.12+(fx.st||0)*.1));
+  if(fx.ride){hubwagen();ctx.translate(0,-14);
+    for(const[lx,ang]of[[-9,.04],[11,.25+.6*Math.max(0,Math.sin(t*9))]]){ctx.save();ctx.translate(lx,-60);ctx.rotate(ang);ctx.fillStyle=PANTS;rr(-8,0,16,52,5);ctx.fill();ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(-8,0,4,50);
+      ctx.fillStyle=cos>=3?'#f2c230':'#f4f4f4';rr(-11,48,23,11,5);ctx.fill();ctx.fillStyle=cos>=3?'#b8860b':'#8d939c';ctx.fillRect(-11,56,23,3);ctx.restore()}}
+  else{
   for(const[lx,lf]of[[-11,l1],[11,l2]]){
     ctx.fillStyle=PANTS;rr(lx-8,-60,16,52-lf,5);ctx.fill();ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(lx-8,-60,4,50-lf);
     ctx.fillStyle=cos>=3?'#f2c230':'#f4f4f4';rr(lx-11,-12-lf,23,11,5);ctx.fill();ctx.fillStyle=cos>=3?'#b8860b':'#8d939c';ctx.fillRect(lx-11,-4-lf,23,3);
+  }
   }
   ctx.translate(0,bob);
   ctx.fillStyle=TOP;rr(-28,-130,56,76,15);ctx.fill();
@@ -893,15 +1008,16 @@ function drawHero(x,y,k,mode,spin,hid,helm,cos){cos=cos||0;
   const air=mode==='air';
   for(const[sx,base]of[[-25,.2],[25,-.2]]){
     ctx.save();ctx.translate(sx,-122);
-    ctx.rotate(air?(sx<0?2.5:-2.5):base+(mode==='run'?.35*s*(sx<0?1:-1):0));
+    ctx.rotate(fx.ride?(sx<0?-1.12:-.72):fx.flail?(sx<0?1:-1)*(2.1+Math.sin(t*26+sx)*.9):fx.cheer?(sx<0?1:-1)*(2.85+Math.sin(t*18)*.15):helm?(sx<0?2.75:-2.75):air?(sx<0?2.5:-2.5)+(fx.fall?Math.sin(t*20+sx)*.4:0):base+(mode==='run'?.35*s*(sx<0?1:-1):0));
     ctx.fillStyle=TOP;rr(-7,0,14,48,7);ctx.fill();ctx.fillStyle=TOP2;ctx.fillRect(-7,40,14,6);
     ell(0,52,6.5,6.5,SKIN);ctx.restore();
   }
   if(hid==='C'||hid==='D'){ell(0,-130,33,14,TOP2)}
   if(hid==='A'){ell(0,-128,31,12,TOP2);ctx.strokeStyle='#d6d8dc';ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-7,-124);ctx.lineTo(-9,-110);ctx.moveTo(7,-124);ctx.lineTo(9,-110);ctx.stroke()}
   ctx.fillStyle='#c99271';ctx.fillRect(-8,-140,16,14);
-  ctx.save();if(state==='over'){ctx.translate(0,-128);ctx.rotate(-.18);ctx.translate(0,128)}
-  face(FACES[hid],0,-125,hid==='C'?84:hid==='D'?100:103);
+  if(fx.gold)goldChain();
+  ctx.save();if(state==='over'){ctx.translate(0,-128);ctx.rotate(-.18);ctx.translate(0,128)}else if(fx.tilt){ctx.translate(0,-128);ctx.rotate(fx.tilt);ctx.translate(0,128)}
+  face(FACES[hid],0,-125,hid==='C'?84:hid==='D'?100:103);faceFx(hid,0,-125,hid==='C'?84:hid==='D'?100:103,fx);
   if(helm){const top=hid==='C'?-209:-228;ctx.fillStyle=cos>=2?'#f5d76e':'#ffc21a';ctx.beginPath();ctx.ellipse(0,top+20,40,30,0,Math.PI,Math.PI*2);ctx.fill();
     ctx.fillStyle='#f0a800';ctx.fillRect(-5,top-9,10,29);ctx.fillStyle='#ffcf3d';ctx.beginPath();ctx.ellipse(0,top+20,52,8,0,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.ellipse(-16,top+4,9,5,-.5,0,7);ctx.fill();
@@ -913,25 +1029,28 @@ function drawHero(x,y,k,mode,spin,hid,helm,cos){cos=cos||0;
 // ---------------------------------------------------------------- monster
 function drawMon(m){
   const k=MK(),x=m.x;ctx.save();ctx.translate(x,GY);
-  if(m.dead){const f=Math.min(1,m.dt*3);ctx.globalAlpha=1-f;ctx.scale(1+f*.3,1-f*.7)}
-  const tt=t+m.x*.01,happy=m.v==='friend';
-  ell(0,2,46*k,8*k,'rgba(0,0,0,.25)');
-  ell(-20*k,-6*k,15*k,9*k,happy?'#2f8a5c':'#3c7a2a');ell(20*k,-6*k,15*k,9*k,happy?'#2f8a5c':'#3c7a2a');
+  const hy=m.hy||0;
+  if(m.dead){const f=Math.min(1,m.dt*2.4);ctx.globalAlpha=1-Math.max(0,f-.4)/.6;ctx.scale(1+f*.35,1-f*.72)}
+  const tt=t+m.x*.01,happy=m.v==='friend',walk=m.mv==='waddle'||m.cs===2;
+  ell(0,2,46*k*(1-Math.min(.5,hy/(200*k))),8*k,'rgba(0,0,0,.25)');
+  ctx.translate(0,-hy);if(m.sq>0)ctx.scale(1+m.sq*.16,1-m.sq*.2);
+  if(m.cs===1)ctx.translate(Math.sin(t*70)*2.5*k,0);if(m.cs===2)ctx.rotate(-.22);else if(m.mv==='waddle')ctx.rotate(Math.sin(t*9)*.07);
+  {const fl=walk?Math.sin(t*(m.cs===2?22:10))*7*k:0;ell(-20*k,-6*k-Math.max(0,fl),15*k,9*k,happy?'#2f8a5c':'#3c7a2a');ell(20*k,-6*k-Math.max(0,-fl),15*k,9*k,happy?'#2f8a5c':'#3c7a2a')}
   ctx.fillStyle='#f4ecd0';for(const fx of[-30,-22,-14,14,22,30]){ctx.beginPath();ctx.moveTo(fx*k-3*k,-4*k);ctx.lineTo(fx*k,4*k);ctx.lineTo(fx*k+3*k,-4*k);ctx.fill()}
-  const bob=Math.sin(tt*(m.push?12:6))*3*k;ctx.translate(0,bob);
+  const lg=m.laugh>0,bob=Math.sin(tt*(m.push?12:lg?24:m.cs===2?20:6))*(lg?6:3)*k;ctx.translate(0,bob);if(m.cs===1)ctx.scale(1.04,.93);
   if(m.push&&!m.dead)ctx.rotate(-.12);
   const BODY=happy?'#3fae76':'#4f9a35',BELLY=happy?'#8fe0b3':'#79c25a';
   ctx.fillStyle=BODY;ctx.beginPath();for(let i=0;i<=28;i++){const a=i/28*Math.PI*2,r=(i%2?50:58)*k;ctx.lineTo(Math.cos(a)*r*.9,-62*k+Math.sin(a)*r)}ctx.fill();
   ell(0,-56*k,30*k,34*k,BELLY);
   const wind=m.v==='throw'&&m.throwT<.35&&m.n<2&&!m.dead;
   for(const sd of[-1,1]){ctx.save();ctx.translate(sd*44*k,-80*k);
-    let r;if(m.push)r=1.45+Math.sin(t*10+sd)*.08;else if(happy&&!m.fed)r=sd<0?2.75:-2.75;else if(happy&&m.fed)r=sd<0?.5:-(2.4+Math.sin(t*10)*.4);else r=sd<0?(wind?2.6:.5+Math.sin(tt*6)*.15):-(.5+Math.sin(tt*6)*.15);
+    let r;if(m.push)r=1.45+Math.sin(t*10+sd)*.08;else if(happy&&!m.fed)r=sd<0?2.75:-2.75;else if(happy&&m.fed)r=sd<0?.5:-(2.4+Math.sin(t*10)*.4);else if(lg)r=sd<0?.2+Math.sin(t*20)*.3:-(.2+Math.sin(t*20)*.3);else if(m.cs===2)r=sd<0?1.9:-1.9;else if(m.mv==='hop'&&hy>0)r=sd<0?2.6:-2.6;else if(walk)r=(sd<0?1:-1)*(.5+Math.sin(t*10+sd)*.45);else r=sd<0?(wind?2.6:.5+Math.sin(tt*6)*.15):-(.5+Math.sin(tt*6)*.15);
     ctx.rotate(r);ctx.fillStyle=BODY;rr(-9*k,0,18*k,46*k,9*k);ctx.fill();
     ctx.fillStyle='#f4ecd0';for(const cx of[-6,0,6]){ctx.beginPath();ctx.moveTo(cx*k-2.5*k,44*k);ctx.lineTo(cx*k,54*k);ctx.lineTo(cx*k+2.5*k,44*k);ctx.fill()}
     ctx.restore()}
   if(wind)drawTV(-58*k,-150*k,-.3);
   ctx.fillStyle='#efe3bf';for(const sd of[-1,1]){ctx.beginPath();ctx.moveTo(sd*16*k,-196*k);ctx.quadraticCurveTo(sd*40*k,-206*k,sd*42*k,-232*k);ctx.quadraticCurveTo(sd*30*k,-212*k,sd*8*k,-206*k);ctx.fill()}
-  {const mf=m.f||others(run?run.hero:cfg.hero)[0];face(FACES[mf],0,-92*k,(mf==='C'?100:118)*k);if(santaDay())santaHat(4*k,-92*k-(mf==='C'?100:118)*k*.9,k)}
+  {const mf=m.f||others(run?run.hero:cfg.hero)[0];face(FACES[mf],0,-92*k,(mf==='C'?100:118)*k);faceFx(mf,0,-92*k,(mf==='C'?100:118)*k,{brows:happy||lg?null:'angry',blush:happy||lg,xeyes:m.dead});if(santaDay())santaHat(4*k,-92*k-(mf==='C'?100:118)*k*.9,k)}
   if(!happy){ctx.fillStyle='#fff';for(const sd of[-1,1]){ctx.beginPath();ctx.moveTo(sd*12*k,-94*k);ctx.lineTo(sd*8*k,-82*k);ctx.lineTo(sd*4*k,-94*k);ctx.fill()}}
   if(happy&&!m.fed)drawDoner(0,-262*k+Math.sin(t*5)*3*k,u*.95,Math.sin(t*3)*.08);
   ctx.restore();
@@ -1031,7 +1150,9 @@ OBS.lineArr={w:70,h:0,draw(o){const x=o.x,w=o.w,bot=GY-o.c,n=4,bh=34*u;ctx.strok
 // SLD truck: platform you can land on and run across
 const TRK={cab:86,cabH:118,boxH:158,w:330};
 function truckTop(e,x){const c=e.x+TRK.cab*u;if(x<e.x+6*u||x>e.x+e.w-6*u)return null;return x<c?TRK.cabH*u:TRK.boxH*u}
-function floorAt(){let f=0;const px=PX();for(const e of ents){if(e.t!=='truck'||e.rm)continue;for(const dx of[-12*u,12*u]){const tp=truckTop(e,px+dx);if(tp!=null&&p.y>=tp-14*u)f=Math.max(f,tp)}}return f}
+function floorAt(){let f=0;floorE=null;const px=PX(),hw=14*K();for(const e of ents){if(e.rm)continue;
+  if(e.t==='truck'){for(const dx of[-12*u,12*u]){const tp=truckTop(e,px+dx);if(tp!=null&&p.y>=tp-14*u&&tp>f){f=tp;floorE=e}}}
+  else{const tp=platTop(e);if(tp!=null&&px+hw>e.x+3*u&&px-hw<e.x+e.w-3*u&&p.y>=tp-15*u&&tp>f){f=tp;floorE=e}}}return f}
 function drawTruck(e){
   const x=e.x,g=GY,c=TRK.cab*u,ch=TRK.cabH*u,bh=TRK.boxH*u,w=e.w;
   // box body
@@ -1208,49 +1329,66 @@ function addPts(base,x,y,label){
 }
 // ======================================================================= tricks: skill moves that are discovered while playing
 const TRICKS={
-  near:{pts:20,en:['Close call!','Clear an obstacle by a hair.','Cut it really close…'],de:['Knapp!','Ein Hindernis ganz knapp überspringen.','Ganz knapp ist auch vorbei…']},
-  flip:{pts:30,en:['Flip over!','Do the double-jump flip while you are above an obstacle.','Show off while passing over something.'],de:['Salto drüber!','Den Salto machen, während du über einem Hindernis bist.','Angeben, während du drüber fliegst.']},
-  pslide:{pts:25,en:['Perfect slide!','Start sliding at the very last moment before a truss.','Duck… at the very last second.'],de:['Perfekt gerutscht!','Erst im allerletzten Moment unter die Traverse rutschen.','Ducken… in der allerletzten Sekunde.']},
-  sjump:{pts:15,en:['Slide jump!','Jump straight out of a slide: you fly higher. (Hold slide + jump)','What happens if you jump while sliding?'],de:['Rutsch-Sprung!','Direkt aus dem Rutschen springen: du fliegst höher. (Rutschen halten + springen)','Was passiert, wenn du beim Rutschen springst?']},
-  dive:{pts:20,en:['Dive jump!','Drop fast (⬇ in the air) and jump again right when you land.','Come down fast, go straight back up.'],de:['Sturzflug!','In der Luft ⬇ drücken und direkt nach der Landung wieder springen.','Schnell runter, sofort wieder hoch.']},
-  dstomp:{pts:100,en:['Double stomp!','Stomp two monsters without touching the ground.','Two heads, one jump.'],de:['Doppel-Stomp!','Zwei Monster plätten, ohne den Boden zu berühren.','Zwei Köpfe, ein Sprung.']},
-  tjump:{pts:60,en:['Truck jump!','Jump off the SLD truck roof and clear an obstacle before landing.','The truck is a springboard.'],de:['Truck-Sprung!','Vom Truck-Dach abspringen und ein Hindernis überfliegen.','Der Truck ist ein Sprungbrett.']},
-  lhelm:{pts:30,en:['Last-second helmet!','Put the helmet on only just before something hits it.','Helmet on… just in time.'],de:['Last-Second-Helm!','Den Helm erst kurz vor dem Aufprall aufsetzen.','Helm auf… gerade noch rechtzeitig.']},
-  allc:{pts:50,en:['All coins!','Collect every coin of a coin row.','Leave nothing behind.'],de:['Alle Münzen!','Jede Münze einer Münzreihe einsammeln.','Lass nichts liegen.']},
-  wreck:{pts:75,en:['Wrecking ball!','Smash 3 things during one Döner-Power.','With Döner-Power, break more.'],de:['Abrissbirne!','3 Dinge während einer Döner-Power zertrümmern.','Mit Döner-Power mehr kaputt machen.']},
-  header:{pts:40,en:['Header!','Block a TV thrown by a monster with your helmet.','Catch what the monster throws, with your head.'],de:['Kopfball!','Einen Monster-Fernseher mit dem Helm abwehren.','Fang, was das Monster wirft, mit dem Kopf.']}};
+  near:{lv:1,pts:20,en:['Close call!','Clear an obstacle by a hair.','Cut it really close…'],de:['Knapp!','Ein Hindernis ganz knapp überspringen.','Ganz knapp ist auch vorbei…']},
+  flip:{lv:1,pts:30,en:['Flip over!','Do the double-jump flip while you are above an obstacle.','Show off while passing over something.'],de:['Salto drüber!','Den Salto machen, während du über einem Hindernis bist.','Angeben, während du drüber fliegst.']},
+  pslide:{lv:2,pts:25,en:['Perfect slide!','Start sliding at the very last moment before a truss.','Duck… at the very last second.'],de:['Perfekt gerutscht!','Erst im allerletzten Moment unter die Traverse rutschen.','Ducken… in der allerletzten Sekunde.']},
+  sjump:{lv:1,pts:15,en:['Slide jump!','Jump straight out of a slide: you fly higher. (slide, then jump)','What happens if you jump while sliding?'],de:['Rutsch-Sprung!','Direkt aus dem Rutschen springen: du fliegst höher. (Rutschen halten + springen)','Was passiert, wenn du beim Rutschen springst?']},
+  dive:{lv:2,pts:20,en:['Dive jump!','Drop fast (⬇ in the air) and jump again right when you land.','Come down fast, go straight back up.'],de:['Sturzflug!','In der Luft ⬇ drücken und direkt nach der Landung wieder springen.','Schnell runter, sofort wieder hoch.']},
+  dstomp:{lv:3,pts:100,en:['Double stomp!','Stomp two monsters without touching the ground.','Two heads, one jump.'],de:['Doppel-Stomp!','Zwei Monster plätten, ohne den Boden zu berühren.','Zwei Köpfe, ein Sprung.']},
+  tjump:{lv:2,pts:60,en:['Truck jump!','Jump off the SLD truck roof and clear an obstacle before landing.','The truck is a springboard.'],de:['Truck-Sprung!','Vom Truck-Dach abspringen und ein Hindernis überfliegen.','Der Truck ist ein Sprungbrett.']},
+  lhelm:{lv:2,pts:30,en:['Last-second helmet!','Put the helmet on only just before something hits it.','Helmet on… just in time.'],de:['Last-Second-Helm!','Den Helm erst kurz vor dem Aufprall aufsetzen.','Helm auf… gerade noch rechtzeitig.']},
+  allc:{lv:1,pts:50,en:['All coins!','Collect every coin of a coin row.','Leave nothing behind.'],de:['Alle Münzen!','Jede Münze einer Münzreihe einsammeln.','Lass nichts liegen.']},
+  wreck:{lv:2,pts:75,en:['Wrecking ball!','Smash 3 things during one Döner-Power.','With Döner-Power, break more.'],de:['Abrissbirne!','3 Dinge während einer Döner-Power zertrümmern.','Mit Döner-Power mehr kaputt machen.']},
+  header:{lv:2,pts:40,en:['Header!','Block a TV thrown by a monster with your helmet.','Catch what the monster throws, with your head.'],de:['Kopfball!','Einen Monster-Fernseher mit dem Helm abwehren.','Fang, was das Monster wirft, mit dem Kopf.']},
+  parkour:{lv:3,pts:60,en:['Parkour!','Land on three platforms in a row (pallets, boxes, flight cases) without touching the floor.','The floor is lava.'],de:['Parkour!','Auf drei Plattformen hintereinander landen (Paletten, Kartons, Cases), ohne den Boden zu berühren.','Der Boden ist Lava.']},
+  uslide:{lv:3,pts:50,en:['Under-slide!','Slide under a hopping monster while it is in the air.','Some monsters jump. Jumping isn’t the only answer.'],de:['Druntergerutscht!','Unter einem hüpfenden Monster durchrutschen, während es in der Luft ist.','Manche Monster springen. Springen ist nicht die einzige Antwort.']},
+  untouch:{lv:3,pts:150,en:['Untouchable!','Run 2 minutes in one run without getting hit once.','Not a single scratch. For a long time.'],de:['Unberührbar!','2 Minuten in einer Runde laufen, ohne ein einziges Mal getroffen zu werden.','Kein einziger Kratzer. Sehr lange.']},
+  lunchking:{lv:3,pts:120,en:['Lunch king!','Eat 4 döner in one run during the lunch break (12:00–12:45).','At twelve the döner rain begins. Be hungry.'],de:['Mittagspausen-König!','In einer Runde während der Mittagspause (12:00–12:45) 4 Döner essen.','Um zwölf beginnt der Döner-Regen. Sei hungrig.']},
+  snowslide:{lv:4,pts:200,en:['Snow angel!','A perfect slide while it is really snowing in Nürnberg.','When Nürnberg turns white, go low at the very last moment.'],de:['Schneeengel!','Ein perfekter Rutscher, während es in Nürnberg wirklich schneit.','Wenn Nürnberg weiß wird: im allerletzten Moment ganz tief.']},
+  nikolaus:{lv:4,pts:200,en:['Nikolaus stomp!','Stomp a monster wearing a Santa hat (only on Nikolaus and at Christmas).','On a few days a year the monsters dress up. Show them who’s boss.'],de:['Nikolaus-Stomp!','Ein Monster mit Weihnachtsmütze plätten (nur an Nikolaus und Weihnachten).','An ein paar Tagen im Jahr verkleiden sich die Monster. Zeig ihnen, wer der Chef ist.']},
+  blitz:{lv:4,pts:250,en:['Lightning rod!','Wear the helmet at the moment lightning strikes during a real Nürnberg thunderstorm.','When the sky flashes, protect your head.'],de:['Blitzableiter!','Den Helm tragen, genau wenn bei einem echten Nürnberger Gewitter der Blitz einschlägt.','Wenn der Himmel blitzt, schütz deinen Kopf.']}};
 let trickSeen=st.get('tricks',{});
 function trick(k,x,y){
   if(!run||run.duel||state!=='play')return;const d=TRICKS[k],L=cfg.lang==='de'?d.de:d.en;
-  run.stats.tricks=(run.stats.tricks||0)+1;addPts(d.pts,x??PX()+40*u,y??GY-p.y-250*K(),L[0]);run.comboT=Math.max(run.comboT,3.2);
+  run.stats.tricks=(run.stats.tricks||0)+1;p.cheerT=.55;emote('hero','sparkle',.8);addPts(d.pts,x??PX()+40*u,y??GY-p.y-250*K(),L[0]);run.comboT=Math.max(run.comboT,3.2);
   burst(x??PX(),y??GY-p.y-200*K(),10,['#ffe14d','#ffffff','#7fd4ff'],.7);
   if(!trickSeen[k]){trickSeen[k]=1;st.set('tricks',trickSeen);banner(cfg.lang==='de'?'NEUER TRICK!':'NEW TRICK!');sfx('power');setTimeout(()=>{if(state==='play')toast(L[0]+' '+L[1],4200)},250);run.newTricks=(run.newTricks||[]).concat(L[0])}
   else sfx('level');
 }
+function jumpMul(){return(p.exh?.88:1)*(p.helm?.93:1)}
 function doJump(n){
-  if(n===1){if(run&&run.diveQ){run.diveQ=0;trick('dive')}if(run&&floorAt()>0)run.truckAir=1;p.vy=980*u;p.jumps=1;p.ground=false;p.hold=true;sfx('jump');dust(6)}
-  else{p.vy=900*u;p.jumps=2;p.spinT=.001;p.hold=true;sfx('jump2');if(run)run.stats.flip=(run.stats.flip||0)+1}
+  p.coyote=0;p.stretch=1;
+  if(n===1){if(run&&run.diveQ){run.diveQ=0;trick('dive')}if(run&&floorAt()>0&&floorE&&floorE.t==='truck')run.truckAir=1;p.vy=980*u*jumpMul();p.jumps=1;p.ground=false;p.hold=true;sfx('jump');dust(6);useAct('jump')}
+  else{p.vy=900*u*jumpMul();p.jumps=2;p.spinT=.001;p.hold=true;sfx('jump2');if(run)run.stats.flip=(run.stats.flip||0)+1;useAct('jump2')}
 }
 function press(){if(state!=='play'||paused)return;
   if(p.ground&&run&&run.playT-(run.diveLand||-9)<.3){run.diveLand=-9;p.slide=false;p.slideLock=.3;p.buf=.14;run.diveQ=1;return}
-  if(p.slide&&p.ground){p.slide=false;p.slideLock=.25;p.vy=1180*u;p.jumps=1;p.ground=false;p.hold=true;sfx('jump2');dust(8);trick('sjump');return}
+  if(p.slide&&p.ground){p.slide=false;p.slideLock=.25;p.stretch=1;p.vy=1180*u*jumpMul();p.jumps=1;p.ground=false;p.hold=true;sfx('jump2');dust(8);trick('sjump');return}
   p.buf=.14}
 function releaseJ(){p.hold=false}
 function playerUpdate(dt){
   if(p.buf>0){if(p.ground){doJump(1);p.buf=0}else if(p.jumps<2){doJump(p.jumps===0?1:2);p.buf=0}else p.buf-=dt}
   const fl=floorAt();
-  if(p.ground&&p.y>fl+1){p.ground=false;p.jumps=Math.max(p.jumps,1);p.vy=0}
+  if(p.ground&&p.y>fl+1){p.ground=false;p.jumps=0;p.coyote=.11;p.vy=0}
+  if(!p.ground&&p.coyote>0){p.coyote-=dt;if(p.coyote<=0&&p.jumps===0)p.jumps=1}
   if(!p.ground){
-    let g=(p.hold&&p.vy>0)?2100*u:3000*u;if(p.down)g=7000*u;
-    p.vy-=g*dt;p.y+=p.vy*dt;
-    if(p.y<=fl&&p.vy<=0){if(run){if(p.down)run.diveLand=run.playT;run.airStomps=0;if(fl===0)run.truckAir=0}p.y=fl;p.vy=0;p.ground=true;p.jumps=0;p.spinT=0;p.squash=1;dust(5);sfx('land');
-      if(fl>0&&run&&!run.truckBonus){run.truckBonus=1;addPts(25,PX(),GY-p.y-240*K(),cfg.lang==='de'?'Truck-Surfer':'Truck surfer')}}
+    let g=(p.hold&&p.vy>0)?2100*u:3000*u;if(p.down)g=7000*u;else if(p.hold&&Math.abs(p.vy)<150*u)g*=.6;
+    p.vy-=g*dt;if(!p.down&&p.vy<-2000*u)p.vy=-2000*u;p.y+=p.vy*dt;
+    if(p.y<=fl&&p.vy<=0){if(run){if(p.down)run.diveLand=run.playT;run.airStomps=0;if(!floorE||floorE.t!=='truck')run.truckAir=0;
+        if(floorE&&floorE.t!=='truck'){const e=floorE;e.landed=1;if(run.lastPlat!==e){run.lastPlat=e;run.platChain=(run.platChain||0)+1;if(run.platChain===3)trick('parkour')}
+          const seen=st.get('hints',{});if(!seen.plat&&!run.duel){seen.plat=1;st.set('hints',seen);toast(cfg.lang==='de'?'Paletten, Kartons und Cases: oben drauf landen ist sicher. Nur nicht dagegen laufen!':'Pallets, boxes and cases: landing on top is safe. Just don’t run into them!',4200)}}
+        else{run.platChain=0;run.lastPlat=null}}p.y=fl;p.vy=0;p.ground=true;p.jumps=0;p.spinT=0;p.squash=1;dust(5);sfx('land');
+      if(fl>0&&run&&!run.truckBonus&&floorE&&floorE.t==='truck'){run.truckBonus=1;addPts(25,PX(),GY-p.y-240*K(),cfg.lang==='de'?'Truck-Surfer':'Truck surfer')}}
   }
   if(p.ground&&fl===0&&p.y>0)p.y=0;
-  p.squash=Math.max(0,p.squash-dt*6);if(p.spinT){p.spinT+=dt;if(p.spinT>.42)p.spinT=0}
-  const wantSlide=(p.down||p.slideKey)&&p.ground;
-  if(p.slideLock>0)p.slideLock-=dt;
-  if(wantSlide&&!p.slide&&!(p.slideLock>0)){p.slide=true;p.slideT0=run?run.playT:0;sfx('slide')}else if(!wantSlide)p.slide=false;
+  p.squash=Math.max(0,p.squash-dt*6);p.stretch=Math.max(0,(p.stretch||0)-dt*5);
+  if(p.tired>0){p.tired=Math.max(0,p.tired-dt*(p.ground&&!p.slide?.11:.03));if(p.exh&&p.tired<.4){p.exh=false;emote('hero','note',1)}}
+  for(const k of['hurtT','cheerT','eatT'])if(p[k]>0)p[k]-=dt;if(p.spinT){p.spinT+=dt;if(p.spinT>.42)p.spinT=0}
+  const dn=!!(p.down||p.slideKey);if(dn&&!p.dnPrev)p.slideReq=.14;p.dnPrev=dn;
+  if(p.slideLock>0)p.slideLock-=dt;if(p.slideReq>0)p.slideReq-=dt;
+  if(p.slide){p.slideT-=dt;if(p.slideT<=0&&dn&&p.slideX<p.slideMax){p.slideX+=dt;p.slideT=1e-4}
+    if(p.slideT<=0||!p.ground){p.slide=false;p.slideLock=.12}}
+  else if(p.slideReq>0&&p.ground&&!(p.slideLock>0)){const sp=run?run.speed:340*u,D=clamp(240*u/sp+.18,.42,.9)*(p.exh?.75:1);p.slide=true;p.slideT=D;p.slideX=0;p.slideMax=D*.45;p.slideReq=0;p.slideT0=run?run.playT:0;sfx('slide');useAct('slide')}
   if(p.slide&&Math.random()<.5)parts.push({x:PX()-R(10,40)*u,y:GY-R(1,6)*u,vx:-R(60,160)*u,vy:-R(20,80)*u,l:.35,m:.35,r:R(2,5)*u,c:'#ffffff',smoke:1,gr:20*u});
   // helmet: hold to wear, limited energy
   if(p.helmKey&&p.helmE>0){if(!p.helm){sfx('helm');p.helmT0=run?run.playT:0}p.helm=true;p.helmE=Math.max(0,p.helmE-dt*.45)}else{p.helm=false;p.helmE=Math.min(1,p.helmE+dt*.3)}
@@ -1294,7 +1432,9 @@ function director(dx){
   }else if(ch==='mon'){
     const fr=rng()<(run.lunch?.5:M.friend),push=!fr&&rng()<.4;
     if(push){const c={t:'case',x:x0,w:96*u,h:70*u,vx:0};ents.push(c);const m={t:'mon',v:'push',x:c.x+c.w+26*u,throwT:9,n:2,push:c,f:RP(others(run.hero))};ents.push(m);run.lock=m}
-    else{const m={t:'mon',v:fr?'friend':'throw',x:x0+30*u,throwT:RR(.3,.7),n:0,f:RP(others(run.hero))};ents.push(m);run.lock=m}
+    else{const m={t:'mon',v:fr?'friend':'throw',x:x0+30*u,throwT:RR(.3,.7),n:0,f:RP(others(run.hero))};
+      if(!fr){const rv=rng();m.mv=d<.12?(rv<.6?'':'waddle'):rv<.3?'':rv<.55?'waddle':rv<.8?'hop':'charge';if(m.mv==='hop'){m.n=2;m.hp=rng()*1.2}else if(m.mv)m.n=1}
+      ents.push(m);run.lock=m}
     run.next=minGap;
   }else if(ch==='coins'){
     const n=4+Math.floor(rng()*3),hi=rng()<.5;
@@ -1310,20 +1450,22 @@ function updEnt(e,dt,dx){
   else if(e.t==='coin'||e.t==='doner'){e.x-=dx;if(run.power>0){const px=PX(),py=GY-p.y-110*K(),ex=e.x,ey=GY-e.h,dd=Math.hypot(px-ex,py-ey);if(dd<260*u){e.x+=(px-ex)*dt*6;e.h-=(py-ey)*dt*6}}if(e.x<-60*u)e.rm=1}
   else if(e.t==='mover'){e.x-=dx+e.v*dt;if(e.x<-200*u)e.rm=1}
   else if(e.t==='truck'){e.x-=dx;if(e.x<-e.w-40*u)e.rm=1}
-  else if(e.t==='genie'){e.x-=dx;if(e.x-PX()<run.speed*1.5+120*u&&e.plat<215*u){if(!e.up){e.up=1;sfx('creak')}e.plat=Math.min(215*u,e.plat+170*u*dt)}if(e.x<-200*u)e.rm=1}
-  else if(e.t==='drop'){e.x-=dx;if(!e.fall&&e.x-PX()<run.speed*.62+40*u){e.fall=1;e.y=-e.h;e.vy=0;sfx('creak')}
+  else if(e.t==='genie'){e.x-=dx;if(e.x-PX()<run.speed*1.5+120*u&&e.plat<215*u){if(!e.up){e.up=1;sfx('creak');emote(e,'excl',1)}e.plat=Math.min(215*u,e.plat+170*u*dt)}if(e.x<-200*u)e.rm=1}
+  else if(e.t==='drop'){e.x-=dx;if(!e.fall&&e.x-PX()<run.speed*.62+40*u){e.fall=1;e.y=-e.h;e.vy=0;sfx('creak');emote('hero','excl',.8)}
     if(e.fall){e.vy+=2600*u*dt;e.y+=e.vy*dt;if(e.y>=GY){e.rm=1;shake=Math.max(shake,.25);burst(e.x,GY-6*u,14,['#9aa0a8','#ffcf33','#2b2d33','#fff'],1);sfx('smash')}}
     if(e.x<-120*u)e.rm=1}
   else if(e.t==='case'){e.x-=dx+e.vx*dt;if(e.vx>0)e.vx=Math.max(120*u,e.vx-140*u*dt);if(e.x<-e.w-40)e.rm=1}
+  else if(e.t==='deb')updDeb(e,dt,dx);
   else if(e.t==='tv'&&e.flat){e.x+=e.vx*dt-dx;e.rot+=e.vr*dt;if(e.x<-80*u)e.rm=1}
   else if(e.t==='tv'){e.x+=e.vx*dt-dx;e.vy+=900*u*dt;e.y+=e.vy*dt;e.rot+=e.vr*dt;if(e.y>GY-18*u){e.rm=1;shake=Math.max(shake,.2);burst(e.x,GY-8*u,10,['#5ab8ff','#ff4f8b','#ffcf33','#222']);sfx('smash')}if(e.x<-80*u)e.rm=1}
   else if(e.t==='mon'){
-    if(e.say>0)e.say-=dt;
-    if(e.push&&!e.dead){const c=e.push;c.x-=70*u*dt;e.x=c.x+c.w+26*u;if(c.x<Math.min(W*.62,PX()+520*u)&&c.x>PX()){c.vx=330*u;e.push=null;sfx('shove');shake=.2}return}
+    if(e.say>0)e.say-=dt;if(e.laugh>0)e.laugh-=dt;if(e.pantT>0){e.pantT-=dt;if(e.pantT<=0)emote(e,'sweat',1.6)}
+    if(e.push&&!e.dead){const c=e.push;c.x-=70*u*dt;e.x=c.x+c.w+26*u;if(c.x<Math.min(W*.62,PX()+520*u)&&c.x>PX()){c.vx=330*u;c.src=e;e.push=null;sfx('shove');shake=.2;emote(e,'anger',.9);emote('hero','sweat',.9)}else if(Math.random()<dt*.7)emote(e,'sweat',.8);return}
     e.x-=dx;if(e.v==='friend'&&!e.fed)e.x-=40*u*dt;
-    if(e.dead){e.dt=(e.dt||0)+dt;if(e.dt>.5)e.rm=1;return}
-    if(e.v==='throw'){e.throwT-=dt;if(e.throwT<=0&&e.n<2&&e.x<Math.min(W+10*u,PX()+760*u)&&e.x>PX()+170*u){e.n++;e.throwT=R(.9,1.4);sfx('throw');
-      ents.push({t:'tv',x:e.x-35*u,y:GY-90*u,vx:-R(40,150)*u,vy:-R(380,540)*u,rot:-.3,vr:R(-5,-2),atk:e.atk})}}
+    if(e.dead){e.dt=(e.dt||0)+dt;if(e.dt>.75)e.rm=1;return}
+    if(e.mv&&state==='play')monMove(e,dt);
+    if(e.v==='throw'){e.throwT-=dt;if(e.throwT<=0&&e.n<2&&!e.cs&&e.x<Math.min(W+10*u,PX()+760*u)&&e.x>PX()+170*u){e.n++;e.throwT=R(.9,1.4);sfx('throw');if(e.n===1)emote(e,'anger',.7);if(e.n===2)e.pantT=.7;
+      ents.push({t:'tv',x:e.x-35*u,y:GY-90*u,vx:-R(40,150)*u,vy:-R(380,540)*u,rot:-.3,vr:R(-5,-2),atk:e.atk,src:e})}}
     if(e.x<-140*u)e.rm=1;
   }
 }
@@ -1335,13 +1477,13 @@ function collide(){
       const over=OBS[e.k]&&OBS[e.k].h===0;
       if(pb[2]>e.x&&pb[0]<e.x+e.w){
         if(over){if(e.reach==null)e.reach=run.playT;if(!p.slide)e.noSlide=1}
-        else{const cl=p.y-e.h;if(cl>0&&cl<16*u)e.close=1;if(p.spinT&&cl>0)e.flip=1;if(cl>0&&run.truckAir)e.tj=1}}
+        else{if(p.ground&&floorE===e)e.landed=1;const cl=p.y-e.h;if(cl>0&&cl<16*u)e.close=1;if(p.spinT&&cl>0)e.flip=1;if(cl>0&&run.truckAir)e.tj=1}}
       else if(!e.done&&e.x+e.w<pb[0]){e.done=1;
-        if(over){if(!e.noSlide&&p.slide&&e.reach!=null&&p.slideT0>e.reach-.3)trick('pslide')}
-        else{if(e.tj)trick('tjump');else if(e.flip)trick('flip');else if(e.close)trick('near')}}
+        if(over){if(!e.noSlide&&p.slide&&e.reach!=null&&p.slideT0>e.reach-.22)trick('pslide');if(WX.k==='snow'&&WX.real&&!run.snowA){run.snowA=1;trick('snowslide')}}
+        else if(!e.landed){if(e.tj)trick('tjump');else if(e.flip)trick('flip');else if(e.close)trick('near')}}
     }
-    if(e.t==='ob'){if(OBS[e.k].hb(e).some(r=>overlap(pb,r)))touchBad(e,e.k)}
-    if(e.t==='case'){if(overlap(pb,[e.x+8*u,GY-e.h+8*u,e.x+e.w-8*u,GY]))touchBad(e,'case')}
+    if(e.t==='ob'){if(!(PLAT[e.k]&&p.y>=e.h-15*u)&&OBS[e.k].hb(e).some(r=>overlap(pb,r)))touchBad(e,e.k)}
+    if(e.t==='case'){if(p.y<e.h-15*u&&overlap(pb,[e.x+8*u,GY-e.h+8*u,e.x+e.w-8*u,GY]))touchBad(e,'case')}
     else if(e.t==='ob'||e.t==='mover'){}
     else if(e.t==='tv'){const cx=clamp(e.x,pb[0],pb[2]),cy=clamp(e.y,pb[1],pb[3]);if(Math.hypot(cx-e.x,cy-e.y)<17*u){if(p.helm&&!e.flat&&e.vy>0&&e.y<pb[1]+60*k)helmBlock(e);else touchBad(e,'tv')}}
     else if(e.t==='drop'&&e.fall){const r=[e.x-e.w/2,e.y-e.h,e.x+e.w/2,e.y];if(overlap(pb,r)){if(p.helm)helmBlock(e);else touchBad(e,'drop')}}
@@ -1353,10 +1495,12 @@ function collide(){
       else if(rig.some(r=>overlap(pb,r)))touchBad(e,'genie')}
     else if(e.t==='coin'||e.t==='doner'){const ey=GY-e.h,rr2=(e.t==='doner'?32:22)*u;if(e.x+rr2>pb[0]&&e.x-rr2<pb[2]&&ey+rr2>pb[1]&&ey-rr2<pb[3])collect(e)}
     else if(e.t==='mon'&&!e.dead&&!e.fed){
-      const body=[e.x-38*mk,GY-118*mk,e.x+38*mk,GY],head=[e.x-28*mk,GY-205*mk,e.x+28*mk,GY-110*mk];
+      const hy=e.hy||0,body=[e.x-38*mk,GY-118*mk-hy,e.x+38*mk,GY-hy],head=[e.x-28*mk,GY-205*mk-hy,e.x+28*mk,GY-110*mk-hy];
+      if(e.v!=='friend'&&pb[2]>body[0]&&pb[0]<body[2]&&p.slide&&hy>40*mk)e.under=1;
+      if(e.v!=='friend'&&!e.passed&&body[2]<pb[0]){e.passed=1;if(e.under&&!e.hitP)trick('uslide');else if(!p.ground&&state==='play')emote(e,'q',1)}
       if(e.v==='friend'){const hit=[e.x-48*mk,GY-300*mk,e.x+48*mk,GY];if(overlap(pb,hit))feed(e);continue}
       if(overlap(pb,body)||overlap(pb,head)){
-        if(p.vy<0&&pb[3]<GY-178*mk)stomp(e);else touchBad(e,'mon');
+        if(p.vy<0&&pb[3]<GY-178*mk-hy)stomp(e);else{e.hitP=1;touchBad(e,'mon')}
       }
     }
   }
@@ -1367,14 +1511,15 @@ function collect(e){
   else{gotDoner(x,y)}
 }
 function gotDoner(x,y){
-  run.stats.doner++;totDoner++;addPts(50,x,y,'Döner');sfx('doner');burst(x,y,16,['#ffcf33','#e9b467','#4fae3c','#e8402f']);
+  run.stats.doner++;totDoner++;if(run.lunch&&run.stats.doner>=4&&!run.lunchA){run.lunchA=1;setTimeout(()=>trick('lunchking'),300)}p.eatT=1.1;p.tired=0;p.exh=false;emote('hero','heart',1.1);addPts(50,x,y,'Döner');sfx('doner');burst(x,y,16,['#ffcf33','#e9b467','#4fae3c','#e8402f']);
   if(run.M.lives>0&&run.lives<run.M.lives&&run.playT<90){run.lives++;addFloat(L_().life,PX(),GY-p.y-240*K(),'#ff8a9a',22)}
   if(run.M.timer){run.timeLeft+=3;addFloat('+3 s',PX()+60*u,GY-p.y-200*K(),'#7fd4ff',22)}
-  if(run.power<=0){sfx('power');banner('DÖNER-POWER!');run.powSmash=0}run.power=6;
+  if(run.power<=0){sfx('power');banner('DÖNER-POWER!');run.powSmash=0;setTimeout(()=>{if(state==='play'&&run&&run.power>0)addFloat(pick(['Hubwagen-Express!','Hubwagen!','Platz da!','Achtung, Hubwagen!']),PX()+40*u,GY-p.y-260*K(),'#ffd23a',26)},450)}run.power=6;
 }
-function feed(e){e.fed=1;e.say=1.8;gotDoner(e.x,GY-260*MK());sfx('yum')}
-function stomp(e){if(run.duel)charge(2);if(!p.ground){run.airStomps=(run.airStomps||0)+1;if(run.airStomps===2)setTimeout(()=>trick('dstomp',e.x,GY-220*MK()),0)}e.dead=1;e.dt=0;run.stats.stomp++;addPts(25,e.x,GY-200*MK(),'Stomp');p.vy=820*u;p.jumps=1;p.ground=false;sfx('stomp');puff(e.x,GY-150*MK(),12,1);shake=Math.max(shake,.15)}
+function feed(e){e.fed=1;e.say=1.8;emote(e,'heart',1.6);gotDoner(e.x,GY-260*MK());sfx('yum')}
+function stomp(e){if(run.duel)charge(2);if(!p.ground){run.airStomps=(run.airStomps||0)+1;if(run.airStomps===2)setTimeout(()=>trick('dstomp',e.x,GY-220*MK()),0)}e.dead=1;e.dt=0;e.sq=0;run.stats.stomp++;if(santaDay()&&!run.nikoA){run.nikoA=1;setTimeout(()=>trick('nikolaus',e.x,GY-260*MK()),0)}emote(e,'stars',.9);addPts(25,e.x,GY-200*MK(),'Stomp');p.vy=820*u;p.jumps=1;p.ground=false;sfx('stomp');puff(e.x,GY-150*MK(),12,1);shake=Math.max(shake,.15)}
 function smash(e,pts){
+  if(e.t!=='mon')addDeb(e);
   e.rm=1;if(e.t==='genie')e.dead=1;if(e.t==='mon'){e.rm=0;e.dead=1;e.dt=0}
   const x=e.t==='tv'||e.t==='genie'||e.t==='drop'?e.x:e.x+(e.w||0)/2,y=e.t==='tv'?e.y:e.t==='genie'?GY-e.plat:GY-(e.h||100*u)/2;
   burst(x,y,14,['#c99a63','#ff7a1a','#2c2f36','#ffffff','#ffcf33'],1.2);sfx('smash');shake=Math.max(shake,.2);
@@ -1389,11 +1534,13 @@ function helmBlock(e){
 function touchBad(e,cause){
   if(run.power>0){smash(e,e.t==='mon'?25:15);return}
   if(run.inv>0)return;
-  smash(e,0);run.combo=0;run.mult=1;sfx('hit');shake=.4;flash=.35;
+  smash(e,0);run.combo=0;run.mult=1;run.lastHit=run.playT;sfx('hit');shake=.4;flash=.35;
+  {const src=e.src||(e.t==='mon'?e:null);if(src&&!src.dead){src.laugh=1.4;emote(src,'haha',1.4)}}
   if(run.duel&&e.atk&&duel){duel.ht++;dsend('hit',{})}
   if(run.M.timer){run.timeLeft=Math.max(0,run.timeLeft-5);run.stun=.8;run.inv=1.2;addFloat('-5 s',PX(),GY-p.y-230*K(),'#ff6b6b',26);return}
   run.lives--;if(run.lives<=0)return die(cause);
   run.inv=1.8;addFloat(pick(['Autsch!','Aua!','Uff!','Hoppla!']),PX()+20*u,GY-p.y-240*K(),'#ff6b6b',30);
+  p.hurtT=.6;emote('hero','stars',1.2);if(p.ground&&!p.slide){p.vy=380*u;p.ground=false;p.jumps=1}
 }
 
 // ---------------------------------------------------------------- death
@@ -1455,7 +1602,7 @@ function motivLine(s,cause,isNew){
 function die(cause){
   if(run&&run.duel)return duelLose(cause);
   $('rb').hidden=true;p.helmKey=false;p.slideKey=false;
-  state='over';run.deadT=0;run.deadX=0;p.vy=950*u;p.ground=false;p.spinT=0;run.word=pickWord();flash=1;shake=.4;
+  state='over';run.deadT=0;run.deadX=0;p.vy=950*u;emote('hero','stars',3);p.ground=false;p.spinT=0;run.word=pickWord();flash=1;shake=.4;
   cv.classList.remove('playing');sfx('wah');
   const QQ=cfg.lang==='de'?QUIPS:QUIPS_EN,q=cause==='time'?L_().time(run.stats.doner):(QQ[cause]||QQ.box);
   $('quip').textContent=(cause!=='time'&&wxQuip())||pick(q);$('word').textContent=run.word;
@@ -1696,7 +1843,7 @@ function drawGhost(){
   if(D.emo&&D.emo.t>0)bubble(EMO[D.emo.i],gx+30*u,gy-290*K(),u*.75,1);
 }
 async function duelLose(cause){
-  const D=duel;state='over';run.deadT=0;run.deadX=0;p.vy=950*u;p.ground=false;p.spinT=0;run.word=pickWord();flash=1;shake=.4;
+  const D=duel;state='over';run.deadT=0;run.deadX=0;p.vy=950*u;emote('hero','stars',3);p.ground=false;p.spinT=0;run.word=pickWord();flash=1;shake=.4;
   cv.classList.remove('playing');sfx('wah');$('dh').hidden=true;
   if(!D||D.over)return;D.over=true;D.won=false;commitMissions(false);
   bsend(D.ch,'dead',{m:Math.floor(run.meters),hd:D.hd});
@@ -1837,6 +1984,8 @@ function liveGoals(dt){
   if(!run||state!=='play')return;run.misT-=dt;if(run.misT>0)return;run.misT=.4;
   const D=daily();for(const x of D.ids){if(D.done[x.id]||run.misAnn[x.id]||x.id==='runs'||x.id==='duelw')continue;
     if(projected(D,x,run,false)>=x.goal){run.misAnn[x.id]=1;banner('MISSION ✓');sfx('level');burst(PX(),GY-p.y-220*K(),18,['#22a06b','#ffcf33','#fff'])}}
+  if(!run.duel&&!run.untA&&run.playT-(run.lastHit||0)>=120){run.untA=1;trick('untouch')}
+  if(!run.duel&&!run.gold&&D.ids.every(x=>D.done[x.id]||run.misAnn[x.id])){run.gold=1;setTimeout(()=>{if(state==='play'){banner(cfg.lang==='de'?'GOLDKETTE!':'GOLD CHAIN!');sfx('power');emote('hero','sparkle',1.2);burst(PX(),GY-p.y-120*K(),30,['#ffd84a','#ffe98a','#fff','#d9a400'],1.2)}},1300)}
   if(!run.duel){
     if(!run.pbAnn&&run.target>0&&run.score>run.target){run.pbAnn=true;banner(L_().newPB);sfx('power');for(let i=0;i<3;i++)setTimeout(()=>burst(R(W*.3,W*.9),H*.3,20,['#ffcf33','#2f8ff0','#e2552b','#fff']),i*150)}
     renderChase();
@@ -1855,7 +2004,7 @@ let tbOpen=false;
 function renderTricks(){
   const T=L_(),keys=Object.keys(TRICKS),n=keys.filter(k=>trickSeen[k]).length,de=cfg.lang==='de';
   let h=`<button id="tbB"><span>${esc(T.trT)}</span><i>${n} / ${keys.length} ${tbOpen?'▴':'▾'}</i></button>`;
-  if(tbOpen)h+='<ul>'+keys.map(k=>{const L=de?TRICKS[k].de:TRICKS[k].en,f=trickSeen[k];return f?`<li><span>✓</span><b>${esc(L[0])} <em>+${TRICKS[k].pts}</em></b><em>${esc(L[1])}</em></li>`:`<li class="no"><span>?</span><b>? ? ?</b><em>${esc(L[2])}</em></li>`}).join('')+'</ul>';
+  if(tbOpen)h+='<ul>'+keys.map(k=>{const L=de?TRICKS[k].de:TRICKS[k].en,f=trickSeen[k];const lv=TRICKS[k].lv||1,sr=`<i class="lv" title="${['','easy','medium','hard','legendary'][lv]}">${'★'.repeat(lv)}</i>`;return f?`<li><span>✓</span><b>${esc(L[0])} <em>+${TRICKS[k].pts}</em> ${sr}</b><em>${esc(L[1])}</em></li>`:`<li class="no"><span>?</span><b>? ? ? ${sr}</b><em>${esc(L[2])}</em></li>`}).join('')+'</ul>';
   $('tb').innerHTML=h;$('tbB').onclick=()=>{tbOpen=!tbOpen;sfx('click');renderTricks()};
 }
 function renderMissions(){renderTricks();
@@ -2356,6 +2505,7 @@ function render(){
   for(const e of ents)if(e.t==='tv')drawTV(e.x,e.y,e.rot);
   }finally{ctx=MAIN}
   if(oc)olEnd(MAIN)}
+  for(const e of ents)if(e.t==='deb')drawDeb(e);
   for(const e of ents){if(e.t==='coin')drawCoin(e.x,GY-e.h+Math.sin(t*4+e.x*.01)*4*u);else if(e.t==='doner'){const y=GY-e.h+Math.sin(t*3+e.x*.01)*5*u;const g=ctx.createRadialGradient(e.x,y,0,e.x,y,44*u);g.addColorStop(0,'rgba(255,220,90,.55)');g.addColorStop(1,'rgba(255,220,90,0)');ctx.fillStyle=g;ctx.fillRect(e.x-44*u,y-44*u,88*u,88*u);drawDoner(e.x,y,u*1.05,Math.sin(t*2+e.x)*.1)}}
   // player
   const k=K(),px=PX();
@@ -2364,11 +2514,13 @@ function render(){
   if(run&&run.duel&&duel)drawGhost();
   const blink=run&&run.inv>0&&state==='play'&&Math.floor(t*14)%2===0;
   if(!blink){const mode=state==='menu'?'run':state==='count'?'idle':state==='over'?'air':p.slide?'slide':p.ground?'run':'air';
-    drawHero(px+(state==='over'?run.deadX:0),GY-p.y+(state==='won'?-Math.abs(Math.sin(t*6))*30*u:0),k,state==='won'?'air':mode,state==='over'?-run.deadT*11:p.spinT?p.spinT/.42*Math.PI*2:0,run?run.hero:cfg.hero,p.helm&&state==='play',myCos())}
+    drawHero(px+(state==='over'?run.deadX:0),GY-p.y+(state==='won'?-Math.abs(Math.sin(t*6))*30*u:0),k,state==='won'?'air':mode,state==='over'?-run.deadT*11:p.spinT?p.spinT/.42*Math.PI*2:0,run?run.hero:cfg.hero,p.helm&&state==='play',myCos(),heroFx())}
+  if(state==='play'&&run&&run.power>0&&!p.slide&&p.ground&&Math.random()<.7)parts.push({x:px-70*k,y:GY-3*u,vx:-R(120,300)*u,vy:-R(40,220)*u,l:.3,m:.3,r:R(1.5,3)*u,c:Math.random()<.5?'#ffb020':'#fff1a0'});
+  if(state==='play'&&p.tired>.55&&Math.random()<.25)parts.push({x:px+R(30,40)*k,y:GY-p.y-135*k,vx:R(40,90)*u,vy:-R(10,40)*u,l:.5,m:.5,r:R(2,4)*u,gr:12*u,smoke:1,c:'rgba(235,245,255,.6)'});
   if(myCos()>=4&&state==='play'&&Math.random()<.6)parts.push({x:px-R(10,24)*u,y:GY-p.y-R(10,120)*K(),vx:-R(80,200)*u,vy:R(-40,40)*u,l:.45,m:.45,r:R(1.5,3.5)*u,c:Math.random()<.5?'#ffd84a':'#fff3b0'});
   for(const q of parts){ctx.globalAlpha=clamp(q.l/q.m,0,1)*(q.smoke?.8:1);ctx.fillStyle=q.c;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,7);ctx.fill()}ctx.globalAlpha=1;
   if(nt>0){ctx.fillStyle=`rgba(20,30,80,${nt*.14})`;ctx.fillRect(-20,-20,W+40,H+40)}
-  fgDraw(L);wxDraw();
+  emoDraw();fgDraw(L);wxDraw();
   for(const f of floats){ctx.globalAlpha=clamp(f.l*1.5,0,1);txt(f.s,f.x,f.y,f.size*u,f.col,'#14161a');ctx.globalAlpha=1}
   ctx.restore();
   // overlays

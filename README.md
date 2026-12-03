@@ -1,4 +1,4 @@
-# SLD Jump v2.6
+# SLD Jump v2.7
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,17 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v2.7
+- **Platforms:** pallets, boxes, case towers, fog machines and pushed flight cases can be landed on and run across. Running into them from the side still hurts. Land on three in a row without touching the floor for a hidden trick.
+- **Slide is a tap now:** one tap = one slide, long enough to get under one truss or banner. Holding makes it only a little longer, then you stand up. Sliding doesn't help against things on the floor.
+- **Stamina:** jumping or sliding when nothing is coming makes you tired: you get lower jumps and shorter slides, and you pant and sweat. Run normally for a few seconds to recover. A döner restores you right away. The helmet is heavy too: jumps are a bit lower while you wear it.
+- **Better physics:** coyote time (you can still jump just after running off an edge), a little hang time at the top of a jump, squash and stretch, a stumble when you get hit, and smashed things fly off and bounce instead of vanishing.
+- **Emotions:** sweat, stars, hearts, "!", "?" and anger marks above heads. Expressions on the faces: worried brows when hit, cool sunglasses during Döner-Power, blush when eating, X eyes when you crash. Monsters look angry, laugh "HAHA!" when they get you, pant after throwing, and get dizzy when stomped.
+- **Monsters move:** some **waddle** towards you, some **hop** (stomp them, or slide under them while they're in the air), and some **charge** after a short warning (jump or stomp; sliding won't save you).
+- **Hubwagen-Express:** during Döner-Power you ride a pallet jack (looks only; Döner-Power itself is unchanged).
+- **Gold chain:** finish all of today's missions and you wear a gold SLD chain until tomorrow (looks only).
+- **Winter season tricks ❄:** 18 tricks rated ★ easy to ★★★★ legendary. New: Parkour, Under-slide, Untouchable, Lunch king, and legendary ones you can only get on rare days: Snow angel (real snow in Nürnberg), Nikolaus stomp (Nikolaus/Christmas), Lightning rod (real thunderstorm).
 
 ## What's new in v2.6
 - **Real Nürnberg weather and time:** live data from Open-Meteo (Nürnberg, refreshed every 20 min) and German time, so the sky matches the window: rain, drizzle, fog, snow, thunderstorms, sunrise and sunset. If there's no connection, a different weather picked for each day is used. It is only visual: every player gets the same game.

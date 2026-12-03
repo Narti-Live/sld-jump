@@ -1,4 +1,4 @@
-# SLD Jump v3.4
+# SLD Jump v3.5
 
 An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones, chairs, pallets and flight-case towers, dodge the TVs the monsters throw, get out of the way of runaway flight cases, collect SLD coins and eat as much döner as you can.
 
@@ -13,6 +13,14 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A **döner** gives you **Döner-Power** for 6 seconds and gives back a lost life. While it's on, you smash through everything.
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
+
+## What's new in v3.5
+- **The duel is a show now:**
+  - **Speech bubbles:** taunts before each round ("Feierabend für dich!"), "Aua! / Nicht ins Gesicht! / Meine Frisur!" when hit, bragging on 3-hit combos, "Nix da!" after blocks, "Ich brauch nen Döner…" at low health, "Mmh, Döner!" when eating, and winner/loser lines after each round ("Döner geht auf dich!" / "Revanche!").
+  - **Crowd:** a crowd behind a barrier cheers, jumps and raises arms on hits, holds up phone lights at night, and goes wild on a K.O. ("ooh" on big hits, cheering on K.O.). In portrait a front crowd fills the bottom of the screen.
+  - **Victory dances, one per runner:** Brille flexes, Berk spins, Justinas does jumping jacks, David dabs. The loser sulks.
+  - **Bored?** Stand still for 4 seconds and your fighter checks their watch or yawns: "Ist schon Feierabend?"
+  - **Drama:** faces squash on hits, the screen darkens for the FLIGHTCASE super, and the edges pulse red when you're low on health.
 
 ## What's new in v3.4
 - **Install as an app (no APK needed):** a menu button detects your device and browser. On Android (Chrome, Edge, Samsung) and Windows/Mac (Edge, Chrome) it opens the browser's own one-tap install, so you get an icon on the home screen or desktop and it starts fullscreen. On iPhone/iPad it shows the exact Safari steps ("Share → Add to Home Screen"). Other browsers get matching steps. Hidden when already installed or inside the Android app.

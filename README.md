@@ -14,6 +14,9 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.22
+- **Shrinking timer bars for every power:** Döner power, Dürüm power (now shows its full 13 s), chicken slow-mo, and in Hochstapler the Döner rocket and drone taxi all get the same bar with icon, name and seconds left. Several at once stack under each other, and they blink in the last 1.5 s.
+
 ## What's new in v3.21
 - **Lager kitchen at lunch (12:00–13:00, Mon–Fri):** the Lager map turns into our Pausenraum: speckled ceiling tiles, wooden cabinets with glass doors, black fridge, half wall with the round table top, wooden-frame windows onto the car park, white tables with the wooden hole chairs, clock showing the real time, TV, whiteboards, coat stand, "PAUSENRAUM FREI" door, first aid box, grey/blue tiles. Obstacles keep their size (fire extinguisher, drink crates, chairs). Duels at lunch are also fought in the kitchen.
 - **Dürüm power:** every player gets one Dürüm per week, plus one extra on a day after finishing all daily missions 2 days in a row. 13 s of power, short invincibility, +150.

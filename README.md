@@ -14,6 +14,14 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.21
+- **Lager kitchen at lunch (12:00–13:00, Mon–Fri):** the Lager map turns into our Pausenraum: speckled ceiling tiles, wooden cabinets with glass doors, black fridge, half wall with the round table top, wooden-frame windows onto the car park, white tables with the wooden hole chairs, clock showing the real time, TV, whiteboards, coat stand, "PAUSENRAUM FREI" door, first aid box, grey/blue tiles. Obstacles keep their size (fire extinguisher, drink crates, chairs). Duels at lunch are also fought in the kitchen.
+- **Dürüm power:** every player gets one Dürüm per week, plus one extra on a day after finishing all daily missions 2 days in a row. 13 s of power, short invincibility, +150.
+- **Chicken (rare):** roast chicken slows everything down for about 5 s (more common in the kitchen).
+- **Train:** now runs on a railway embankment right behind the Lager buildings instead of floating in the sky.
+- **Genie lift** a little lower (still a double jump, just easier). **More room between obstacles** so every combination is clearable.
+- **Duel lobby:** buttons now say "⚔ Kampf" (Mortal-Kombat-style fight) and "🤝 Laufen" (run together) so they can't be mixed up.
+
 ## What's new in v3.20
 - **Messe map: sometimes inside one of the 12 halls.** Like the Lager, the run sometimes goes through a hall gate ("HALLE 5", banner e.g. "HALLE 7 · Aufbau läuft"). Every visit rolls a random hall (1–12) and what's happening in it:
   - **Messetag:** full of visitors, truss booths with banners, gallery with stands

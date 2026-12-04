@@ -14,6 +14,9 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.23
+- **Hochstapler fix:** after the Döner rocket or drone taxi ran out, the player fell through every platform and died. Cause: the timer ended slightly below zero and the game still thought you were flying. Fixed, and a glowing landing platform now appears right under you when the power ends (like Doodle Jump).
+
 ## What's new in v3.22
 - **Shrinking timer bars for every power:** Döner power, Dürüm power (now shows its full 13 s), chicken slow-mo, and in Hochstapler the Döner rocket and drone taxi all get the same bar with icon, name and seconds left. Several at once stack under each other, and they blink in the last 1.5 s.
 

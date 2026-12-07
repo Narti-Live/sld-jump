@@ -14,6 +14,11 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.24
+- **Objects stand out more:** a light depth haze over the background, and all obstacles/monsters/items are drawn a touch brighter and more saturated.
+- **Livelier sky (on top of the real Nürnberg weather):** every run can roll a sky mood: rainbow, sun rays, searchlights sweeping the sky with an "SLD", döner or helmet signal projected on the clouds (Batman style), distant thunder and lightning on rainy/grey days, morning mist, and in winter (Dec–Feb) extra snow flurries.
+- **Speed blur:** from 4000 points the background gets a slight motion blur (stronger up to 8000), the foreground stays sharp.
+
 ## What's new in v3.23
 - **Hochstapler fix:** after the Döner rocket or drone taxi ran out, the player fell through every platform and died. Cause: the timer ended slightly below zero and the game still thought you were flying. Fixed, and a glowing landing platform now appears right under you when the power ends (like Doodle Jump).
 

@@ -14,6 +14,14 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.25
+- **New mode: 🏃 3D-Sprint.** Run straight ahead, seen from behind (like Subway Surfers / Temple Run), with 3 lanes. Swipe ← → to change lanes, ↑ to jump, ↓ to slide (tap also jumps). On a PC: arrow keys / WASD, Space to jump, P to pause.
+- **Every location, new order every run:** Lager-Hof (warehouse, containers, trucks, railway bridge with a passing train), Lagerhalle (racks, crane loads), Keller (dark, flickering tubes, spiders, silhouettes that vanish when you get close), Messe outside (flags, glass halls), Messehalle 1–12 (booths, LED walls, moving heads; full / storage / build-up / TV halls) and the Pausenraum (counters, tables, real-time clock). You enter through gates, roll-up doors and exits; at lunch (12–13) the run starts in the Pausenraum.
+- **Same rules everywhere:** low things (cases, pallets, barriers) → jump; banners / spider webs / crane loads → slide; walls (trucks, containers, case stacks, fridges) → change lane, or take a ramp and run on the roof. Forklifts, carts and runaway cases come towards you.
+- **A bit harder than Endlos:** 2 lives, faster speed-up, and scraping something sideways lets the monster chase you for a few seconds (scrape again and it catches you). Score = 0.5 per metre + 5 per coin, so scores are usually lower than in the other modes.
+- **Power-ups:** Döner-Power (smash through everything), Drohnen-Taxi (fly over it all and collect the coins in the air), Hähnchen-Zeitlupe (slow motion). Same shrinking timer bars as in the other modes.
+- Real Nürnberg time and weather apply here too (night with lit windows and street lamps, snow, rain, sky moods). The 3D-Sprint best is saved on the device; it does not count for the Top 10.
+
 ## What's new in v3.24
 - **Objects stand out more:** a light depth haze over the background, and all obstacles/monsters/items are drawn a touch brighter and more saturated.
 - **Livelier sky (on top of the real Nürnberg weather):** every run can roll a sky mood: rainbow, sun rays, searchlights sweeping the sky with an "SLD", döner or helmet signal projected on the clouds (Batman style), distant thunder and lightning on rainy/grey days, morning mist, and in winter (Dec–Feb) extra snow flurries.

@@ -14,6 +14,11 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.27 (3D-Sprint only)
+- **More to dodge, tense from the start:** denser obstacle patterns right away (fewer empty stretches, extra jump/slide obstacles after most groups). Always still passable: a bot ran 10 × 4 minutes without one unfair spot.
+- **Monsters in the lanes:** green monsters with co-worker faces stand in your way; some waddle back and forth between two lanes. Change lane to avoid them, or smash them with Döner-Power (+25).
+- **Joystick (phones/tablets):** bottom right, as an extra option. Push ← → to change lane, ↑ jump, ↓ slide, tap it to jump; let it come back to the middle before the next move. Swiping and tapping on the screen still work as before. Only in 3D-Sprint.
+
 ## What's new in v3.26
 - **3D-Sprint has its own Top 10** (new tab "🏃 3D-Sprint" next to Hochstapler; the game-over card opens it directly). It is separate because 3D-Sprint scores are lower by design. Needs `supabase-update-6.sql` to be run once; until then the game says the Top 10 is being set up and keeps your best on the device.
 - The server checks every 3D-Sprint score against the run time (distance, coins, bonus), like the other Top 10 lists.

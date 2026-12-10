@@ -442,7 +442,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v3.25</div>
+  <div class="ver">SLD Jump v3.26</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -499,7 +499,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
 
 <div class="card" id="top" hidden>
   <h1>Top 10</h1>
-  <div class="tabs" id="tabs"><button class="tab on" data-t="solo" data-k="allMaps"></button><button class="tab" data-t="messe">Messe</button><button class="tab" data-t="lager" data-k="lagerShort"></button><button class="tab" data-t="duel" data-k="duel"></button><button class="tab" data-t="climb" data-k="climbTab"></button></div>
+  <div class="tabs" id="tabs"><button class="tab on" data-t="solo" data-k="allMaps"></button><button class="tab" data-t="messe">Messe</button><button class="tab" data-t="lager" data-k="lagerShort"></button><button class="tab" data-t="duel" data-k="duel"></button><button class="tab" data-t="climb" data-k="climbTab"></button><button class="tab" data-t="sprint" data-k="sprintTab"></button></div>
   <ol class="lb" id="lb"></ol>
   <div class="btns"><button class="btn ghost" id="tback" data-k="back"></button></div>
 </div>
@@ -604,7 +604,7 @@ const bests={classic:st.get('best_s2',0)};
 let totDoner=st.get('totDoner',0);
 const TX={
  en:{score:'SCORE',best:'BEST',sub:'After-work escape through Messe and warehouse',who:'WHO RUNS?',where:'LOCATION',modeL:'MODE',monsNote:'The others become the monsters.',lager:'SLD Warehouse',random:'Random',
-  climbTab:'⬆ High Stacker',climbBtn:'⬆ High Stacker',climbSub:'Jump up from the basement to space',r3Btn:'🏃 3D Sprint',r3Sub:'New: from behind · every location · a bit harder',m_classic:'Endless',d_classic:'3 lives · keeps getting faster',m_rush:'Döner Rush',d_rush:'60 seconds · grab everything',m_hard:'Hardcore',d_hard:'1 life · full speed · points ×2',go:"Let's go!",
+  climbTab:'⬆ High Stacker',sprintTab:'🏃 3D Sprint',climbBtn:'⬆ High Stacker',climbSub:'Jump up from the basement to space',r3Btn:'🏃 3D Sprint',r3Sub:'New: from behind · every location · a bit harder',m_classic:'Endless',d_classic:'3 lives · keeps getting faster',m_rush:'Döner Rush',d_rush:'60 seconds · grab everything',m_hard:'Hardcore',d_hard:'1 life · full speed · points ×2',go:"Let's go!",
   tipT:'Tap = jump (twice = flip) · ⬇ = slide · hold ⛑ = helmet · find the hidden tricks',tipP:'<kbd>Space</kbd> jump · <kbd>↓</kbd> slide · hold <kbd>H</kbd> helmet · <kbd>P</kbd> pause · <kbd>M</kbd> music',
   coffee:'Coffee break?',resume:'Resume',menu:'Menu',again:'Again!',music:'Music',sound:'Sound',on:'on',off:'off',lang:'Deutsch',nameL:'NAME',passL:'PASSWORD',back:'Back',login:'Log in',register:'Create account',loginT:'Log in',registerT:'Register',
   swapReg:'No account yet? Register',swapLog:'Already registered? Log in',loggedAs:n=>`Playing as <b>${n}</b>`,logout:'Log out',acctBtn:'Log in / Register',
@@ -629,7 +629,7 @@ const TX={
   st:['Distance','Döner','Coins','Stomps'],life:'+1 life',dark:'Lights on! Es wird dunkel…',morning:'Guten Morgen!',
   time:d=>[`Time's up! ${d} döner devoured.`,'The clock was faster than you.']},
  de:{score:'PUNKTE',best:'REKORD',sub:'Feierabend-Flucht durch Messe und Lager',who:'WER LÄUFT?',where:'ORT',modeL:'MODUS',monsNote:'Die anderen werden zu Monstern.',lager:'SLD Lager',random:'Zufall',
-  climbTab:'⬆ Hochstapler',climbBtn:'⬆ Hochstapler',climbSub:'Vom Keller bis ins All hochspringen',r3Btn:'🏃 3D-Sprint',r3Sub:'Neu: von hinten · alle Orte · etwas schwerer',m_classic:'Endlos',d_classic:'3 Leben · wird immer schneller',m_rush:'Döner-Rush',d_rush:'60 Sekunden · alles einsammeln',m_hard:'Hardcore',d_hard:'1 Leben · Vollgas · Punkte ×2',go:"Los geht's!",
+  climbTab:'⬆ Hochstapler',sprintTab:'🏃 3D-Sprint',climbBtn:'⬆ Hochstapler',climbSub:'Vom Keller bis ins All hochspringen',r3Btn:'🏃 3D-Sprint',r3Sub:'Neu: von hinten · alle Orte · etwas schwerer',m_classic:'Endlos',d_classic:'3 Leben · wird immer schneller',m_rush:'Döner-Rush',d_rush:'60 Sekunden · alles einsammeln',m_hard:'Hardcore',d_hard:'1 Leben · Vollgas · Punkte ×2',go:"Los geht's!",
   tipT:'Tippen = springen (2× = Salto) · ⬇ = rutschen · ⛑ halten = Helm · finde die versteckten Tricks',tipP:'<kbd>Space</kbd> springen · <kbd>↓</kbd> rutschen · <kbd>H</kbd> halten = Helm · <kbd>P</kbd> Pause · <kbd>M</kbd> Musik',
   coffee:'Kurz Kaffee holen?',resume:'Weiter',menu:'Menü',again:'Nochmal!',music:'Musik',sound:'Sound',on:'an',off:'aus',lang:'English',nameL:'NAME',passL:'PASSWORT',back:'Zurück',login:'Einloggen',register:'Konto erstellen',loginT:'Einloggen',registerT:'Registrieren',
   swapReg:'Noch kein Konto? Registrieren',swapLog:'Schon registriert? Einloggen',loggedAs:n=>`Du spielst als <b>${n}</b>`,logout:'Ausloggen',acctBtn:'Einloggen / Registrieren',
@@ -1960,10 +1960,20 @@ function start3D(){
     cz:-R3CB,cx:0,cy:4,cyB:0,camH:4,hy:H*.33,f:300,f0:300,feet:H*.8,camH0:4,bx:0,by:.0006,tilt:0,shake:0,flash:0,lastPow:0,lastDrone:0,sw:null,seed:Math.random()*99,kd:0,glows:[],monX:0,monF:pick(others(cfg.hero)),winter:false};
   try{const b_=bNow();g.winter=b_.mo===12||b_.mo<=2}catch(e){}
   try{if(isLunch(bNow()))g.bag=['kitchen']}catch(e){}
+  if(ONLINE&&acct)rpc('sld_sprint_start',{p_token:acct.token}).then(r=>{if(r3d===g)g.rid=r}).catch(e=>{if(r3d===g)g.ridErr=e.message});
   r3Plan(g);r3Lay(g);g.camH=g.camH0;r3Cam(g,0);g.cy=Math.min(g.cyB+g.camH,r3CapY(g));r3Cam(g,0);g.zone=r3Zone(0);
   for(let i=0;i<130;i++)g.wx.push({x:R(-14,14),y:R(0,11),z:R(1,70)});
   state='r3d';paused=false;cv.classList.add('playing');try{setStatus('solo')}catch(e){}
   setT('sc','0');r3Hearts(g);sfx('go');r3Banner(r3ZName(g.zone))}
+async function r3Submit(g,s_){const el=$('online'),de=r3De();el.classList.remove('warn');
+  if(!ONLINE){el.textContent='';return}
+  if(!acct){el.textContent=de?'Einloggen, um in die 3D-Sprint-Top-10 zu kommen.':'Log in to get into the 3D Sprint Top 10.';return}
+  for(let i=0;i<15&&!g.rid&&!g.ridErr;i++)await new Promise(r=>setTimeout(r,200));
+  if(!g.rid){el.textContent=g.ridErr==='nofn'?(de?'3D-Sprint-Top-10 wird gerade eingerichtet. Dein Rekord ist auf diesem Gerät gespeichert.':'The 3D Sprint Top 10 is being set up. Your best is saved on this device.'):L_().noRun;el.classList.add('warn');return}
+  el.textContent=L_().saving;
+  try{const r=await rpc('sld_sprint_submit',{p_token:acct.token,p_run:g.rid,p_score:s_,p_dist:Math.floor(g.dist),p_coins:g.coins,p_bonus:g.bonus});
+    el.textContent=de?`In der 3D-Sprint-Top-10 gespeichert ✓ Dein Rekord: ${r&&r.best!=null?r.best:s_}`:`Saved to the 3D Sprint Top 10 ✓ Your best: ${r&&r.best!=null?r.best:s_}`}
+  catch(e){el.textContent=e.message==='rejected'?L_().rejected:e.message==='nofn'?(de?'3D-Sprint-Top-10 wird gerade eingerichtet.':'The 3D Sprint Top 10 is being set up.'):(de?'Konnte nicht speichern (Netz).':'Could not save (network).');el.classList.add('warn')}}
 function r3Die(cause){const g=r3d;if(!g||g.dead)return;g.dead=true;g.cause=cause;if(cause==='mon'){g.chaseZ=g.P.z+1.7;g.monX=g.P.x+.9}g.P.vy=5;g.P.slide=0;sfx('wah');g.shake=.6;buzz(260);
   state='over';cv.classList.remove('playing');const de=r3De(),s_=g.score,best=r3Best(),isNew=s_>best;if(isNew)st.set('best_r3d',s_);$('bs').textContent=Math.max(s_,best);
   const Q={wall:de?['Frontal dagegen. Spur wechseln hilft!','Wand 1, du 0.','Das war ein LKW. Ein ganzer LKW.']:['Head-first into it. Changing lanes helps!','Wall 1, you 0.','That was a truck. A whole truck.'],
@@ -1973,7 +1983,7 @@ function r3Die(cause){const g=r3d;if(!g||g.dead)return;g.dead=true;g.cause=cause
   $('word').textContent=pickWord();$('quip').textContent=pick(Q[cause]||Q.wall);$('final').textContent=s_;$('motiv').textContent='';$('chaseL').textContent='';$('misdone').innerHTML='';{const l=$('coopL');if(l)l.textContent=''}
   $('bestline').textContent=isNew&&s_>0?L_().newBest:(de?`3D-Sprint-Rekord: ${best}`:`3D Sprint best: ${best}`);
   $('stats').innerHTML=[[Math.floor(g.dist)+' m',de?'Strecke':'Distance'],[g.coins,de?'Münzen':'Coins'],[g.visited,de?'Orte':'Places'],[r3ZName(g.zone),de?'Erreicht':'Reached']].map(a=>`<div><b>${esc(String(a[0]))}</b><small>${esc(a[1])}</small></div>`).join('');
-  {const el=$('online');el.classList.remove('warn');el.textContent=de?'3D-Sprint zählt nicht für die Top 10. Dein Rekord ist auf diesem Gerät gespeichert.':'3D Sprint does not count for the Top 10. Your best is saved on this device.'}
+  r3Submit(g,s_);
   setTimeout(()=>{if(state==='over'&&r3d===g){countUp($('final'),s_);$('over').hidden=false;$('word').classList.remove('pop');void $('word').offsetWidth;$('word').classList.add('pop')}},1100)}
 
 // ---------------------------------------------------------------- layout + camera
@@ -3672,17 +3682,19 @@ async function showTop(from,tab){
   try{let html;
     if(want==='climb'){const rows=await rpc('sld_climb_top',{p_limit:10});
       html=rows.length?rows.map((r,i)=>`<li class="${mine(r.name)}"><span class="r">${i+1}</span><span class="n" data-p="${esc(r.name)}">${esc(r.name)} <small style="opacity:.6">${esc(r.height)} m</small></span><span class="s">${esc(r.best)}</span></li>`).join(''):`<li class="msg">${esc(cfg.lang==='de'?'Noch keine Hochstapler. Sei der Erste!':'No high stackers yet. Be the first!')}</li>`}
+    else if(want==='sprint'){const rows=await rpc('sld_sprint_top',{p_limit:10});
+      html=rows.length?rows.map((r,i)=>`<li class="${mine(r.name)}"><span class="r">${i+1}</span><span class="n" data-p="${esc(r.name)}">${esc(r.name)} <small style="opacity:.6">${esc(r.dist)} m</small></span><span class="s">${esc(r.best)}</span></li>`).join(''):`<li class="msg">${esc(cfg.lang==='de'?'Noch niemand im 3D-Sprint. Sei der Erste!':'Nobody in the 3D Sprint yet. Be the first!')}</li>`}
     else if(want==='duel'){const rows=await rpc('sld_rank_top',{p_limit:10});
       html=rows.length?rows.map((r,i)=>`<li class="d ${mine(r.name)}"><span class="r">${i+1}</span><span class="n" data-p="${esc(r.name)}">${esc(r.name)} ${badge(r.rating)}</span><span class="wl">${r.wins}–${r.losses}</span></li>`).join(''):`<li class="msg">${esc(T.noDuels)}</li>`}
     else{const rows=want==='solo'?await rpc('sld_top',{p_limit:10}):await rpc('sld_top_loc',{p_loc:want,p_limit:10});
       html=rows.length?rows.map((r,i)=>`<li class="${mine(r.name)}"><span class="r">${i+1}</span><span class="n" data-p="${esc(r.name)}">${esc(r.name)}</span><span class="s">${esc(r.best)}</span></li>`).join(''):`<li class="msg">${esc(T.lbEmpty)}</li>`}
     if(topTab===want)lb.innerHTML=html;
-  }catch(e){if(topTab===want)lb.innerHTML=`<li class="msg">${esc(e.message==='nofn'?(want==='climb'?(cfg.lang==='de'?'Die Hochstapler-Top-10 wird gerade eingerichtet.':'The High Stacker Top 10 is being set up.'):T.needUpdate):T.lbErr)}</li>`}
+  }catch(e){if(topTab===want)lb.innerHTML=`<li class="msg">${esc(e.message==='nofn'?(want==='climb'?(cfg.lang==='de'?'Die Hochstapler-Top-10 wird gerade eingerichtet.':'The High Stacker Top 10 is being set up.'):want==='sprint'?(cfg.lang==='de'?'Die 3D-Sprint-Top-10 wird gerade eingerichtet.':'The 3D Sprint Top 10 is being set up.'):T.needUpdate):T.lbErr)}</li>`}
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){sfx('click');showTop(null,b.dataset.t)}});
 $('lb').addEventListener('click',e=>{const n=e.target.closest('[data-p]');if(n)showProfile(n.dataset.p,'top')});
 $('tback').addEventListener('click',()=>{$('top').hidden=true;const f=$('top').dataset.from;if(f==='over')$('over').hidden=false;else if(f==='news')showNews();else showMenu()});
-$('otop').addEventListener('click',()=>showTop('over',climbLast?'climb':topTab==='climb'?'solo':null));
+$('otop').addEventListener('click',()=>showTop('over',r3dLast?'sprint':climbLast?'climb':(topTab==='climb'||topTab==='sprint')?'solo':null));
 async function flush(){
   if(!ONLINE||flushing||!queue.length)return;flushing=true;let ok=null;
   try{while(queue.length){const q=queue[0];
@@ -3739,7 +3751,7 @@ function joinLobby(){
   ch.subscribe(st=>{if(st==='SUBSCRIBED')track()});
 }
 function leaveLobby(){if(lobby){try{lobby.untrack&&lobby.untrack();lobby.unsubscribe()}catch(e){}lobby=null;online={};renderOnline()}}
-const APP_V='3.25',DUEL_V=4;
+const APP_V='3.26',DUEL_V=4;
 function track(){if(lobby&&acct)try{lobby.track({name:acct.name,hero:cfg.hero,rating:acct.rating||1000,st:myStatus,dv:DUEL_V,v:APP_V})}catch(e){}}
 function setStatus(x){if(myStatus!==x){myStatus=x;track()}}
 function others_(){return Object.values(online).filter(o=>!me(o.name)).sort((a,b)=>(a.st==='menu'?0:1)-(b.st==='menu'?0:1)||b.rating-a.rating)}

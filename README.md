@@ -14,6 +14,9 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.30
+- **Friendlier register invitation:** the guest pop-up is now a "backstage pass" instead of a warning: the player's own face on an ALL ACCESS pass with "YOUR NAME", what they unlock (leaderboard, duels, daily rewards, scores saved on every device), the current #1 to beat, warm stage lights, and "Free · no e-mail · no ads". Still in English and German; buttons "Get my pass", "I have one", "Maybe later".
+
 ## What's new in v3.29
 - **Register pop-up for guests:** when someone opens the game without being logged in, a big pop-up with blinking lights and a siren tells them (in English and German at the same time) that their scores won't be saved unless they register. Buttons: Register / Log in / play without saving. Logged-in players never see it.
 

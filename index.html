@@ -456,6 +456,29 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
 @keyframes boing{0%{transform:scale(1)}30%{transform:scale(1.15,.85)}60%{transform:scale(.92,1.1) translateY(-6px)}100%{transform:scale(1)}}
 @keyframes boingOn{0%{transform:rotate(-3deg) translateY(-5px)}30%{transform:rotate(-3deg) translateY(-5px) scale(1.15,.85)}60%{transform:rotate(-5deg) translateY(-14px) scale(.92,1.1)}100%{transform:rotate(-3deg) translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){#mfx{display:none}#menu *,#menu h1.logo,.lb li,.lb li *,.lb li:after,.lb li .r:before{animation:none!important}}
+
+/* ---- register pop-up for guests (shown on opening the game) */
+#regpop{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(6,8,14,.78);padding:16px;animation:rpFade .25s ease both}
+#regpop[hidden]{display:none}
+.rpbox{position:relative;width:min(92vw,420px);max-height:calc(100% - 24px);overflow:auto;box-sizing:border-box;padding:34px 22px 18px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(180deg,#2a1012,#17191f 60%);border:3px solid #e2382b;box-shadow:0 0 0 6px rgba(226,56,43,.25),0 20px 50px rgba(0,0,0,.6);animation:rpPop .55s cubic-bezier(.3,1.7,.5,1) both,rpGlow 1s ease-in-out infinite}
+.rpbox .bulb{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#ffd23a;box-shadow:0 0 10px 3px rgba(255,210,58,.85);animation:bulb .5s steps(1) infinite}
+.rpbox .bulb:nth-child(odd){animation-delay:.25s}
+.rpbox .bulb.r{background:#ff4a3a;box-shadow:0 0 10px 3px rgba(255,74,58,.85)}
+.rpsiren{font-size:46px;line-height:1;animation:siren .5s ease-in-out infinite alternate}
+#rpT{margin:6px 0 10px;font:400 44px/.95 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;color:#ffd23a;text-shadow:0 3px 0 #7a1a12;animation:rpBlink 1s steps(1) infinite}
+#rpT small{display:block;font-size:30px;color:#fff;text-shadow:0 2px 0 #7a1a12}
+.rpbox p{margin:8px 0;font:700 16px/1.35 Barlow,sans-serif}.rpbox p b{color:#ff8a7a}
+.rpbox .rpfree{font-size:13px;opacity:.75;font-weight:600}
+#rpReg{display:block;width:100%;margin:14px 0 0;background:linear-gradient(180deg,#ffe066,#f5b800);color:#14161a;text-shadow:none;box-shadow:0 6px 0 #a87a00,0 0 22px rgba(255,210,58,.5);animation:goPulse 1.1s ease-in-out infinite}
+#rpLog{display:block;width:100%;margin:10px 0 0;font-size:24px}
+.rpskip{appearance:none;background:none;border:0;color:#aab1bc;font:600 13px Barlow,sans-serif;text-decoration:underline;margin-top:12px;padding:8px;cursor:pointer}
+@keyframes bulb{0%{opacity:1}50%{opacity:.18;box-shadow:none}}
+@keyframes rpBlink{0%{color:#ffd23a}50%{color:#fff}}
+@keyframes siren{from{transform:rotate(-12deg) scale(1)}to{transform:rotate(12deg) scale(1.15)}}
+@keyframes rpPop{0%{opacity:0;transform:scale(.4) rotate(-6deg)}100%{opacity:1;transform:none}}
+@keyframes rpFade{from{opacity:0}to{opacity:1}}
+@keyframes rpGlow{0%,100%{box-shadow:0 0 0 6px rgba(226,56,43,.25),0 20px 50px rgba(0,0,0,.6)}50%{box-shadow:0 0 0 10px rgba(226,56,43,.45),0 0 40px rgba(226,56,43,.55)}}
+@media(prefers-reduced-motion:reduce){#regpop *,#regpop{animation:none!important}}
 </style>
 </head>
 <body>
@@ -467,6 +490,16 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   <div class="hr"><div class="pill" id="bsp"><small data-k="best">REKORD</small><b id="bs">0</b></div><div class="pill opp" id="opp" hidden></div></div>
 </div>
 
+<div id="regpop" hidden role="dialog" aria-modal="true" aria-labelledby="rpT"><div class="rpbox" id="rpbox">
+  <div class="rpsiren">🚨</div>
+  <h2 id="rpT">REGISTER NOW!<small>JETZT REGISTRIEREN!</small></h2>
+  <p class="rpen">🇬🇧 Without an account your scores <b>won't be saved</b> and you won't get on the leaderboard.</p>
+  <p class="rpde">🇩🇪 Ohne Konto werden deine Punkte <b>nicht gespeichert</b> und du kommst nicht in die Rangliste.</p>
+  <p class="rpfree">Free · just a name + password · 10 seconds<br>Kostenlos · nur Name + Passwort · 10 Sekunden</p>
+  <button class="btn" id="rpReg">Register · Registrieren</button>
+  <button class="btn ghost" id="rpLog">Log in · Einloggen</button>
+  <button class="rpskip" id="rpSkip">Play without saving · Ohne Speichern spielen</button>
+</div></div>
 <div id="mfx" aria-hidden="true"></div>
 <div class="card menu" id="menu">
   <h1 class="logo"><span>SLD</span> Jump</h1>
@@ -503,7 +536,7 @@ kbd{background:#2a2e36;border-color:#40454f;color:#e8ebef}
   <div class="mis" id="mis"></div>
   <div class="tb" id="tb"></div>
   <div class="tot" id="tot"></div>
-  <div class="ver">SLD Jump v3.28</div>
+  <div class="ver">SLD Jump v3.29</div>
 </div>
 
 <div class="card" id="auth" hidden>
@@ -3826,7 +3859,7 @@ function joinLobby(){
   ch.subscribe(st=>{if(st==='SUBSCRIBED')track()});
 }
 function leaveLobby(){if(lobby){try{lobby.untrack&&lobby.untrack();lobby.unsubscribe()}catch(e){}lobby=null;online={};renderOnline()}}
-const APP_V='3.28',DUEL_V=4;
+const APP_V='3.29',DUEL_V=4;
 function track(){if(lobby&&acct)try{lobby.track({name:acct.name,hero:cfg.hero,rating:acct.rating||1000,st:myStatus,dv:DUEL_V,v:APP_V})}catch(e){}}
 function setStatus(x){if(myStatus!==x){myStatus=x;track()}}
 function others_(){return Object.values(online).filter(o=>!me(o.name)).sort((a,b)=>(a.st==='menu'?0:1)-(b.st==='menu'?0:1)||b.rating-a.rating)}
@@ -4769,6 +4802,16 @@ function update(dt){
     lg.addEventListener('click',()=>{aInit();sfx('boing');lg.classList.remove('wig');void lg.offsetWidth;lg.classList.add('wig');const r=lg.getBoundingClientRect(),cols=['#ffd23a','#1f63d6','#e2382b','#2fb36a','#ff7ac8','#fff'];
       for(let i=0;i<26;i++){const b=document.createElement('b');b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top+r.height/2)+'px';b.style.background=cols[i%cols.length];const a=Math.random()*Math.PI*2,d=80+Math.random()*160;b.style.setProperty('--x',Math.cos(a)*d+'px');b.style.setProperty('--y',Math.sin(a)*d+60+'px');b.style.setProperty('--r',(Math.random()*720-360)+'deg');fx.appendChild(b);setTimeout(()=>b.remove(),1200)}})}
   $('menu').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;o.classList.remove('boing');void o.offsetWidth;o.classList.add('boing');setTimeout(()=>o.classList.remove('boing'),550)})}
+
+// ---- big register pop-up when a guest opens the game (both languages, blinking lights)
+{const box=$('rpbox'),N=13;for(let i=0;i<N*2+8;i++){const b=document.createElement('span');b.className='bulb'+(i%3===0?' r':'');let x,y;
+    if(i<N){x=i/(N-1)*100;y=0}else if(i<N*2){x=(i-N)/(N-1)*100;y=100}else{const k=i-N*2;x=k<4?0:100;y=((k%4)+1)*20}
+    b.style.left=x+'%';b.style.top=y+'%';box.appendChild(b)}
+  const close=()=>{$('regpop').hidden=true};
+  $('rpReg').addEventListener('click',()=>{aInit();sfx('click');close();showAuth('register')});
+  $('rpLog').addEventListener('click',()=>{aInit();sfx('click');close();showAuth('login')});
+  $('rpSkip').addEventListener('click',()=>{aInit();close()});
+  setTimeout(()=>{if(ONLINE&&!acct&&state==='menu'&&!$('menu').hidden&&$('auth').hidden&&!window.__noRegPop)$('regpop').hidden=false},900)}
 function render(){
   {const mf=$('mfx'),mh=$('menu').hidden;if(mf.hidden!==mh)mf.hidden=mh}
   {const j=$('r3joy'),sh=!!(r3d&&state==='r3d'&&!paused&&!r3d.dead&&matchMedia('(pointer:coarse)').matches);if(j.hidden===sh)j.hidden=!sh}

@@ -14,6 +14,11 @@ An after-work escape through Nürnberg Messe and the SLD Lager. Jump over cones,
 - A monster holding up a döner is friendly: run into him to grab it. **Jump on the head** of the other monsters (+25).
 - Collect SLD coins and build a combo multiplier, up to x5.
 
+## What's new in v3.28
+- **Full leaderboard:** every list (All maps, Messe, Lager, Duel, Hochstapler, 3D-Sprint) now shows all players, not just 10. The list scrolls; your own row is highlighted. Needs `supabase-update-7.sql` to be run once (until then lists stop at 50).
+- **Podium:** places 1–3 are big gold, silver and bronze cards with 🥇🥈🥉 and a shine sweep.
+- **Playful menu:** the logo slaps on like gaffer tape and its letters hop (tap it for confetti), buttons bounce in one after another with a shine and the odd wiggle, faces bob and boing when picked, coins, döners and sparkles float up in the background. All of it switches off with the phone's "reduce motion" setting.
+
 ## What's new in v3.27 (3D-Sprint only)
 - **More to dodge, tense from the start:** denser obstacle patterns right away (fewer empty stretches, extra jump/slide obstacles after most groups). Always still passable: a bot ran 10 × 4 minutes without one unfair spot.
 - **Monsters in the lanes:** green monsters with co-worker faces stand in your way; some waddle back and forth between two lanes. Change lane to avoid them, or smash them with Döner-Power (+25).
